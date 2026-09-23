@@ -19,4 +19,19 @@ public class PlayerBounds : MonoBehaviour
     {
         player.OnCollideWallExit(collision);
     }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Interactable"))
+        {
+            player.OnInteractableEnter(other);
+        }
+    }
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Interactable"))
+        {
+            player.OnInteractableExit(other);
+        }
+    }
 }

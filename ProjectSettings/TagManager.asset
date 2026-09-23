@@ -2,8 +2,9 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
-  tags: []
+  serializedVersion: 3
+  tags:
+  - Interactable
   layers:
   - Default
   - TransparentFX
@@ -38,6 +39,23 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 2775674543
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Object
+    uniqueID: 1312668675
+    locked: 0
+  - name: Player
+    uniqueID: 2729443037
+    locked: 0
+  - name: Foreground
+    uniqueID: 3851841765
+    locked: 0
+  - name: Overlay
+    uniqueID: 856585943
+    locked: 0
+  m_RenderingLayers:
+  - Default

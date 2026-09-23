@@ -1,43 +1,93 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Windows;
 
 [RequireComponent(typeof(Mover))]
+[RequireComponent(typeof(PlayerInput))]
 public class Player : MonoBehaviour
 {
+    public enum MoveState
+    {
+        Normal,
+        Locked
+    }
+
     public Mover mover;
 
-    public float maxSpeed;
-
-    private Vector2 moveInput;
-
+    private PlayerInput playerInput;
     private InputAction ia_move;
+    private InputAction ia_interact;
+    private Vector2 inputMove;
+    private bool inputInteract;
 
+    [SerializeField]
+    private MoveState _state;
+
+    [Header("Movement")]
+    [SerializeField]
+    public float maxSpeed;
     public BoxCollider2D box;
 
-    private Vector2 collideVel;
+    [Header("Managers")]
+    [SerializeField]
+    private HUDManager hudManager;
 
-    public Bounds Bounds { get { return new Bounds((Vector2)transform.position + box.offset, box.size); } }
+    private Vector2 collideVel;
+    private List<Interactable> nearbyInteractables = new();
+
+    public Bounds Bounds
+    {
+        get
+        {
+            return new Bounds((Vector2)transform.position + box.offset, box.size);
+        }
+    }
 
     void Awake()
     {
         mover = GetComponent<Mover>();
+        playerInput = GetComponent<PlayerInput>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         ia_move = InputSystem.actions.FindAction("Move");
+        ia_interact = InputSystem.actions.FindAction("Interact");
+        _state = MoveState.Normal;
+    }
+
+    private void ReadInputs()
+    {
+        inputMove = ia_move.ReadValue<Vector2>();
+        inputInteract = ia_interact.WasPressedThisFrame();
     }
 
     // Update is called once per frame
     void Update()
     {
-        moveInput = ia_move.ReadValue<Vector2>();
-        float curSpeed = moveInput.magnitude * maxSpeed;
+        ReadInputs();
 
-        Vector2 dir = moveInput.normalized;
+        switch (_state)
+        {
+            case MoveState.Normal:
+                MoveNormal();
+                ControlInteract();
+                break;
+            case MoveState.Locked:
+                MoveLocked();
+                ControlMenu();
+                break;
+            default: break;
+        }
+    }
+
+    private void MoveNormal()
+    {
+        mover.IsStopped = false;
+        float curSpeed = inputMove.magnitude * maxSpeed;
+
+        Vector2 dir = inputMove.normalized;
         Vector2 vel = dir * curSpeed;
 
         Vector2 normal = GetWallNormal(vel);
@@ -48,6 +98,39 @@ public class Player : MonoBehaviour
         mover.Vel = vel;
     }
 
+    private void MoveLocked()
+    {
+        mover.IsStopped = true;
+    }
+
+    private void ControlInteract()
+    {
+        if (inputInteract && nearbyInteractables.Count > 0)
+        {
+            Interactable inter = nearbyInteractables[0];
+            ItemData itemData = inter.CurrentItem;
+            hudManager.PopulateLore(itemData);
+        }
+    }
+
+    private void ControlMenu()
+    {
+        // Handle player input when menus are open
+        switch (hudManager.State)
+        {
+            case MenuState.Lore:
+                if (inputInteract && !hudManager.AdvanceLore())
+                {
+                    hudManager.HideMenu(MenuState.Lore);
+                }
+                break;
+            // If no menu is open
+            default:
+                _state = MoveState.Normal;
+                break;
+        }
+    }
+
     private Vector2 GetWallNormal(Vector2 vel)
     {
         Vector2 collide = collideVel;
@@ -55,6 +138,12 @@ public class Player : MonoBehaviour
         float cos = Mathf.Cos(Mathf.Deg2Rad * angle);
         Vector2 normal = Mathf.Abs(cos) * collide;
         return normal;
+    }
+
+    public void LockPlayer()
+    {
+        _state = MoveState.Locked;
+        mover.IsStopped = true;
     }
 
     public void OnCollideWall(Collision2D collision)
@@ -78,12 +167,33 @@ public class Player : MonoBehaviour
         collideVel = Vector2.zero;
     }
 
+    public void OnInteractableEnter(Collider2D other)
+    {
+        if (!other.gameObject.TryGetComponent(out Interactable inter)) return;
+
+        if (inter != null && !nearbyInteractables.Contains(inter))
+        {
+            nearbyInteractables.Add(inter);
+            hudManager.ShowTooltip(inter);
+        }
+    }
+    public void OnInteractableExit(Collider2D other)
+    {
+        if (!other.gameObject.TryGetComponent(out Interactable inter)) return;
+
+        if (inter != null && nearbyInteractables.Contains(inter))
+        {
+            nearbyInteractables.Remove(inter);
+            hudManager.HideTooltip(inter);
+        }
+    }
+
     private void OnDrawGizmosSelected()
     {
         if (!Application.isPlaying) return;
 
         Vector3 pos = transform.position;
-        Vector2 dir = 0.5f * maxSpeed * moveInput;
+        Vector2 dir = 0.5f * maxSpeed * inputMove;
         Vector3 velInput = pos + (Vector3)dir;
         Vector3 velNet = transform.position + (Vector3)mover.Vel;
 
