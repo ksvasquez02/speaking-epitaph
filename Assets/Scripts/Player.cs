@@ -32,7 +32,8 @@ public class Player : MonoBehaviour
     [SerializeField]
     private HUDManager hudManager;
 
-    private Vector2 collideVel;
+    //private Vector2 collideVel;
+    private Dictionary<Collider2D, Vector2> collideVels = new();
     private List<Interactable> nearbyInteractables = new();
 
     public Bounds Bounds
@@ -90,8 +91,12 @@ public class Player : MonoBehaviour
         Vector2 dir = inputMove.normalized;
         Vector2 vel = dir * curSpeed;
 
-        Vector2 normal = GetWallNormal(vel);
-        vel += normal * curSpeed;
+        foreach(Vector2 collide in collideVels.Values)
+        {
+            Vector2 normal = GetWallNormal(vel, collide);
+            vel += normal * vel.magnitude;
+
+        }
 
         vel = Vector2.ClampMagnitude(vel, maxSpeed);
 
@@ -131,9 +136,8 @@ public class Player : MonoBehaviour
         }
     }
 
-    private Vector2 GetWallNormal(Vector2 vel)
+    private Vector2 GetWallNormal(Vector2 vel, Vector2 collide)
     {
-        Vector2 collide = collideVel;
         float angle = Vector2.Angle(vel, collide);
         float cos = Mathf.Cos(Mathf.Deg2Rad * angle);
         Vector2 normal = Mathf.Abs(cos) * collide;
@@ -148,23 +152,19 @@ public class Player : MonoBehaviour
 
     public void OnCollideWall(Collision2D collision)
     {
-        collideVel = Vector2.zero;
+        Vector2 newCollideVel = Vector2.zero;
         foreach (ContactPoint2D contact in collision.contacts)
         {
             Vector2 normal = contact.normal;
-
-            Vector2 point = contact.point + mover.Vel * Time.deltaTime;
-            Vector2 closest = contact.otherCollider.ClosestPoint(point);
-            float distance = Vector2.Distance(closest, point);
-
-            collideVel += normal;
+            newCollideVel += normal;
         }
-        collideVel.Normalize();
+        newCollideVel.Normalize();
+        collideVels[collision.otherCollider] = newCollideVel;
     }
 
     public void OnCollideWallExit(Collision2D collision)
     {
-        collideVel = Vector2.zero;
+        collideVels.Remove(collision.otherCollider);
     }
 
     public void OnInteractableEnter(Collider2D other)
@@ -201,11 +201,14 @@ public class Player : MonoBehaviour
         Gizmos.DrawLine(pos, velInput);
 
         Gizmos.color = Color.red;
-        float angle = Vector2.Angle(dir, collideVel);
-        float cos = Mathf.Cos(Mathf.Deg2Rad * angle);
-        Vector2 normal = Mathf.Abs(cos) * 0.5f * maxSpeed * collideVel;
-        Vector3 velNormal = pos + (Vector3)normal;
-        Gizmos.DrawLine(pos, velNormal);
+        foreach(Vector2 collideVel in collideVels.Values)
+        {
+            float angle = Vector2.Angle(dir, collideVel);
+            float cos = Mathf.Cos(Mathf.Deg2Rad * angle);
+            Vector2 normal = Mathf.Abs(cos) * 0.5f * maxSpeed * collideVel;
+            Vector3 velNormal = pos + (Vector3)normal;
+            Gizmos.DrawLine(pos, velNormal);
+        }
 
         Gizmos.color = Color.blue;
         Gizmos.DrawLine(pos, velNet);
