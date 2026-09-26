@@ -26,6 +26,9 @@ public class ControlManager : MonoBehaviour
     private DeviceType activeDevice = DeviceType.Keyboard;
     private Dictionary<string, BindingNameData> bindingIconData = new();
 
+    [SerializeField]
+    private bool debug = false;
+
     public event Action ActiveDeviceChanged;
 
     public PlayerInput PlayerInput { get { return _playerInput; } }
@@ -58,9 +61,9 @@ public class ControlManager : MonoBehaviour
         public string MOUSE;
         public string KEYBOARD;
 
-        public string GetIconName(ControlManager.DeviceType deviceType)
+        public string GetIconName(DeviceType deviceType)
         {
-            Dictionary<ControlManager.DeviceType, string> names = new()
+            Dictionary<DeviceType, string> names = new()
         {
             { DeviceType.Gamepad, XBOX },
             { DeviceType.Xbox, XBOX },
@@ -75,7 +78,7 @@ public class ControlManager : MonoBehaviour
             return null;
         }
 
-        public static Dictionary<ControlManager.DeviceType, string> DevicePrefix = new()
+        public static Dictionary<DeviceType, string> DevicePrefix = new()
         {
             { DeviceType.Gamepad, "xbox" },
             { DeviceType.Xbox, "xbox" },
@@ -222,7 +225,7 @@ public class ControlManager : MonoBehaviour
 
         if (dic.TryGetValue(subPath, out Sprite sprite))
         {
-            //Debug.Log($"Loaded sprite at \"{sheetPath}\" named \"{subPath}\"");
+            if (debug) Debug.Log($"Loaded sprite at \"{sheetPath}\" named \"{subPath}\"");
             return sprite;
         }
         return null;

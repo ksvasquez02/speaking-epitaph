@@ -28,6 +28,7 @@ public class Interactable : MonoBehaviour
     public int Stage { get { return stage; }  set { stage = value; } }
     public bool IsComplete { get { return stage >= items.Count; } }
     public string TooltipLabel { get { return IsComplete ? "" : GetTypeLabel(CurrentItem.type); } }
+    public bool IsActive {  get { return isActive; } }
 
     private void Awake()
     {

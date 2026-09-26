@@ -19,6 +19,9 @@ public class HUDManager : MonoBehaviour
     private HUDLorePanel loreManager;
     private HUDDialogue dialogueManager;
     private ControlManager controlManager;
+    [SerializeField]
+    private GameObject pointerTarget;
+    private AnimateSingle pointerTargetAnim;
 
     private Player player;
     private MenuState state;
@@ -35,13 +38,18 @@ public class HUDManager : MonoBehaviour
         dialogueManager = GetComponent<HUDDialogue>();
         controlManager = GetComponent<ControlManager>();
 
-        if (loreManager)
+        if (loreManager != null)
         {
             menuPanels.Insert((int)MenuState.Lore, loreManager.Panel);
         }
 
         tooltipIcon = controlManager.GetBindingIcon("Player/Interact");
         controlManager.ActiveDeviceChanged += UpdateTooltipIcon;
+
+        if (pointerTarget != null)
+        {
+            pointerTargetAnim = pointerTarget.GetComponent<AnimateSingle>();
+        }
 
         HideMenu();
     }
@@ -93,14 +101,17 @@ public class HUDManager : MonoBehaviour
 
     #region LoreEntry
     // Lore Entries
-    public void PopulateLore(ItemData item)
+    public void DisplayLore(ItemData item)
     {
         loreManager.PopulateLore(item);
         ShowMenu(MenuState.Lore, true);
+        HideAllTooltips();
     }
     public bool AdvanceLore()
     {
-        return loreManager.AdvanceLore();
+        bool continuing = loreManager.AdvanceLore();
+        if (!continuing) ShowAllTooltips();
+        return continuing;
     }
     #endregion
 
@@ -114,25 +125,49 @@ public class HUDManager : MonoBehaviour
 
     #region Tooltips
     // Tooltips
-    public void ShowTooltip(Interactable interactable)
+    public void DisplayTooltip(Interactable interactable)
     {
         interactable.ShowTooltip(tooltipIcon);
         if (!activeTooltips.Contains(interactable)) activeTooltips.Add(interactable);
     }
-    public void HideTooltip(Interactable interactable)
+
+    public void RemoveTooltip(Interactable interactable)
     {
         interactable.HideTooltip();
         activeTooltips.Remove(interactable);
     }
-    public void UpdateTooltipIcon()
+
+    public void ShowAllTooltips()
     {
-        tooltipIcon = controlManager.GetBindingIcon("Player/Interact");
         foreach (Interactable inter in activeTooltips)
         {
             inter.ShowTooltip(tooltipIcon);
         }
     }
+    public void HideAllTooltips()
+    {
+        foreach (Interactable inter in activeTooltips)
+        {
+            inter.HideTooltip();
+        }
+    }
+
+    public void UpdateTooltipIcon()
+    {
+        tooltipIcon = controlManager.GetBindingIcon("Player/Interact");
+        foreach (Interactable inter in activeTooltips)
+        {
+            if (inter.IsActive)
+                inter.ShowTooltip(tooltipIcon);
+        }
+    }
     #endregion
+
+    public void MovePointer(Vector2 point)
+    {
+        pointerTarget.transform.position = point;
+        pointerTargetAnim.Play();
+    }
 }
 
 public enum MenuState
