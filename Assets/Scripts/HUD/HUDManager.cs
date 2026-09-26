@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
+using static UnityEngine.Rendering.DebugUI;
 
 [RequireComponent(typeof(HUDDialogue))]
 [RequireComponent(typeof(ControlManager))]
@@ -11,16 +12,11 @@ public class HUDManager : MonoBehaviour
     public GameObject menu;
     private readonly List<GameObject> menuPanels = new();
 
-    public GameObject lorePanel;
-    private TextMeshProUGUI loreSpeaker;
-    private TextMeshProUGUI loreText;
-    private Image itemImage;
-    private Queue<LoreEntryData> queuedLore;
-
-
     private readonly List<Interactable> activeTooltips =  new();
     private Sprite tooltipIcon;
 
+    [SerializeField]
+    private HUDLorePanel loreManager;
     private HUDDialogue dialogueManager;
     private ControlManager controlManager;
 
@@ -39,19 +35,15 @@ public class HUDManager : MonoBehaviour
         dialogueManager = GetComponent<HUDDialogue>();
         controlManager = GetComponent<ControlManager>();
 
-        if (lorePanel != null)
+        if (loreManager)
         {
-            Transform lorePanelDialogue = lorePanel.transform.GetChild(0);
-            Transform lorePanelImageCon = lorePanel.transform.GetChild(1);
-            loreSpeaker = lorePanelDialogue.GetChild(0).GetComponent<TextMeshProUGUI>();
-            loreText = lorePanelDialogue.GetChild(1).GetComponent<TextMeshProUGUI>();
-            itemImage = lorePanelImageCon.GetComponentInChildren<Image>();
-            menuPanels.Insert((int)MenuState.Lore, lorePanel);
-            lorePanel.SetActive(false);
+            menuPanels.Insert((int)MenuState.Lore, loreManager.Panel);
         }
 
         tooltipIcon = controlManager.GetBindingIcon("Player/Interact");
         controlManager.ActiveDeviceChanged += UpdateTooltipIcon;
+
+        HideMenu();
     }
     #endregion
 
@@ -103,25 +95,12 @@ public class HUDManager : MonoBehaviour
     // Lore Entries
     public void PopulateLore(ItemData item)
     {
-        if (item.entries == null || item.entries.Length <= 0) return;
-        queuedLore = new Queue<LoreEntryData>(item.entries);
-        LoreEntryData first = queuedLore.Dequeue();
-
-        loreSpeaker.text = item.name;
-        SetLore(first);
+        loreManager.PopulateLore(item);
         ShowMenu(MenuState.Lore, true);
     }
     public bool AdvanceLore()
     {
-        if (queuedLore.Count <= 0) return false;
-        LoreEntryData next = queuedLore.Dequeue();
-        SetLore(next);
-        return true;
-    }
-    private void SetLore(LoreEntryData entry)
-    {
-        loreText.text = entry.text;
-        itemImage.sprite = entry.image;
+        return loreManager.AdvanceLore();
     }
     #endregion
 

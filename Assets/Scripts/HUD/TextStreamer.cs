@@ -1,25 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using TMPro;
 using UnityEngine;
+using static Unity.Burst.Intrinsics.X86.Avx;
 
 public class TextStreamer : MonoBehaviour
 {
-    [SerializeField]
-    private TextMeshProUGUI tmpSpeaker;
-    private TextMeshProUGUI tmpText;
-    private Animator animator;
+    private TextMeshProUGUI TMP;
 
-
-    [SerializeField]
-    private float transitionDelay = 0.5f;
-    private static readonly int animParamFade = Animator.StringToHash("Fade");
-    private static readonly int animParamAll = Animator.StringToHash("AllFade");
-
-
-    private string streamText;
-    private int streamIndex = 0;
+    private string text;
+    private int index = 0;
     [SerializeField]
     private float streamSpeed = 100f;
     private float streamTick;
@@ -29,48 +18,50 @@ public class TextStreamer : MonoBehaviour
         get { return 1f / streamSpeed; }
     }
 
-    private void Awake()
+    public void Init(TextMeshProUGUI textMeshPro)
     {
-        streamTick = 1f / streamSpeed;
+        Init(textMeshPro, streamSpeed);
+    }
+    public void Init(TextMeshProUGUI textMeshPro, float speed)
+    {
+        TMP = textMeshPro;
+        streamSpeed = speed;
+        streamTick = 1f / this.streamSpeed;
+        index = 0;
     }
 
-    private void SetDialogue(DialogueEntryData data)
+    public void SetText(string text)
     {
-        tmpSpeaker.text = data.title;
-        tmpText.text = "";
-
-        streamText = data.text;
-        streamIndex = 0;
-
-        animator.SetBool(animParamFade, false);
-        //Invoke(nameof(FadeTextOut), data.time);
+        this.text = text;
+        index = 0;
+        TMP.text = "";
+        Invoke(nameof(StreamNextChar), streamTick);
     }
-
 
     private void StreamNextChar()
     {
-        if (streamText == null) return;
-        if (streamIndex >= streamText.Length)
+        if (text == null) return;
+        if (index >= text.Length)
         {
-            streamIndex = 0;
+            index = 0;
             return;
         }
 
-        if (streamText[streamIndex] == '<')
+        if (text[index] == '<')
         {
-            int closingIndex = streamText.IndexOf('>', streamIndex);
-            if (closingIndex > 0) { streamIndex = closingIndex + 1; }
+            int closingIndex = text.IndexOf('>', index);
+            if (closingIndex > 0) { index = closingIndex + 1; }
         }
-        else if (streamText[streamIndex] == '\\')
+        else if (text[index] == '\\')
         {
-            if (streamText[streamIndex + 1] == 'n') { streamIndex++; }
+            if (text[index + 1] == 'n') { index++; }
         }
 
-        string modText = streamText.Insert(streamIndex + 1, "<color=#ffffff00>");
+        string modText = text.Insert(index + 1, "<color=#ffffff00>");
 
-        tmpText.text = modText;
+        TMP.text = modText;
 
-        streamIndex++;
-        Invoke(nameof(StreamNextChar), StreamTick);
+        index++;
+        Invoke(nameof(StreamNextChar), streamTick);
     }
 }

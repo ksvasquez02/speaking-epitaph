@@ -33,6 +33,7 @@ public class Player : MonoBehaviour
     private HUDManager hudManager;
 
     //private Vector2 collideVel;
+    [SerializeField]
     private Dictionary<Collider2D, Vector2> collideVels = new();
     private List<Interactable> nearbyInteractables = new();
 
@@ -53,8 +54,8 @@ public class Player : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ia_move = InputSystem.actions.FindAction("Move");
-        ia_interact = InputSystem.actions.FindAction("Interact");
+        ia_move = playerInput.actions.FindAction("Move");
+        ia_interact = playerInput.actions.FindAction("Interact");
         _state = MoveState.Normal;
     }
 
@@ -159,12 +160,12 @@ public class Player : MonoBehaviour
             newCollideVel += normal;
         }
         newCollideVel.Normalize();
-        collideVels[collision.otherCollider] = newCollideVel;
+        collideVels[collision.collider] = newCollideVel;
     }
 
     public void OnCollideWallExit(Collision2D collision)
     {
-        collideVels.Remove(collision.otherCollider);
+        collideVels.Remove(collision.collider);
     }
 
     public void OnInteractableEnter(Collider2D other)
