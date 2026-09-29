@@ -12,33 +12,33 @@ namespace Epitaph.UI.Dialogue
         [SerializeField]
         private string id;
         [SerializeField]
-        private DialogueLine[] lines;
+        private IDialogueLine[] lines;
         [SerializeReference]
         private Dialogue[] subDialogues;
 
-        public DialogueLine[] Lines { get { return lines; } }
+        public IDialogueLine[] Lines { get { return lines; } }
         public Dialogue[] SubDialogues { get { return subDialogues; } }
         public int Length { get { return lines.Length; } }
 
-        public DialogueLine this[int index]
+        public IDialogueLine this[int index]
         {
             get { return lines[index]; }
             set { lines[index] = value; }
         }
 
-        public Dialogue(string id, DialogueLine[] lines, Dialogue[] sub)
+        public Dialogue(string id, IDialogueLine[] lines, Dialogue[] sub)
         {
             this.id = id;
             this.lines = lines;
             subDialogues = sub;
         }
 
-        public Dialogue(string id, DialogueLine[] lines) :
+        public Dialogue(string id, IDialogueLine[] lines) :
             this(id, lines, new Dialogue[0])
         { }
 
         public Dialogue() :
-            this(null, new DialogueLine[0], new Dialogue[0])
+            this(null, new IDialogueLine[0], new Dialogue[0])
         { }
 
         public Dialogue GetSub(int index)

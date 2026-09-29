@@ -23,13 +23,9 @@ public class Player : MonoBehaviour
     private InputAction ia_click;
 
     private Vector2 inMove;
-    [SerializeField]
     private Vector2 inPoint;
-    [SerializeField]
     private bool inHoldPrimary;
-    [SerializeField]
     private bool inPressInteract;
-    [SerializeField]
     private bool inUIPressSubmit;
 
     [SerializeField]
