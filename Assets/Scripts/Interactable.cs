@@ -16,6 +16,8 @@ public class Interactable : MonoBehaviour
     private GameObject tooltip;
     private TextMeshProUGUI tooltipText;
     private Image tooltipImage;
+    [SerializeField]
+    private Vector2 tooltipOffset = Vector2.zero;
 
     public ItemData CurrentItem
     {
@@ -39,6 +41,12 @@ public class Interactable : MonoBehaviour
             tooltipImage = keyContainer.GetChild(0).GetComponent<Image>();
             tooltip.SetActive(false);
         }
+    }
+    void LateUpdate()
+    {
+        Vector2 worldPos = transform.position + (Vector3)tooltipOffset;
+        Vector2 screenPos = Camera.main.WorldToScreenPoint(worldPos);
+        tooltip.transform.position = screenPos;
     }
 
     public void ShowTooltip(Sprite icon = null)

@@ -9,7 +9,7 @@ public class HUDDialogue : MonoBehaviour
     private TextMeshProUGUI tmpSpeaker;
     private TextMeshProUGUI tmpText;
     private Animator animator;
-    private readonly Queue<DialogueEntryData> queuedEntries = new();
+    private readonly Queue<ChatterEntryData> queuedEntries = new();
 
     [SerializeField]
     private float transitionDelay = 0.5f;
@@ -46,11 +46,11 @@ public class HUDDialogue : MonoBehaviour
         if (!dia.isActive) return;
         dia.isActive = false;
 
-        foreach (DialogueEntryData entry in dia.entries)
+        foreach (ChatterEntryData entry in dia.entries)
         {
             queuedEntries.Enqueue(entry);
         }
-        DialogueEntryData first = queuedEntries.Dequeue();
+        ChatterEntryData first = queuedEntries.Dequeue();
 
         panel.SetActive(true);
 
@@ -82,12 +82,12 @@ public class HUDDialogue : MonoBehaviour
             Invoke(nameof(FadePanelOut), 1f);
             return;
         }
-        DialogueEntryData next = queuedEntries.Dequeue();
+        ChatterEntryData next = queuedEntries.Dequeue();
 
         SetDialogue(next);
     }
 
-    private void SetDialogue(DialogueEntryData data)
+    private void SetDialogue(ChatterEntryData data)
     {
         tmpSpeaker.text = data.title;
         tmpText.text = "";

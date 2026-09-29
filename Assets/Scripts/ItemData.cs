@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Epitaph.UI.Dialogue;
 
 [Serializable]
 public struct ItemData
@@ -9,7 +10,7 @@ public struct ItemData
     public string name;
     public Sprite image;
     public string desc;
-    public LoreEntryData[] entries;
+    public Dialogue entries;
 }
 
 [Serializable]

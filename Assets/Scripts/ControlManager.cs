@@ -99,6 +99,11 @@ public class ControlManager : MonoBehaviour
         InputSystem.onActionChange += OnActionPerformed;
     }
 
+    private void SetMap()
+    {
+        _playerInput.SwitchCurrentActionMap("UI");
+    }
+
     private void OnActionPerformed(object obj, InputActionChange change)
     {
         if (change == InputActionChange.ActionPerformed)

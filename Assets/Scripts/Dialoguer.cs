@@ -5,11 +5,11 @@ using System.Collections.Generic;
 public class Dialoguer : MonoBehaviour
 {
     public bool isActive = true;
-    public List<DialogueEntryData> entries = new();
+    public List<ChatterEntryData> entries = new();
 }
 
 [Serializable]
-public struct DialogueEntryData
+public struct ChatterEntryData
 {
     public string title;
     public string text;

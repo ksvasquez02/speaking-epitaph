@@ -19,10 +19,18 @@ public class Player : MonoBehaviour
     private InputAction ia_point;
     private InputAction ia_primary;
     private InputAction ia_interact;
+    private InputAction ia_submit;
+    private InputAction ia_click;
+
     private Vector2 inMove;
-    public Vector2 inPoint;
-    public bool inHoldPrimary;
+    [SerializeField]
+    private Vector2 inPoint;
+    [SerializeField]
+    private bool inHoldPrimary;
+    [SerializeField]
     private bool inPressInteract;
+    [SerializeField]
+    private bool inUIPressSubmit;
 
     [SerializeField]
     private MoveState _state;
@@ -31,14 +39,15 @@ public class Player : MonoBehaviour
     [SerializeField]
     public float maxSpeed;
     public BoxCollider2D box;
+    [SerializeField]
     public Vector2 point;
+    [SerializeField]
     public bool isWalk = false;
 
     [Header("Managers")]
     [SerializeField]
     private HUDManager hudManager;
 
-    //private Vector2 collideVel;
     [SerializeField]
     private Dictionary<Collider2D, Vector2> collideVels = new();
     private List<Interactable> nearbyInteractables = new();
@@ -65,6 +74,10 @@ public class Player : MonoBehaviour
         ia_point = playerInput.actions.FindAction("Point");
         ia_primary = playerInput.actions.FindAction("Primary");
         ia_interact = playerInput.actions.FindAction("Interact");
+
+        ia_click = playerInput.actions.FindAction("Click");
+        ia_submit = playerInput.actions.FindAction("Submit");
+
         _state = MoveState.Normal;
     }
 
@@ -72,8 +85,13 @@ public class Player : MonoBehaviour
     {
         inMove = ia_move.ReadValue<Vector2>();
         inPoint = ia_point.ReadValue<Vector2>();
-        inHoldPrimary = ia_primary.IsPressed();
+        bool inPressPrimary = ia_primary.WasPressedThisFrame();
+        inHoldPrimary = ia_primary.IsPressed() && (inPressPrimary || inHoldPrimary);
         inPressInteract = ia_interact.WasPressedThisFrame();
+
+        inUIPressSubmit = ia_submit.WasPressedThisFrame()
+            || ia_click.WasPressedThisFrame()
+            || ia_primary.WasPressedThisFrame();
     }
 
     // Update is called once per frame
@@ -88,6 +106,7 @@ public class Player : MonoBehaviour
                 ControlInteract();
                 break;
             case MoveState.Locked:
+                inHoldPrimary = false;
                 MoveLocked();
                 ControlMenu();
                 break;
@@ -100,8 +119,18 @@ public class Player : MonoBehaviour
         isWalk = isWalk || inHoldPrimary;
         if (inHoldPrimary)
         {
-            point = Camera.main.ScreenToWorldPoint(inPoint);
-            hudManager.MovePointer(point);
+            float clipZero = -Camera.main.transform.position.z;
+            Vector3 clipped = new Vector3(inPoint.x, inPoint.y, clipZero);
+            point = Camera.main.ScreenToWorldPoint(clipped);
+            hudManager.MovePointer(point, inHoldPrimary);
+        }
+        else if (isWalk)
+        {
+            hudManager.ReleasePointer();
+        }
+        else
+        {
+            hudManager.HidePointer();
         }
         Vector2 pointDir = PointWalkDir(point);
 
@@ -156,11 +185,12 @@ public class Player : MonoBehaviour
 
     private void ControlMenu()
     {
+        bool isInteract = inUIPressSubmit || inPressInteract;
         // Handle player input when menus are open
         switch (hudManager.State)
         {
             case MenuState.Lore:
-                if (inPressInteract && !hudManager.AdvanceLore())
+                if (isInteract && !hudManager.AdvanceLore())
                 {
                     hudManager.HideMenu(MenuState.Lore);
                 }
@@ -194,6 +224,8 @@ public class Player : MonoBehaviour
     {
         _state = MoveState.Locked;
         mover.IsStopped = true;
+        isWalk = false;
+        hudManager.HidePointer();
     }
 
     public void OnCollideWall(Collision2D collision)

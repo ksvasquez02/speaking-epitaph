@@ -21,7 +21,7 @@ public class HUDManager : MonoBehaviour
     private ControlManager controlManager;
     [SerializeField]
     private GameObject pointerTarget;
-    private AnimateSingle pointerTargetAnim;
+    private AnimateDouble pointerTargetAnim;
 
     private Player player;
     private MenuState state;
@@ -29,6 +29,7 @@ public class HUDManager : MonoBehaviour
 
     public MenuState State { get { return state; } }
     public List<GameObject> MenuPanels { get { return menuPanels; } }
+
 
     #region Init
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -41,15 +42,16 @@ public class HUDManager : MonoBehaviour
         if (loreManager != null)
         {
             menuPanels.Insert((int)MenuState.Lore, loreManager.Panel);
+            loreManager.Panel.SetActive(true); // Call Awake()
+        }
+
+        if (pointerTarget != null)
+        {
+            pointerTargetAnim = pointerTarget.GetComponent<AnimateDouble>();
         }
 
         tooltipIcon = controlManager.GetBindingIcon("Player/Interact");
         controlManager.ActiveDeviceChanged += UpdateTooltipIcon;
-
-        if (pointerTarget != null)
-        {
-            pointerTargetAnim = pointerTarget.GetComponent<AnimateSingle>();
-        }
 
         HideMenu();
     }
@@ -165,8 +167,24 @@ public class HUDManager : MonoBehaviour
 
     public void MovePointer(Vector2 point)
     {
+        MovePointer(point, false);
+    }
+    public void MovePointer(Vector2 point, bool isHold)
+    {
         pointerTarget.transform.position = point;
         pointerTargetAnim.Play();
+        if (!isHold)
+        {
+            pointerTargetAnim.Continue();
+        }
+    }
+    public void ReleasePointer()
+    {
+        pointerTargetAnim.Continue();
+    }
+    public void HidePointer()
+    {
+        pointerTargetAnim.Stop();
     }
 }
 
