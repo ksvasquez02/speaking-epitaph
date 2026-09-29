@@ -114,7 +114,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void MoveNormal()
+    private void HandlePointWalk()
     {
         isWalk = isWalk || inHoldPrimary;
         if (inHoldPrimary)
@@ -132,12 +132,17 @@ public class Player : MonoBehaviour
         {
             hudManager.HidePointer();
         }
-        Vector2 pointDir = PointWalkDir(point);
+    }
 
+    private void MoveNormal()
+    {
         mover.IsStopped = false;
 
-        float curSpeed = inMove.sqrMagnitude * maxSpeed;
+        HandlePointWalk();
+        Vector2 pointDir = PointWalkDir(point);
+
         Vector2 dir = inMove.normalized;
+        float curSpeed = inMove.sqrMagnitude * maxSpeed;
 
         if (isWalk && inMove.sqrMagnitude < 0.1f)
         {
