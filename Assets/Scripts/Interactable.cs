@@ -8,9 +8,9 @@ public class Interactable : MonoBehaviour
     [SerializeField]
     private bool isActive = true;
     [SerializeField]
-    private List<ItemData> items = new();
+    private List<InteractItem> items = new();
     [SerializeField]
-    private int stage = 0;
+    private int state = 0;
 
     [SerializeField]
     private GameObject tooltip;
@@ -19,16 +19,16 @@ public class Interactable : MonoBehaviour
     [SerializeField]
     private Vector2 tooltipOffset = Vector2.zero;
 
-    public ItemData CurrentItem
+    public InteractItem CurrentItem
     {
         get
         {
-            if (items == null || stage >= items.Count) return new ItemData();
-            return items[stage];
+            if (items == null || state >= items.Count) return new InteractItem();
+            return items[state];
         }
     }
-    public int Stage { get { return stage; }  set { stage = value; } }
-    public bool IsComplete { get { return stage >= items.Count; } }
+    public int State { get { return state; }  set { state = value; } }
+    public bool IsComplete { get { return state >= items.Count; } }
     public string TooltipLabel { get { return IsComplete ? "" : GetTypeLabel(CurrentItem.type); } }
     public bool IsActive {  get { return isActive; } }
 

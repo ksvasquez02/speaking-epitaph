@@ -20,11 +20,13 @@ public class HUDLorePanel : MonoBehaviour {
     [SerializeField]
     private GameObject choicePrefab;
 
-    private Queue<IDialogueLine> queuedLore;
+    private InteractItem curentItem;
+    private Queue<DialogueLine> queuedLore;
 
     private TextStreamer tStream;
 
-    public GameObject Panel {  get { return panel; } }
+    public GameObject Panel { get { return panel; } }
+    public InteractItem CurrentItem { get { return curentItem; } }
 
     void Awake()
     {
@@ -37,33 +39,35 @@ public class HUDLorePanel : MonoBehaviour {
     }
 
 
-    public void PopulateLore(ItemData item)
+    public bool PopulateLore(InteractItem item)
     {
-        if (item.entries == null || item.entries.Length <= 0) return;
-        queuedLore = new Queue<IDialogueLine>(item.entries.Lines);
-        IDialogueLine first = queuedLore.Dequeue();
+        if (item.entries == null || item.entries.Length <= 0) return false;
+        curentItem = item;
+        queuedLore = new Queue<DialogueLine>(item.entries.Lines);
+        DialogueLine first = queuedLore.Dequeue();
 
         loreSpeaker.text = item.name;
         SetLore(first);
+        return true;
     }
 
     public bool AdvanceLore()
     {
         if (queuedLore.Count <= 0) return false;
-        IDialogueLine next = queuedLore.Dequeue();
+        DialogueLine next = queuedLore.Dequeue();
         SetLore(next);
         return true;
     }
 
-    private void SetLore(IDialogueLine entry)
+    private void SetLore(DialogueLine entry)
     {
-        tStream.SetText(entry.Text);
-        loreSpeaker.text = entry.Speaker;
+        tStream.SetText(entry.text);
+        loreSpeaker.text = entry.speaker;
 
-        if (entry.Image != null)
+        if (entry.image != null)
         {
             itemImage.gameObject.SetActive(true);
-            itemImage.sprite = entry.Image;
+            itemImage.sprite = entry.image;
         } else
         {
             itemImage.gameObject.SetActive(false);
@@ -74,11 +78,11 @@ public class HUDLorePanel : MonoBehaviour {
             child.gameObject.SetActive(false);
         }
 
-        if (entry is DialogueChoiceLine choiceLine)
+        if (entry.type == Dialogue.Type.Choice)
         {
-            for (int i = 0; i < choiceLine.choices.Count; i++)
+            for (int i = 0; i < entry.choices.Count; i++)
             {
-                DialogueChoice choice = choiceLine.choices[i];
+                DialogueChoice choice = entry.choices[i];
                 GameObject child;
                 if (i < choiceWrapper.transform.childCount)
                 {

@@ -131,8 +131,10 @@ GameObject:
   - component: {fileID: 296806661}
   - component: {fileID: 296806660}
   - component: {fileID: 296806659}
+  - component: {fileID: 296806663}
+  - component: {fileID: 296806664}
   m_Layer: 0
-  m_Name: Square (1)
+  m_Name: Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -285,6 +287,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
+--- !u!114 &296806663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296806658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95edb517c177584b8002ee63ff65a4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  isActivated: 0
+  distance: 5
+--- !u!114 &296806664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296806658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a56b35b1a41e63249b23ddf2a103b728, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mover
+  Dir: {x: 0, y: -1}
+  Speed: 1
+  IsStopped: 1
 --- !u!1 &336826532
 GameObject:
   m_ObjectHideFlags: 0
@@ -1021,6 +1052,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39255a5514e0f674495dceb4ef6fd3e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HUDLorePanel
+--- !u!114 &909211239 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5404905081513332558, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+  m_PrefabInstance: {fileID: 6627360736163304160}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &956583482
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1324,7 +1366,7 @@ GameObject:
   - component: {fileID: 1192523416}
   - component: {fileID: 1192523415}
   m_Layer: 0
-  m_Name: Square
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1488,6 +1530,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+--- !u!114 &1470152855 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7913595337651184690, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+  m_PrefabInstance: {fileID: 6627360736163304160}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1645227726 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7968376619077625704, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+  m_PrefabInstance: {fileID: 6627360736163304160}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1735875982
 GameObject:
   m_ObjectHideFlags: 0
@@ -1799,6 +1863,30 @@ PrefabInstance:
     - target: {fileID: 6607604579455184628, guid: 5e88411638486ce42808bc0659a10670, type: 3}
       propertyPath: tooltipOffset.y
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6607604579455184628, guid: 5e88411638486ce42808bc0659a10670, type: 3}
+      propertyPath: items.Array.data[0].interactEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6607604579455184628, guid: 5e88411638486ce42808bc0659a10670, type: 3}
+      propertyPath: items.Array.data[0].interactEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 296806663}
+    - target: {fileID: 6607604579455184628, guid: 5e88411638486ce42808bc0659a10670, type: 3}
+      propertyPath: items.Array.data[0].interactEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6607604579455184628, guid: 5e88411638486ce42808bc0659a10670, type: 3}
+      propertyPath: items.Array.data[0].interactEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnActivate
+      objectReference: {fileID: 0}
+    - target: {fileID: 6607604579455184628, guid: 5e88411638486ce42808bc0659a10670, type: 3}
+      propertyPath: items.Array.data[0].interactEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: DeviceDoor, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6607604579455184628, guid: 5e88411638486ce42808bc0659a10670, type: 3}
+      propertyPath: items.Array.data[0].interactEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6823250201379873727, guid: 5e88411638486ce42808bc0659a10670, type: 3}
       propertyPath: m_Pivot.y
@@ -2272,6 +2360,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5845593136838462102, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: loreText
+      value: 
+      objectReference: {fileID: 909211239}
+    - target: {fileID: 5845593136838462102, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: itemImage
+      value: 
+      objectReference: {fileID: 1470152855}
+    - target: {fileID: 5845593136838462102, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: loreSpeaker
+      value: 
+      objectReference: {fileID: 1645227726}
+    - target: {fileID: 5845593136838462102, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: choicePrefab
+      value: 
+      objectReference: {fileID: 2809797664692785423, guid: ac08bfe28d49f6a47bb17c1dd8eaac74, type: 3}
+    - target: {fileID: 5845593136838462102, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: choiceWrapper
+      value: 
+      objectReference: {fileID: 336826532}
     - target: {fileID: 7279160396447284088, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: m_Name
       value: UI

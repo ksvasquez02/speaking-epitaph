@@ -3,7 +3,7 @@ using UnityEngine;
 public class ButtonItem : MonoBehaviour
 {
     public HUDManager hud;
-    public ItemData item;
+    public InteractItem item;
 
     public void DisplayItem()
     {

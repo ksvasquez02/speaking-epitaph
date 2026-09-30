@@ -3,6 +3,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEditor.Progress;
 using static UnityEngine.Rendering.DebugUI;
 
 [RequireComponent(typeof(HUDDialogue))]
@@ -103,16 +104,27 @@ public class HUDManager : MonoBehaviour
 
     #region LoreEntry
     // Lore Entries
-    public void DisplayLore(ItemData item)
+    public void DisplayLore(InteractItem item)
     {
-        loreManager.PopulateLore(item);
-        ShowMenu(MenuState.Lore, true);
-        HideAllTooltips();
+        bool isLore = loreManager.PopulateLore(item);
+        if (isLore)
+        {
+            ShowMenu(MenuState.Lore, true);
+            HideAllTooltips();
+        }
+        else
+        {
+            item.interactEvent?.Invoke(item);
+        }
     }
     public bool AdvanceLore()
     {
         bool continuing = loreManager.AdvanceLore();
-        if (!continuing) ShowAllTooltips();
+        if (!continuing)
+        {
+            ShowAllTooltips();
+            loreManager.CurrentItem.interactEvent?.Invoke(loreManager.CurrentItem);
+        }
         return continuing;
     }
     #endregion

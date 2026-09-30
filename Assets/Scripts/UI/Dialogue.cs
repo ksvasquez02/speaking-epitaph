@@ -9,36 +9,42 @@ namespace Epitaph.UI.Dialogue
     [Serializable]
     public class Dialogue
     {
+        public enum Type
+        {
+            Normal,
+            Choice
+        }
+
         [SerializeField]
         private string id;
         [SerializeField]
-        private IDialogueLine[] lines;
+        private List<DialogueLine> lines;
         [SerializeReference]
         private Dialogue[] subDialogues;
 
-        public IDialogueLine[] Lines { get { return lines; } }
+        public List<DialogueLine> Lines { get { return lines; } }
         public Dialogue[] SubDialogues { get { return subDialogues; } }
-        public int Length { get { return lines.Length; } }
+        public int Length { get { return lines.Count; } }
 
-        public IDialogueLine this[int index]
+        public DialogueLine this[int index]
         {
             get { return lines[index]; }
             set { lines[index] = value; }
         }
 
-        public Dialogue(string id, IDialogueLine[] lines, Dialogue[] sub)
+        public Dialogue(string id, List<DialogueLine> lines, Dialogue[] sub)
         {
             this.id = id;
             this.lines = lines;
             subDialogues = sub;
         }
 
-        public Dialogue(string id, IDialogueLine[] lines) :
+        public Dialogue(string id, List<DialogueLine> lines) :
             this(id, lines, new Dialogue[0])
         { }
 
         public Dialogue() :
-            this(null, new IDialogueLine[0], new Dialogue[0])
+            this(null, new List<DialogueLine>(), new Dialogue[0])
         { }
 
         public Dialogue GetSub(int index)
@@ -48,36 +54,14 @@ namespace Epitaph.UI.Dialogue
         }
     }
 
-    public interface IDialogueLine
-    {
-        public abstract string Speaker { get; }
-        public abstract string Text { get; }
-        public abstract Sprite Image { get; }
-    }
-
     [Serializable]
-    public struct DialogueLine : IDialogueLine
+    public struct DialogueLine
     {
-        public string speaker;
-        public string text;
-        public Sprite image;
-
-        public string Speaker { get { return speaker; } }
-        public string Text { get { return text; } }
-        public Sprite Image { get { return image; } }
-    }
-
-    [Serializable]
-    public struct DialogueChoiceLine : IDialogueLine
-    {
+        public Dialogue.Type type;
         public string speaker;
         public string text;
         public Sprite image;
         public List<DialogueChoice> choices;
-
-        public string Speaker { get { return speaker; } }
-        public string Text { get { return text; } }
-        public Sprite Image { get { return image; } }
     }
 
     [Serializable]

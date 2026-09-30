@@ -179,7 +179,7 @@ public class Player : MonoBehaviour
         if (inPressInteract && nearbyInteractables.Count > 0)
         {
             Interactable inter = nearbyInteractables[0];
-            ItemData itemData = inter.CurrentItem;
+            InteractItem itemData = inter.CurrentItem;
             hudManager.DisplayLore(itemData);
         }
     }
