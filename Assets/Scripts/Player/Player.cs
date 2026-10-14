@@ -191,10 +191,10 @@ public class Player : MonoBehaviour
         switch (hudManager.State)
         {
             case MenuState.Lore:
-                if (isInteract && !hudManager.AdvanceLore())
-                {
-                    hudManager.HideMenu(MenuState.Lore);
-                }
+                //if (isInteract && !hudManager.AdvanceLore())
+                //{
+                //    hudManager.HideMenu(MenuState.Lore);
+                //}
                 break;
             // If no menu is open
             default:

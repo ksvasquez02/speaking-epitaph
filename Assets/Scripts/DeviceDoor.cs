@@ -1,3 +1,4 @@
+using Epitaph.UI.Dialogue;
 using UnityEngine;
 
 [RequireComponent(typeof(Mover))]
@@ -50,7 +51,7 @@ public class DeviceDoor : MonoBehaviour
         }
     }
 
-    public void OnActivate(InteractItem interact)
+    public void OnActivate(LineEventData eventData)
     {
         isActivated = true;
         if (canReverse)

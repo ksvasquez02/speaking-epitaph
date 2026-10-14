@@ -1,7 +1,6 @@
 ﻿using System;
 using TMPro;
 using UnityEngine;
-using static Unity.Burst.Intrinsics.X86.Avx;
 
 public class TextStreamer : MonoBehaviour
 {
@@ -35,6 +34,7 @@ public class TextStreamer : MonoBehaviour
         this.text = text;
         index = 0;
         TMP.text = "";
+        CancelInvoke();
         Invoke(nameof(StreamNextChar), streamTick);
     }
 

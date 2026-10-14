@@ -10,7 +10,7 @@ public struct InteractItem
     public ItemType type;
     public string name;
     public Dialogue entries;
-    public UnityEvent<InteractItem> interactEvent;
+    //public UnityEvent<InteractItem> interactEvent;
 }
 
 public enum ItemType

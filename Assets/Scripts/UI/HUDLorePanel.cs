@@ -1,8 +1,11 @@
+using Epitaph.UI.Dialogue;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using Epitaph.UI.Dialogue;
 
 [RequireComponent(typeof(TextStreamer))]
 public class HUDLorePanel : MonoBehaviour {
@@ -20,13 +23,15 @@ public class HUDLorePanel : MonoBehaviour {
     [SerializeField]
     private GameObject choicePrefab;
 
-    private InteractItem curentItem;
-    private Queue<DialogueLine> queuedLore;
+    private InteractItem item;
+    private Dialogue.Node current;
+    //private Queue<DialogueLine> queuedLore;
 
     private TextStreamer tStream;
 
     public GameObject Panel { get { return panel; } }
-    public InteractItem CurrentItem { get { return curentItem; } }
+    public InteractItem Item { get { return item; } }
+    public DialogueLine CurentLine { get { return current.data; } }
 
     void Awake()
     {
@@ -36,27 +41,45 @@ public class HUDLorePanel : MonoBehaviour {
 
         tStream = GetComponent<TextStreamer>();
         tStream.Init(loreText);
-    }
 
+        if (choiceWrapper)
+        {
+            GameObject firstChoice = SummonChoiceButton(0);
+            firstChoice.SetActive(false);
+        }
+    }
 
     public bool PopulateLore(InteractItem item)
     {
-        if (item.entries == null || item.entries.Length <= 0) return false;
-        curentItem = item;
-        queuedLore = new Queue<DialogueLine>(item.entries.Lines);
-        DialogueLine first = queuedLore.Dequeue();
+        if (item.entries == null || item.entries.Count <= 0) return false;
+        this.item = item;
 
         loreSpeaker.text = item.name;
-        SetLore(first);
+
+        current = item.entries.First;
+
+        SetLore(CurentLine);
         return true;
     }
 
+    public bool AdvanceLore(int index)
+    {
+        if (current == null || current.children.Count <= 0) return false;
+
+        current = current.Next(index);
+
+        SetLore(CurentLine);
+        return true;
+    }
     public bool AdvanceLore()
     {
-        if (queuedLore.Count <= 0) return false;
-        DialogueLine next = queuedLore.Dequeue();
-        SetLore(next);
-        return true;
+        if (current != null && current.children.Count > 1)
+        {
+            Debug.Log("A choice must be made!");
+            return true; // A choice must be made
+        }
+
+        return AdvanceLore(0);
     }
 
     private void SetLore(DialogueLine entry)
@@ -78,25 +101,60 @@ public class HUDLorePanel : MonoBehaviour {
             child.gameObject.SetActive(false);
         }
 
-        if (entry.type == Dialogue.Type.Choice)
+        SetChoices(entry);
+
+        LineEventData eventData = new()
         {
-            for (int i = 0; i < entry.choices.Count; i++)
-            {
-                DialogueChoice choice = entry.choices[i];
-                GameObject child;
-                if (i < choiceWrapper.transform.childCount)
-                {
-                    child = choiceWrapper.transform.GetChild(i).gameObject;
-                }
-                else
-                {
-                    child = Instantiate(choicePrefab);
-                    child.transform.SetParent(transform);
-                }
-                TextMeshProUGUI choiceText = child.GetComponent<TextMeshProUGUI>();
-                choiceText.text = choice.text;
-                child.SetActive(true);
-            }
+            line = entry,
+            dialogue = item.entries
+        };
+        entry.lineEvent?.Invoke(eventData);
+    }
+
+    private void SetChoices(DialogueLine entry)
+    {
+        foreach (Transform child in choiceWrapper.transform)
+        {
+            child.gameObject.SetActive(false);
         }
+
+        if (entry.choices.Count == 0)
+        {
+            EventSystem.current.SetSelectedGameObject(gameObject);
+        }
+
+        for (int i = 0; i < entry.choices.Count; i++)
+        {
+            Choice choice = entry.choices[i];
+            GameObject choiceGO = SummonChoiceButton(i);
+
+            if (i == 0)
+            {
+                Button choiceBtn = choiceGO.GetComponent<Button>();
+                choiceBtn.Select();
+            }
+
+            UIDialogueChoice choiceData = choiceGO.GetComponent<UIDialogueChoice>();
+            choiceData.choiceId = i;
+
+            TextMeshProUGUI choiceText = choiceGO.GetComponentInChildren<TextMeshProUGUI>();
+            choiceText.text = choice.text;
+
+            choiceGO.SetActive(true);
+        }
+    }
+
+    private GameObject SummonChoiceButton(int index)
+    {
+        GameObject choiceGO;
+        if (index < choiceWrapper.transform.childCount)
+        {
+            choiceGO = choiceWrapper.transform.GetChild(index).gameObject;
+        }
+        else
+        {
+            choiceGO = Instantiate(choicePrefab, choiceWrapper.transform);
+        }
+        return choiceGO;
     }
 }

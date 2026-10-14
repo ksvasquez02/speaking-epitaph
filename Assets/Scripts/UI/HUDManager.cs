@@ -2,9 +2,10 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
 using UnityEngine.UI;
-using static UnityEditor.Progress;
-using static UnityEngine.Rendering.DebugUI;
 
 [RequireComponent(typeof(HUDDialogue))]
 [RequireComponent(typeof(ControlManager))]
@@ -25,6 +26,7 @@ public class HUDManager : MonoBehaviour
     private AnimateDouble pointerTargetAnim;
 
     private Player player;
+    [SerializeField]
     private MenuState state;
     private int previousState = -1;
 
@@ -74,7 +76,9 @@ public class HUDManager : MonoBehaviour
         }
         menuPanels[(int)stateId].SetActive(true);
         menu.SetActive(true);
+
         player.LockPlayer();
+        controlManager.PlayerInput.SwitchCurrentActionMap("UI");
 
         return !isAlreadyActive;
     }
@@ -85,9 +89,10 @@ public class HUDManager : MonoBehaviour
 
     public void HideMenu()
     {
-        menu.SetActive(false);
         state = MenuState.None;
         previousState = -1;
+        menu.SetActive(false);
+        controlManager.PlayerInput.SwitchCurrentActionMap("Player");
     }
     public void HideMenu(int stateId)
     {
@@ -106,26 +111,23 @@ public class HUDManager : MonoBehaviour
     // Lore Entries
     public void DisplayLore(InteractItem item)
     {
-        bool isLore = loreManager.PopulateLore(item);
-        if (isLore)
+        bool hasLore = loreManager.PopulateLore(item);
+        if (hasLore)
         {
             ShowMenu(MenuState.Lore, true);
             HideAllTooltips();
-        }
-        else
-        {
-            item.interactEvent?.Invoke(item);
+            SetSelected(loreManager.gameObject);
         }
     }
-    public bool AdvanceLore()
+    public void AdvanceLore()
     {
-        bool continuing = loreManager.AdvanceLore();
-        if (!continuing)
+        SetSelected(loreManager.gameObject);
+        bool hasNext = loreManager.AdvanceLore();
+        if (!hasNext)
         {
+            HideMenu(MenuState.Lore);
             ShowAllTooltips();
-            loreManager.CurrentItem.interactEvent?.Invoke(loreManager.CurrentItem);
         }
-        return continuing;
     }
     #endregion
 
@@ -197,6 +199,42 @@ public class HUDManager : MonoBehaviour
     public void HidePointer()
     {
         pointerTargetAnim.Stop();
+    }
+
+    public void SetSelected(GameObject selectable)
+    {
+        EventSystem.current.SetSelectedGameObject(selectable);
+    }
+    public void SetFirstSelected(GameObject selectable)
+    {
+        EventSystem.current.firstSelectedGameObject = selectable;
+    }
+
+    public void OnClick(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return;
+
+        bool isPressed = context.ReadValueAsButton();
+        if (isPressed)
+        {
+            HandleInputClick();
+        }
+    }
+    public void OnSubmit(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return;
+
+        HandleInputClick();
+    }
+    public void HandleInputClick()
+    {
+        switch (state)
+        {
+            case MenuState.Lore:
+                AdvanceLore();
+                break;
+            default: break;
+        }
     }
 }
 

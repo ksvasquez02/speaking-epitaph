@@ -244,4 +244,6 @@ public class ControlManager : MonoBehaviour
         bindingIconData = cpwGamepad.data.ToDictionary(d => d.BUTTON);
     }
     #endregion
+
+
 }
