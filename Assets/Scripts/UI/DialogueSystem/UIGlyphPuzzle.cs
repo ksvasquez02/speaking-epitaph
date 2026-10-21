@@ -19,14 +19,15 @@ namespace Epitaph.UI.DialogueSystem
         private bool isPhonetic = false;
 
         [SerializeField]
-        private int[] solution;
+        private Glyph[] solution;
 
-        private int[] slots;
+        private UIGlyphDisplay[] slots;
 
         // Use this for initialization
         void Start()
         {
-
+            PopulateSlots();
+            PopulateInputs();
         }
 
         // Update is called once per frame
@@ -35,25 +36,78 @@ namespace Epitaph.UI.DialogueSystem
 
         }
 
-        public void SetSlots(int[] slots)
+        public void SetSlots(Glyph[] slots)
         {
-            this.slots = slots;
             PopulateSlots();
         }
 
         public void PopulateSlots()
         {
+            slots = new UIGlyphDisplay[solution.Length];
             for (int i = 0; i < solution.Length; i++)
             {
-                SummonButton(i, glyphSlotPrefab, glyphSlotWrapper);
+                GameObject button = SummonButton(i, glyphSlotPrefab, glyphSlotWrapper);
+                UIGlyphDisplay display = button.GetComponent<UIGlyphDisplay>();
+                display.EmptyGylph();
+                slots[i] = display; 
             }
         }
 
-        public void InsertGlyph(int index, int glyph)
+        public void PopulateInputs()
         {
-            GameObject slot = transform.GetChild(index).gameObject;
-            // set glyph data
-            slots[index] = glyph;
+            int i = 0;
+            foreach (Glyph g in GlyphSet.Glyphs)
+            {
+                GameObject button = SummonButton(i, glyphInputPrefab, glyphInputWrapper);
+                UIGlyphDisplay display = button.GetComponent<UIGlyphDisplay>();
+                display.SetGlyph(g);
+                i++;
+            }
+        }
+
+        public void InsertGlyph(Glyph glyph)
+        {
+            int index = GetNextIndex();
+            if (index >= 0)
+            {
+                InsertGlyph(index, glyph);
+            }
+            else
+            {
+                Debug.Log("Puzzle | No more room!");
+            }
+        }
+
+        public void InsertGlyph(int index, Glyph glyph)
+        {
+            UIGlyphDisplay display = slots[index];
+            display.SetGlyph(glyph);
+        }
+
+        public int GetNextIndex()
+        {
+            int firstEmpty = -1;
+
+            for (int i = 0; i < slots.Length && firstEmpty < 0; i++)
+            {
+                Glyph g = slots[i].Glyph;
+                if (g == Glyph.None)
+                {
+                    firstEmpty = i;
+                }
+            }
+
+            return firstEmpty;
+        }
+
+        public bool TestAnswer()
+        {
+            bool isEqual = true;
+            for (int i = 0; i < solution.Length; i++)
+            {
+                isEqual = isEqual && solution[i] == slots[i].Glyph;
+            }
+            return isEqual;
         }
 
         private GameObject SummonButton(int index, GameObject prefab, GameObject parent)
@@ -70,14 +124,5 @@ namespace Epitaph.UI.DialogueSystem
             return childGO;
         }
 
-        public bool TestAnswer()
-        {
-            bool isEqual = true;
-            for (int i = 0; i <solution.Length; i++)
-            {
-                isEqual = isEqual && solution[i] == slots[i];
-            }
-            return isEqual;
-        }
     }
 }

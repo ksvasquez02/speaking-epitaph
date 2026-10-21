@@ -9,7 +9,6 @@ namespace Epitaph.UI
     [RequireComponent(typeof(Selectable))]
     public class UISubPanel : MonoBehaviour
     {
-        [SerializeField]
         private Selectable selectable;
 
         public GameObject Panel { get { return selectable.gameObject; } }

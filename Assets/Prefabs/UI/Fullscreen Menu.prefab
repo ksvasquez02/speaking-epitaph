@@ -16,7 +16,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3214744762175306778
 RectTransform:
   m_ObjectHideFlags: 0
@@ -233,6 +233,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3214744762175306778}
     m_Modifications:
+    - target: {fileID: 1121313884576089038, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1121313884576089038, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1121313884576089038, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1122126378974811084, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -313,9 +325,53 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1876128060094749768, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1876128060094749768, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1876128060094749768, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1876128060094749768, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1876128060094749768, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4038736508045199852, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4038736508045199852, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4038736508045199852, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4038736508045199852, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4038736508045199852, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6198470344251601245, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
       propertyPath: m_Name
       value: Lore Panel
+      objectReference: {fileID: 0}
+    - target: {fileID: 6926509744550516827, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -335,6 +391,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3214744762175306778}
     m_Modifications:
+    - target: {fileID: 4900649668830628243, guid: 7c11c36de0b15ce48931f7a82cf3678f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4900649668830628243, guid: 7c11c36de0b15ce48931f7a82cf3678f, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4900649668830628243, guid: 7c11c36de0b15ce48931f7a82cf3678f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 390
+      objectReference: {fileID: 0}
+    - target: {fileID: 4900649668830628243, guid: 7c11c36de0b15ce48931f7a82cf3678f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 195
+      objectReference: {fileID: 0}
+    - target: {fileID: 4900649668830628243, guid: 7c11c36de0b15ce48931f7a82cf3678f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5151385195570775049, guid: 7c11c36de0b15ce48931f7a82cf3678f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5151385195570775049, guid: 7c11c36de0b15ce48931f7a82cf3678f, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5151385195570775049, guid: 7c11c36de0b15ce48931f7a82cf3678f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 390
+      objectReference: {fileID: 0}
+    - target: {fileID: 5151385195570775049, guid: 7c11c36de0b15ce48931f7a82cf3678f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 195
+      objectReference: {fileID: 0}
+    - target: {fileID: 5151385195570775049, guid: 7c11c36de0b15ce48931f7a82cf3678f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6326599033529397562, guid: 7c11c36de0b15ce48931f7a82cf3678f, type: 3}
       propertyPath: m_Name
       value: Pause Panel
