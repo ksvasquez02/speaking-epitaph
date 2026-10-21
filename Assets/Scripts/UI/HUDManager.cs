@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 using UnityEngine.UI;
 
-[RequireComponent(typeof(HUDDialogue))]
+[RequireComponent(typeof(HUDCommentary))]
 [RequireComponent(typeof(ControlManager))]
 public class HUDManager : MonoBehaviour
 {
@@ -18,8 +18,8 @@ public class HUDManager : MonoBehaviour
     private Sprite tooltipIcon;
 
     [SerializeField]
-    private HUDLorePanel loreManager;
-    private HUDDialogue dialogueManager;
+    private UILorePanel loreManager;
+    private HUDCommentary dialogueManager;
     private ControlManager controlManager;
     [SerializeField]
     private GameObject pointerTarget;
@@ -39,7 +39,7 @@ public class HUDManager : MonoBehaviour
     void Start()
     {
         player = GameObject.FindWithTag("Player").GetComponent<Player>();
-        dialogueManager = GetComponent<HUDDialogue>();
+        dialogueManager = GetComponent<HUDCommentary>();
         controlManager = GetComponent<ControlManager>();
 
         if (loreManager != null)

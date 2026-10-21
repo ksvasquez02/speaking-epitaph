@@ -146,6 +146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9b9745753dc40e47bd1d3de448938c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Epitaph.UI.DialogueSystem.UIGlyphDisplay
+  puzzle: {fileID: 0}
   glyph: 0
   isEmpty: 1
 --- !u!1 &8461914951054250475
@@ -182,8 +183,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 4.5, y: 0}
-  m_SizeDelta: {x: -21, y: -12}
+  m_AnchoredPosition: {x: 4.5, y: -3}
+  m_SizeDelta: {x: -21, y: -18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3545332028175858678
 CanvasRenderer:
@@ -213,7 +214,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: g
+  m_text: gi
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c781bdec2c23f3940b3246cb5a3ec0fc, type: 2}
   m_sharedMaterial: {fileID: -6855167818645591460, guid: c781bdec2c23f3940b3246cb5a3ec0fc, type: 2}

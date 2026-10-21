@@ -2,7 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 
-namespace Epitaph.UI.DialogueSystem
+namespace Epitaph.UI
 {
     public class UIGlyphDisplay : MonoBehaviour
     {

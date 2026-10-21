@@ -2,14 +2,14 @@ using UnityEngine;
 
 public class UIDialogueChoice : MonoBehaviour
 {
-    public HUDLorePanel loreManager;
+    public UILorePanel loreManager;
     public int choiceId = 0;
 
     void Start()
     {
         if (loreManager == null)
         {
-            loreManager = GetComponentInParent<HUDLorePanel>();
+            loreManager = GetComponentInParent<UILorePanel>();
         }
     }
 

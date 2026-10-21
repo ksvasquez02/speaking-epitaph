@@ -1,10 +1,17 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-namespace Epitaph.UI.DialogueSystem
+namespace Epitaph.UI
 {
     public class UIGlyphPuzzle : MonoBehaviour
     {
+        public enum PuzzleType
+        {
+            Scribe,
+            Translit,
+            Translate
+        }
+
         [SerializeField]
         private GameObject glyphInputPrefab;
         [SerializeField]
@@ -16,7 +23,7 @@ namespace Epitaph.UI.DialogueSystem
         private GameObject glyphSlotWrapper;
 
         [SerializeField]
-        private bool isPhonetic = false;
+        private PuzzleType type;
 
         [SerializeField]
         private Glyph[] solution;
@@ -36,9 +43,12 @@ namespace Epitaph.UI.DialogueSystem
 
         }
 
-        public void SetSlots(Glyph[] slots)
+        public void SetPuzzle(Glyph[] solution, PuzzleType type)
         {
+            this.type = type;
+            this.solution = solution;
             PopulateSlots();
+            PopulateInputs();
         }
 
         public void PopulateSlots()

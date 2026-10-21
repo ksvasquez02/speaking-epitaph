@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(TextStreamer))]
-public class HUDLorePanel : MonoBehaviour {
+public class UILorePanel : MonoBehaviour {
     [SerializeField]
     private GameObject panel;
 

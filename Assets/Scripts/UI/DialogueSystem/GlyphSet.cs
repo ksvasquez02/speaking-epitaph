@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Epitaph.UI.DialogueSystem
+namespace Epitaph.UI
 {
     public enum Glyph { None, A, I, U, N, T, K, S, R }
 

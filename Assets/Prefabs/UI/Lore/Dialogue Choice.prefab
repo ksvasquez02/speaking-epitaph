@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 5943576769707031192}
   - component: {fileID: 4005714289011786364}
   m_Layer: 5
-  m_Name: Lore Choice
+  m_Name: Dialogue Choice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
