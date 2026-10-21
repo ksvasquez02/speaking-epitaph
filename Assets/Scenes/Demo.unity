@@ -1978,12 +1978,39 @@ MonoBehaviour:
       choices: []
       lineEvent:
         m_PersistentCalls:
-          m_Calls: []
+          m_Calls:
+          - m_Target: {fileID: 2108036109}
+            m_TargetAssemblyTypeName: DevicePuzzle, Assembly-CSharp
+            m_MethodName: OnActivate
+            m_Mode: 0
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
     childCount: 0
     indexOfFirstChild: 5
   exitEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2108036109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2108036103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d945f0c90e6f8b438f1678f059865f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DevicePuzzle
+  puzzle:
+    solution: 010000000600000002000000
+    type: 0
 --- !u!1001 &2144061326
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2385,6 +2412,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9016438351943062027, guid: 5e88411638486ce42808bc0659a10670, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2108036104}
+    - targetCorrespondingSourceObject: {fileID: 9016438351943062027, guid: 5e88411638486ce42808bc0659a10670, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2108036109}
   m_SourcePrefab: {fileID: 100100000, guid: 5e88411638486ce42808bc0659a10670, type: 3}
 --- !u!1001 &3271637982580259526
 PrefabInstance:
@@ -2820,6 +2850,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8811761784183754856, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: loreManager
+      value: 
+      objectReference: {fileID: 6627360736163304161}
     - target: {fileID: 9080112034483357442, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2832,12 +2866,22 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 3903547030439771553, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+--- !u!114 &6627360736163304161 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6552106186052170604, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+  m_PrefabInstance: {fileID: 6627360736163304160}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771904062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fce51db135041d4a94d45e8b025005b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UILorePanel
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -1,11 +1,20 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using UnityEngine;
 
 namespace Epitaph.UI
 {
+
+    [Serializable]
+    public struct GlyphPuzzleData
+    {
+        public Glyph[] solution;
+        public UIGlyphPuzzle.Type type;
+    }
+
     public class UIGlyphPuzzle : EpitaphUIComponent
     {
-        public enum PuzzleType
+        public enum Type
         {
             Scribe,
             Translit,
@@ -23,7 +32,7 @@ namespace Epitaph.UI
         private GameObject glyphSlotWrapper;
 
         [SerializeField]
-        private PuzzleType type;
+        private Type type;
 
         [SerializeField]
         private Glyph[] solution;
@@ -32,10 +41,15 @@ namespace Epitaph.UI
 
         public void Init()
         {
-            //gameObject.SetActive(true);
+            Debug.Log("Puzzle Panel Initialized");
         }
 
-        public void SetPuzzle(Glyph[] solution, PuzzleType type)
+        public void SetPuzzle(GlyphPuzzleData data)
+        {
+            SetPuzzle(data.solution, data.type);
+        }
+
+        public void SetPuzzle(Glyph[] solution, Type type)
         {
             this.type = type;
             this.solution = solution;

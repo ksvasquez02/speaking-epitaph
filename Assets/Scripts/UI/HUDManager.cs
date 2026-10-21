@@ -11,8 +11,10 @@ using UnityEngine.UI;
 [RequireComponent(typeof(ControlManager))]
 public class HUDManager : MonoBehaviour
 {
+    public static HUDManager current;
+
     public GameObject menu;
-    private readonly List<GameObject> menuPanels = new();
+    private readonly List<GameObject> menuScreens = new();
 
     private readonly List<Interactable> activeTooltips =  new();
     private Sprite tooltipIcon;
@@ -31,7 +33,9 @@ public class HUDManager : MonoBehaviour
     private int previousState = -1;
 
     public MenuState State { get { return state; } }
-    public List<GameObject> MenuPanels { get { return menuPanels; } }
+    public List<GameObject> MenuScreens { get { return menuScreens; } }
+    public UILorePanel Lore { get { return loreManager; } }
+    public ControlManager Controls { get { return controlManager; } }
 
 
     #region Init
@@ -44,7 +48,7 @@ public class HUDManager : MonoBehaviour
 
         if (loreManager != null)
         {
-            menuPanels.Insert((int)MenuState.Lore, loreManager.Screen);
+            menuScreens.Insert((int)MenuState.Lore, loreManager.Screen);
             loreManager.Screen.SetActive(true); // Call Awake()
         }
 
@@ -56,6 +60,8 @@ public class HUDManager : MonoBehaviour
         tooltipIcon = controlManager.GetBindingIcon("Player/Interact");
         controlManager.ActiveDeviceChanged += UpdateTooltipIcon;
 
+        current = this;
+
         HideMenu();
     }
     #endregion
@@ -64,17 +70,17 @@ public class HUDManager : MonoBehaviour
     // Global Menu
     public bool ShowMenu(MenuState stateId, bool sub = false)
     {
-        if ((int)stateId >= menuPanels.Count) return false;
-        bool isAlreadyActive = menuPanels[(int)stateId].activeSelf;
+        if ((int)stateId >= menuScreens.Count) return false;
+        bool isAlreadyActive = menuScreens[(int)stateId].activeSelf;
         state = stateId;
         previousState = -1;
 
-        foreach (GameObject go in menuPanels)
+        foreach (GameObject go in menuScreens)
         {
-            if (sub && go.activeInHierarchy) previousState = menuPanels.IndexOf(go);
+            if (sub && go.activeInHierarchy) previousState = menuScreens.IndexOf(go);
             go.SetActive(false);
         }
-        menuPanels[(int)stateId].SetActive(true);
+        menuScreens[(int)stateId].SetActive(true);
         menu.SetActive(true);
 
         player.LockPlayer();
@@ -98,7 +104,7 @@ public class HUDManager : MonoBehaviour
     {
         if (previousState > 0 && previousState != stateId)
             ShowMenu(previousState);
-        else if (menuPanels[stateId].activeSelf)
+        else if (menuScreens[stateId].activeSelf)
             HideMenu();
     }
     public void HideMenu(MenuState state)
@@ -111,7 +117,7 @@ public class HUDManager : MonoBehaviour
     // Lore Entries
     public void DisplayLore(InteractItem item)
     {
-        bool hasLore = loreManager.PopulateLore(item);
+        bool hasLore = loreManager.StartDialogue(item);
         if (hasLore)
         {
             ShowMenu(MenuState.Lore, true);
@@ -120,7 +126,7 @@ public class HUDManager : MonoBehaviour
     }
     public void AdvanceLore()
     {
-        bool hasNext = loreManager.AdvanceLore();
+        bool hasNext = loreManager.AdvanceDialogue();
         if (!hasNext)
         {
             HideMenu(MenuState.Lore);

@@ -9,6 +9,8 @@ namespace Epitaph.UI.Dialogue
     [RequireComponent(typeof(TextStreamer))]
     public class UIDialoguePanel : EpitaphUIComponent
     {
+        private UILorePanel loreScreen;
+
         [Header("Section Quote")]
         [SerializeField]
         private TextMeshProUGUI quoteSpeaker;
@@ -32,7 +34,7 @@ namespace Epitaph.UI.Dialogue
 
         public void Init()
         {
-            //gameObject.SetActive(true);
+            loreScreen = GetComponentInParent<UILorePanel>();
 
             tStream = GetComponent<TextStreamer>();
             tStream.Init(quoteText);
@@ -76,47 +78,52 @@ namespace Epitaph.UI.Dialogue
             return AdvanceDialogue(0);
         }
 
-        private void SetLine(DialogueLine entry)
+        private void SetLine(DialogueLine line)
         {
-            tStream.SetText(entry.text);
-            quoteSpeaker.text = entry.speaker;
+            // Set speaker text
+            quoteSpeaker.text = line.speaker;
 
-            if (entry.image != null)
+            // Begin streaming body text
+            tStream.SetText(line.text);
+            
+            // Display image
+            if (line.image != null)
             {
                 itemImage.gameObject.SetActive(true);
-                itemImage.sprite = entry.image;
+                itemImage.sprite = line.image;
             }
             else
             {
                 itemImage.gameObject.SetActive(false);
             }
 
+            // Display choices
+            EventSystem.current.SetSelectedGameObject(transform.parent.gameObject);
             foreach (Transform child in choiceWrapper.transform)
             {
                 child.gameObject.SetActive(false);
             }
+            SetChoices(line);
 
-            EventSystem.current.SetSelectedGameObject(transform.parent.gameObject);
-            SetChoices(entry);
-
+            // Invoke event
             LineEventData eventData = new()
             {
-                line = entry,
+                line = line,
                 dialogue = item.entries
             };
-            entry.lineEvent?.Invoke(eventData);
+            line.lineEvent?.Invoke(eventData);
         }
 
-        private void SetChoices(DialogueLine entry)
+        private void SetChoices(DialogueLine line)
         {
             foreach (Transform child in choiceWrapper.transform)
             {
                 child.gameObject.SetActive(false);
             }
 
-            for (int i = 0; i < entry.choices.Count; i++)
+            for (int i = 0; i < line.choices.Count; i++)
             {
-                Choice choice = entry.choices[i];
+                Choice choice = line.choices[i];
                 GameObject choiceGO = SummonChoiceButton(i);
 
                 if (i == 0)

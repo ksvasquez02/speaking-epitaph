@@ -56,14 +56,7 @@ public class DeviceDoor : MonoBehaviour
         isActivated = true;
         if (canReverse)
         {
-            if (progressSign > 0)
-            {
-                progressSign = -1;
-            }
-            else
-            {
-                progressSign = +1;
-            }
+            progressSign = progressSign > 0 ? -1 : +1;
         }
     }
 }

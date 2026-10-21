@@ -25,7 +25,7 @@ public class TextStreamer : MonoBehaviour
     {
         TMP = textMeshPro;
         streamSpeed = speed;
-        streamTick = 1f / this.streamSpeed;
+        streamTick = 1f / streamSpeed;
         index = 0;
     }
 
