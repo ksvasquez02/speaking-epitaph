@@ -1763,29 +1763,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
---- !u!1 &1598950171 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6796239094512661008, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-  m_PrefabInstance: {fileID: 6627360736163304160}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1598950175
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1598950171}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e94031b9cc063f24aadd4bdbeb683f0e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  panel: {fileID: 0}
-  quoteSpeaker: {fileID: 0}
-  quoteText: {fileID: 0}
-  itemImage: {fileID: 0}
-  choiceWrapper: {fileID: 0}
-  choicePrefab: {fileID: 0}
 --- !u!1 &1735875982
 GameObject:
   m_ObjectHideFlags: 0
@@ -2004,7 +1981,7 @@ MonoBehaviour:
           m_Calls: []
     childCount: 0
     indexOfFirstChild: 5
-  lineEvent:
+  exitEvent:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1001 &2144061326
@@ -2715,22 +2692,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2747911262930545295, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_Name
-      value: Puzzle Panel
-      objectReference: {fileID: 0}
-    - target: {fileID: 2849053636004590993, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_Name
-      value: Lore Screen
-      objectReference: {fileID: 0}
     - target: {fileID: 2909660413691956162, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: _playerInput
       value: 
       objectReference: {fileID: 1447039322}
-    - target: {fileID: 4902125425529196767, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_Name
-      value: DiaSect Quote
-      objectReference: {fileID: 0}
     - target: {fileID: 5296450541836160288, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2831,29 +2796,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5983543301528494092, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_Name
-      value: PuzSect Input
-      objectReference: {fileID: 0}
-    - target: {fileID: 6796239094512661008, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_Name
-      value: Dialogue Panel
-      objectReference: {fileID: 0}
-    - target: {fileID: 6972855651330078108, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_Name
-      value: PuzSect Slots
-      objectReference: {fileID: 0}
-    - target: {fileID: 7279160396447284088, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_Icon
-      value: 
-      objectReference: {fileID: 7422848464349959988, guid: 0000000000000000d000000000000000, type: 0}
     - target: {fileID: 7279160396447284088, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: m_Name
       value: UI
-      objectReference: {fileID: 0}
-    - target: {fileID: 7732572150874312688, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_Name
-      value: DiaSect Container
       objectReference: {fileID: 0}
     - target: {fileID: 7747849730858244228, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2875,14 +2820,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8315265544415584188, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_Name
-      value: PuzSect Quote
-      objectReference: {fileID: 0}
-    - target: {fileID: 8811761784183754856, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: loreManager
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 9080112034483357442, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2895,13 +2832,11 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3903547030439771553, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6796239094512661008, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1598950175}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

@@ -19,7 +19,7 @@ public class HUDManager : MonoBehaviour
 
     [SerializeField]
     private UILorePanel loreManager;
-    private HUDCommentary dialogueManager;
+    private HUDCommentary commentManager;
     private ControlManager controlManager;
     [SerializeField]
     private GameObject pointerTarget;
@@ -39,13 +39,13 @@ public class HUDManager : MonoBehaviour
     void Start()
     {
         player = GameObject.FindWithTag("Player").GetComponent<Player>();
-        dialogueManager = GetComponent<HUDCommentary>();
+        commentManager = GetComponent<HUDCommentary>();
         controlManager = GetComponent<ControlManager>();
 
         if (loreManager != null)
         {
-            menuPanels.Insert((int)MenuState.Lore, loreManager.Panel);
-            loreManager.Panel.SetActive(true); // Call Awake()
+            menuPanels.Insert((int)MenuState.Lore, loreManager.Screen);
+            loreManager.Screen.SetActive(true); // Call Awake()
         }
 
         if (pointerTarget != null)
@@ -116,12 +116,10 @@ public class HUDManager : MonoBehaviour
         {
             ShowMenu(MenuState.Lore, true);
             HideAllTooltips();
-            SetSelected(loreManager.gameObject);
         }
     }
     public void AdvanceLore()
     {
-        SetSelected(loreManager.gameObject);
         bool hasNext = loreManager.AdvanceLore();
         if (!hasNext)
         {
@@ -131,11 +129,11 @@ public class HUDManager : MonoBehaviour
     }
     #endregion
 
-    #region Dialogue
+    #region Commentary
     // Dialogue
     public void ShowDialogue(Dialoguer dia)
     {
-        dialogueManager.ShowDialogue(dia);
+        commentManager.ShowDialogue(dia);
     }
     #endregion
 
@@ -201,6 +199,8 @@ public class HUDManager : MonoBehaviour
         pointerTargetAnim.Stop();
     }
 
+    #region Navigation
+
     public void SetSelected(GameObject selectable)
     {
         EventSystem.current.SetSelectedGameObject(selectable);
@@ -236,6 +236,8 @@ public class HUDManager : MonoBehaviour
             default: break;
         }
     }
+
+    #endregion
 }
 
 public enum MenuState

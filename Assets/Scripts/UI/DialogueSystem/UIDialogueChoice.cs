@@ -1,21 +1,22 @@
+using Epitaph.UI.Dialogue;
 using UnityEngine;
 
 public class UIDialogueChoice : MonoBehaviour
 {
-    public UILorePanel loreManager;
+    public UIDialoguePanel dialogueManager;
     public int choiceId = 0;
 
     void Start()
     {
-        if (loreManager == null)
+        if (dialogueManager == null)
         {
-            loreManager = GetComponentInParent<UILorePanel>();
+            dialogueManager = GetComponentInParent<UIDialoguePanel>();
         }
     }
 
     public void OnClickChoice()
     {
-        if (loreManager == null) return;
-        loreManager.AdvanceLore(choiceId);
+        if (dialogueManager == null) return;
+        dialogueManager.AdvanceDialogue(choiceId);
     }
 }

@@ -8,7 +8,7 @@ namespace Epitaph.UI.Dialogue
     [Serializable]
     public class Dialogue : NodeTree<DialogueLine>
     {
-        public UnityEvent<LineEventData> lineEvent;
+        public UnityEvent<LineEventData> exitEvent;
 
         public int Count { get { return nodeList.Count; } }
         public Node First { get { return root; } }

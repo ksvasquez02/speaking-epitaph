@@ -1,4 +1,5 @@
 using TMPro;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -6,15 +7,14 @@ using UnityEngine.UI;
 namespace Epitaph.UI.Dialogue
 {
     [RequireComponent(typeof(TextStreamer))]
-    public class UIDialoguePanel : MonoBehaviour
+    public class UIDialoguePanel : EpitaphUIComponent
     {
-        [SerializeField]
-        private GameObject panel;
-
+        [Header("Section Quote")]
         [SerializeField]
         private TextMeshProUGUI quoteSpeaker;
         [SerializeField]
         private TextMeshProUGUI quoteText;
+        [Header("Section Container")]
         [SerializeField]
         private Image itemImage;
         [SerializeField]
@@ -24,28 +24,23 @@ namespace Epitaph.UI.Dialogue
 
         private InteractItem item;
         private Dialogue.Node current;
-        //private Queue<DialogueLine> queuedLore;
 
         private TextStreamer tStream;
 
-        public GameObject Panel { get { return panel; } }
         public InteractItem Item { get { return item; } }
         public DialogueLine CurentLine { get { return current.data; } }
 
-        void Awake()
+        public void Init()
         {
-            if (panel == null) panel = gameObject;
-
-            panel.SetActive(false);
+            //gameObject.SetActive(true);
 
             tStream = GetComponent<TextStreamer>();
             tStream.Init(quoteText);
 
-            if (choiceWrapper)
-            {
-                GameObject firstChoice = SummonChoiceButton(0);
-                firstChoice.SetActive(false);
-            }
+            GameObject firstChoice = SummonChoiceButton(0);
+            firstChoice.SetActive(false);
+
+            Debug.Log("Dialogue Panel Initialized");
         }
 
         public bool PopulateDialogue(InteractItem item)
@@ -101,6 +96,7 @@ namespace Epitaph.UI.Dialogue
                 child.gameObject.SetActive(false);
             }
 
+            EventSystem.current.SetSelectedGameObject(transform.parent.gameObject);
             SetChoices(entry);
 
             LineEventData eventData = new()
@@ -116,11 +112,6 @@ namespace Epitaph.UI.Dialogue
             foreach (Transform child in choiceWrapper.transform)
             {
                 child.gameObject.SetActive(false);
-            }
-
-            if (entry.choices.Count == 0)
-            {
-                EventSystem.current.SetSelectedGameObject(gameObject);
             }
 
             for (int i = 0; i < entry.choices.Count; i++)
@@ -146,16 +137,7 @@ namespace Epitaph.UI.Dialogue
 
         private GameObject SummonChoiceButton(int index)
         {
-            GameObject choiceGO;
-            if (index < choiceWrapper.transform.childCount)
-            {
-                choiceGO = choiceWrapper.transform.GetChild(index).gameObject;
-            }
-            else
-            {
-                choiceGO = Instantiate(choicePrefab, choiceWrapper.transform);
-            }
-            return choiceGO;
+            return SummonChild(index, choicePrefab, choiceWrapper);
         }
     }
 }

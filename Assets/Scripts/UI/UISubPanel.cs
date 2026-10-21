@@ -7,25 +7,18 @@ using UnityEngine.UI;
 namespace Epitaph.UI
 {
     [RequireComponent(typeof(Selectable))]
-    public class UISubPanel : MonoBehaviour
+    public class UISubPanel : EpitaphUIComponent
     {
         private Selectable selectable;
 
-        public GameObject Panel { get { return selectable.gameObject; } }
+        public GameObject Panel { get { return gameObject; } }
 
-        // Use this for initialization
         void Awake()
         {
             selectable = GetComponent<Selectable>();
             Navigation nav = selectable.navigation;
             nav.mode = Navigation.Mode.None;
             selectable.navigation = nav;
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-
         }
 
         private void OnEnable()

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Epitaph.UI
 {
-    public class UIGlyphPuzzle : MonoBehaviour
+    public class UIGlyphPuzzle : EpitaphUIComponent
     {
         public enum PuzzleType
         {
@@ -30,17 +30,9 @@ namespace Epitaph.UI
 
         private UIGlyphDisplay[] slots;
 
-        // Use this for initialization
-        void Start()
+        public void Init()
         {
-            PopulateSlots();
-            PopulateInputs();
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-
+            //gameObject.SetActive(true);
         }
 
         public void SetPuzzle(Glyph[] solution, PuzzleType type)
@@ -49,6 +41,7 @@ namespace Epitaph.UI
             this.solution = solution;
             PopulateSlots();
             PopulateInputs();
+            Debug.Log("Dialogue Panel Initialized");
         }
 
         public void PopulateSlots()
@@ -56,7 +49,7 @@ namespace Epitaph.UI
             slots = new UIGlyphDisplay[solution.Length];
             for (int i = 0; i < solution.Length; i++)
             {
-                GameObject button = SummonButton(i, glyphSlotPrefab, glyphSlotWrapper);
+                GameObject button = SummonSlotButton(i);
                 UIGlyphDisplay display = button.GetComponent<UIGlyphDisplay>();
                 display.EmptyGylph();
                 slots[i] = display; 
@@ -68,7 +61,7 @@ namespace Epitaph.UI
             int i = 0;
             foreach (Glyph g in GlyphSet.Glyphs)
             {
-                GameObject button = SummonButton(i, glyphInputPrefab, glyphInputWrapper);
+                GameObject button = SummonInputButton(i);
                 UIGlyphDisplay display = button.GetComponent<UIGlyphDisplay>();
                 display.SetGlyph(g);
                 i++;
@@ -120,19 +113,13 @@ namespace Epitaph.UI
             return isEqual;
         }
 
-        private GameObject SummonButton(int index, GameObject prefab, GameObject parent)
+        private GameObject SummonSlotButton(int index)
         {
-            GameObject childGO;
-            if (index < parent.transform.childCount)
-            {
-                childGO = parent.transform.GetChild(index).gameObject;
-            }
-            else
-            {
-                childGO = Instantiate(prefab, parent.transform);
-            }
-            return childGO;
+            return SummonChild(index, glyphSlotPrefab, glyphSlotWrapper);
         }
-
+        private GameObject SummonInputButton(int index)
+        {
+            return SummonChild(index, glyphInputPrefab, glyphInputWrapper);
+        }
     }
 }
