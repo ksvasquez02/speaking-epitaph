@@ -80,6 +80,11 @@ namespace Epitaph.UI.Dialogue
 
         private void SetLine(DialogueLine line)
         {
+            if (line.auto)
+            {
+                tStream.OnLineComplete += AutoAdvance;
+            }
+
             // Set speaker text
             quoteSpeaker.text = line.speaker;
 
@@ -103,7 +108,10 @@ namespace Epitaph.UI.Dialogue
             {
                 child.gameObject.SetActive(false);
             }
-            SetChoices(line);
+            if (line.lineEvent.GetPersistentEventCount() <= 0 && !line.auto)
+            {
+                SetChoices(line);
+            }
 
             // Invoke event
             LineEventData eventData = new()
@@ -116,11 +124,6 @@ namespace Epitaph.UI.Dialogue
 
         private void SetChoices(DialogueLine line)
         {
-            foreach (Transform child in choiceWrapper.transform)
-            {
-                child.gameObject.SetActive(false);
-            }
-
             for (int i = 0; i < line.choices.Count; i++)
             {
                 Choice choice = line.choices[i];
@@ -145,6 +148,12 @@ namespace Epitaph.UI.Dialogue
         private GameObject SummonChoiceButton(int index)
         {
             return SummonChild(index, choicePrefab, choiceWrapper);
+        }
+
+        private void AutoAdvance(string lineText)
+        {
+            tStream.OnLineComplete -= AutoAdvance;
+            HUDManager.current.AdvanceLore();
         }
     }
 }

@@ -17,6 +17,10 @@ public class TextStreamer : MonoBehaviour
         get { return 1f / streamSpeed; }
     }
 
+    public delegate void LineCompleteEvent(string text);
+
+    public event LineCompleteEvent OnLineComplete;
+
     public void Init(TextMeshProUGUI textMeshPro)
     {
         Init(textMeshPro, streamSpeed);
@@ -44,6 +48,7 @@ public class TextStreamer : MonoBehaviour
         if (index >= text.Length)
         {
             index = 0;
+            OnLineComplete?.Invoke(text);
             return;
         }
 

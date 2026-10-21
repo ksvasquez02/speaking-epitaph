@@ -6,13 +6,7 @@ namespace Epitaph.UI
 {
 
     [Serializable]
-    public struct GlyphPuzzleData
-    {
-        public Glyph[] solution;
-        public UIGlyphPuzzle.Type type;
-    }
-
-    public class UIGlyphPuzzle : EpitaphUIComponent
+    public class GlyphPuzzle
     {
         public enum Type
         {
@@ -21,6 +15,20 @@ namespace Epitaph.UI
             Translate
         }
 
+        public Glyph[] solution;
+        public Type type;
+        public bool isSolved = false;
+
+        public GlyphPuzzle(Glyph[] solution, Type type = Type.Scribe)
+        {
+            this.solution = solution;
+            this.type = type;
+        }
+        public GlyphPuzzle() : this(new Glyph[0], Type.Scribe) { }
+    }
+
+    public class UIGlyphPuzzle : EpitaphUIComponent
+    {
         [SerializeField]
         private GameObject glyphInputPrefab;
         [SerializeField]
@@ -31,11 +39,13 @@ namespace Epitaph.UI
         [SerializeField]
         private GameObject glyphSlotWrapper;
 
+        [Header("Loaded")]
         [SerializeField]
-        private Type type;
+        private GlyphPuzzle puzzle;
 
-        [SerializeField]
-        private Glyph[] solution;
+        public GlyphPuzzle Puzzle { get { return puzzle; } }
+        public Glyph[] Solution { get { return puzzle.solution; } }
+        public GlyphPuzzle.Type Type { get { return puzzle.type; } }
 
         private UIGlyphDisplay[] slots;
 
@@ -44,15 +54,9 @@ namespace Epitaph.UI
             Debug.Log("Puzzle Panel Initialized");
         }
 
-        public void SetPuzzle(GlyphPuzzleData data)
+        public void SetPuzzle(GlyphPuzzle data)
         {
-            SetPuzzle(data.solution, data.type);
-        }
-
-        public void SetPuzzle(Glyph[] solution, Type type)
-        {
-            this.type = type;
-            this.solution = solution;
+            puzzle = data;
             PopulateSlots();
             PopulateInputs();
             Debug.Log("Dialogue Panel Initialized");
@@ -60,13 +64,13 @@ namespace Epitaph.UI
 
         public void PopulateSlots()
         {
-            slots = new UIGlyphDisplay[solution.Length];
-            for (int i = 0; i < solution.Length; i++)
+            slots = new UIGlyphDisplay[Solution.Length];
+            for (int i = 0; i < Solution.Length; i++)
             {
                 GameObject button = SummonSlotButton(i);
                 UIGlyphDisplay display = button.GetComponent<UIGlyphDisplay>();
                 display.EmptyGylph();
-                slots[i] = display; 
+                slots[i] = display;
             }
         }
 
@@ -117,12 +121,27 @@ namespace Epitaph.UI
             return firstEmpty;
         }
 
+        public bool SubmitAnswer()
+        {
+            bool result = TestAnswer();
+            if (result)
+            {
+                puzzle.isSolved = true;
+                // Proceed to correct option node
+                Debug.Log("TRUE!");
+                return true;
+            }
+            // Failure option node
+            Debug.Log("FALSE!");
+            return false;
+        }
+
         public bool TestAnswer()
         {
             bool isEqual = true;
-            for (int i = 0; i < solution.Length; i++)
+            for (int i = 0; i < Solution.Length; i++)
             {
-                isEqual = isEqual && solution[i] == slots[i].Glyph;
+                isEqual = isEqual && Solution[i] == slots[i].Glyph;
             }
             return isEqual;
         }

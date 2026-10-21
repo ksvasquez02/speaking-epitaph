@@ -55,16 +55,27 @@ public class UILorePanel : EpitaphUIComponent {
         return dialoguePanel.AdvanceDialogue(0);
     }
 
-    public void StartPuzzle(GlyphPuzzleData puzzle)
+    public void StartPuzzle(GlyphPuzzle puzzle)
     {
         ShowPanel(LoreState.Puzzle);
         puzzlePanel.SetPuzzle(puzzle);
+    }
+
+    public void SubmitPuzzle()
+    {
+        bool correct = puzzlePanel.SubmitAnswer();
+        ShowPanel(LoreState.Dialogue);
+
+        bool isBranch = dialoguePanel.AdvanceDialogue(correct ? 0 : 1);
+
+        if (!isBranch) HUDManager.current.AdvanceLore();
     }
 
     public void HidePanels()
     {
         ShowPanel(LoreState.None);
     }
+
     private void ShowPanel(LoreState state)
     {
         this.state = state;
