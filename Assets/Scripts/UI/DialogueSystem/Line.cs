@@ -9,15 +9,19 @@ namespace Epitaph.UI.Dialogue
     [Serializable]
     public class DialogueLine
     {
+        public enum AdvanceMode { Normal, Auto, Skip };
         public string speaker;
 
         [TextAreaAttribute(1, 5)]
         public string text;
         public Sprite image;
-        public bool auto = false;
+        public AdvanceMode advance = AdvanceMode.Normal;
         public bool hide = false;
         public List<Choice> choices = new();
         public UnityEvent<LineEventData> lineEvent;
+        
+        public bool IsAuto { get { return advance == AdvanceMode.Auto; } }
+        public bool IsSkip { get { return advance == AdvanceMode.Skip; } }
     }
 
     [Serializable]

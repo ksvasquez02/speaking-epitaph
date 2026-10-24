@@ -1752,6 +1752,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1399793454 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5633135335048837795, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+  m_PrefabInstance: {fileID: 6627360736163304160}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f4cb21fdee249b42963621d8c6e1878, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Epitaph.UI.DialogueSystem.UIGlyphPuzzle
 --- !u!114 &1447039322 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6053743971266558865, guid: b67354c966326f24780aa041e2384c3d, type: 3}
@@ -1908,7 +1919,7 @@ MonoBehaviour:
       speaker: Test 1
       text: This is the first line. Pretty nifty, huh?
       image: {fileID: 0}
-      auto: 0
+      advance: 0
       hide: 0
       choices: []
       lineEvent:
@@ -1921,7 +1932,7 @@ MonoBehaviour:
       text: This is the second line. It should be much longer than the previous one.
         So much longer, I can't keep writing.
       image: {fileID: 0}
-      auto: 0
+      advance: 0
       hide: 0
       choices: []
       lineEvent:
@@ -1933,7 +1944,7 @@ MonoBehaviour:
       speaker: Test 3
       text: 'Make your choice:'
       image: {fileID: 0}
-      auto: 0
+      advance: 0
       hide: 0
       choices:
       - text: Choice 1
@@ -1949,7 +1960,7 @@ MonoBehaviour:
       speaker: Test 4
       text: 'You made the choice: option 1. For this, the door will open.'
       image: {fileID: 0}
-      auto: 0
+      advance: 0
       hide: 0
       choices: []
       lineEvent:
@@ -1973,7 +1984,7 @@ MonoBehaviour:
       speaker: Test 4
       text: 'You made the choice: option 2. For this, you will die.'
       image: {fileID: 0}
-      auto: 0
+      advance: 0
       hide: 0
       choices:
       - text: Sucess
@@ -2001,7 +2012,7 @@ MonoBehaviour:
       speaker: Test 5
       text: SUCCESS
       image: {fileID: 0}
-      auto: 0
+      advance: 0
       hide: 0
       choices: []
       lineEvent:
@@ -2025,7 +2036,7 @@ MonoBehaviour:
       speaker: Test 5
       text: FAILURE
       image: {fileID: 0}
-      auto: 0
+      advance: 0
       hide: 0
       choices: []
       lineEvent:
@@ -2051,7 +2062,7 @@ MonoBehaviour:
   hasTriggered: 0
   puzzle:
     solution: 010000000600000002000000
-    type: 0
+    type: 1
     isSolved: 0
 --- !u!1001 &2144061326
 PrefabInstance:
@@ -2696,6 +2707,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 53867047310101262, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 53867047310101262, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 53867047310101262, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1399793454}
+    - target: {fileID: 53867047310101262, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 53867047310101262, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ClearSlots
+      objectReference: {fileID: 0}
+    - target: {fileID: 53867047310101262, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Epitaph.UI.UIGlyphPuzzle, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 53867047310101262, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1241314174228633325, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2772,6 +2811,22 @@ PrefabInstance:
       propertyPath: _playerInput
       value: 
       objectReference: {fileID: 1447039322}
+    - target: {fileID: 3880085688706726222, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 5fd2ff6253fcbe642998c0c130be1e57, type: 2}
+    - target: {fileID: 3880085688706726222, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -6976580223788576898, guid: 5fd2ff6253fcbe642998c0c130be1e57, type: 2}
+    - target: {fileID: 3880085688706726222, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 256
+      objectReference: {fileID: 0}
+    - target: {fileID: 3880085688706726222, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4438246508691387722, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2968,37 +3023,17 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7202504427867602870, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7202504427867602870, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7202504427867602870, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 6627360736163304161}
-    - target: {fileID: 7202504427867602870, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7202504427867602870, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SubmitPuzzle
-      objectReference: {fileID: 0}
-    - target: {fileID: 7202504427867602870, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: UILorePanel, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 7202504427867602870, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 7279160396447284088, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: m_Name
       value: UI
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723292052080814312, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -50
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723292052080814312, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7747849730858244228, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: m_AnchorMax.y
@@ -3065,17 +3100,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
---- !u!114 &6627360736163304161 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6552106186052170604, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-  m_PrefabInstance: {fileID: 6627360736163304160}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 771904062}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0fce51db135041d4a94d45e8b025005b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UILorePanel
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

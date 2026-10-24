@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 namespace Epitaph.UI
@@ -25,10 +27,53 @@ namespace Epitaph.UI
             this.type = type;
         }
         public GlyphPuzzle() : this(new Glyph[0], Type.Scribe) { }
+
+        public string GetHintTitle()
+        {
+            switch (type)
+            {
+                case Type.Scribe: return "Write";
+                case Type.Translit: return "Speak";
+                default: return null;
+            }
+        }
+
+        public string GetHintSolution()
+        {
+            List<string> chars = new();
+
+            foreach (Glyph gId in solution)
+            {
+                GlyphData data = GlyphSet.Data[gId];
+                switch (type)
+                {
+                    case Type.Scribe: chars.Add(data.translit); break;
+                    case Type.Translit: chars.Add(data.script); break;
+                    default: break;
+                }
+
+            }
+
+            char sep = type == Type.Scribe ? '-' :' ';
+            string text = string.Join(sep, chars.ToArray());
+            if (type == Type.Translit)
+            {
+                return $"<font=\"Keru SDF\">{text}</font>";
+            }
+
+            return text;
+        }
     }
 
     public class UIGlyphPuzzle : EpitaphUIComponent
     {
+        [Header("Section Hint")]
+        [SerializeField]
+        private TextMeshProUGUI hintSpeaker;
+        [SerializeField]
+        private TextMeshProUGUI hintText;
+
+        [Header("Sections Gylphs")]
         [SerializeField]
         private GameObject glyphInputPrefab;
         [SerializeField]
@@ -59,6 +104,10 @@ namespace Epitaph.UI
             puzzle = data;
             PopulateSlots();
             PopulateInputs();
+
+            hintSpeaker.text = data.GetHintTitle();
+            hintText.text = data.GetHintSolution();
+
             Debug.Log("Dialogue Panel Initialized");
         }
 
@@ -101,8 +150,8 @@ namespace Epitaph.UI
 
         public void InsertGlyph(int index, Glyph glyph)
         {
-            UIGlyphDisplay display = slots[index];
-            display.SetGlyph(glyph);
+            UIGlyphDisplay slot = slots[index];
+            slot.SetGlyph(glyph);
         }
 
         public int GetNextIndex()
@@ -119,6 +168,14 @@ namespace Epitaph.UI
             }
 
             return firstEmpty;
+        }
+
+        public void ClearSlots()
+        {
+            foreach (UIGlyphDisplay slot in slots)
+            {
+                slot.EmptyGylph();
+            }
         }
 
         public bool SubmitAnswer()

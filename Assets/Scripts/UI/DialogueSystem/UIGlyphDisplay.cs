@@ -8,7 +8,10 @@ namespace Epitaph.UI
     {
         [SerializeField]
         UIGlyphPuzzle puzzle;
-        protected TextMeshProUGUI tmp;
+        [SerializeField]
+        protected TextMeshProUGUI tmpScript;
+        [SerializeField]
+        protected TextMeshProUGUI tmpLatin;
         [SerializeField]
         protected Glyph glyph;
         public bool isEmpty = true;
@@ -19,7 +22,9 @@ namespace Epitaph.UI
         {
             if (puzzle == null)
                 puzzle = GetComponentInParent<UIGlyphPuzzle>();
-            tmp = GetComponentInChildren<TextMeshProUGUI>();
+            TextMeshProUGUI[] tmps = GetComponentsInChildren<TextMeshProUGUI>();
+            tmpScript = tmps[0];
+            tmpLatin = tmps.Length > 1 ? tmps[1] : null;
             RenderGlyph();
         }
 
@@ -44,16 +49,41 @@ namespace Epitaph.UI
 
         protected virtual void RenderGlyph()
         {
-            if (tmp == null) return;
-            if (!isEmpty)
+            if (tmpScript == null) return;
+            if (isEmpty)
             {
-                GlyphData data = GlyphSet.Data[glyph];
-                tmp.text = data.script;
+                tmpScript.text = "";
+                if (tmpLatin != null) tmpLatin.text = "";
+                return;
             }
-            else
+
+            GlyphData data = GlyphSet.Data[glyph];
+            tmpScript.text = data.script;
+            if (tmpLatin != null) tmpLatin.text = data.translit;
+
+            switch (puzzle.Type)
             {
-                tmp.text = "";
+                case GlyphPuzzle.Type.Scribe:
+                    ShowTextScript();
+                    break;
+                case GlyphPuzzle.Type.Translit:
+                    ShowTextLatin();
+                    break;
+                default: break;
             }
+        }
+        protected void ShowTextScript()
+        {
+            tmpScript.gameObject.SetActive(true);
+            if (tmpLatin != null)
+                tmpLatin.gameObject.SetActive(false);
+        }
+
+        protected void ShowTextLatin()
+        {
+            if (tmpLatin == null) return;
+            tmpLatin.gameObject.SetActive(true);
+            tmpScript.gameObject.SetActive(false);
         }
 
     }

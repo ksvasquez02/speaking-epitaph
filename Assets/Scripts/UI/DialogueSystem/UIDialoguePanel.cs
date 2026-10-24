@@ -80,7 +80,7 @@ namespace Epitaph.UI.Dialogue
 
         private void SetLine(DialogueLine line)
         {
-            if (line.auto)
+            if (line.IsAuto)
             {
                 tStream.OnLineComplete += AutoAdvance;
             }
@@ -89,7 +89,14 @@ namespace Epitaph.UI.Dialogue
             quoteSpeaker.text = line.speaker;
 
             // Begin streaming body text
-            tStream.SetText(line.text);
+            if (!line.IsSkip)
+            {
+                tStream.SetText(line.text);
+            }
+            else
+            {
+                quoteText.text = line.text;
+            }
             
             // Display image
             if (line.image != null)
@@ -108,7 +115,7 @@ namespace Epitaph.UI.Dialogue
             {
                 child.gameObject.SetActive(false);
             }
-            if (line.lineEvent.GetPersistentEventCount() <= 0 && !line.auto)
+            if (line.lineEvent.GetPersistentEventCount() <= 0 && line.advance == 0)
             {
                 SetChoices(line);
             }

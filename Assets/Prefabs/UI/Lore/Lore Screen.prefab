@@ -2230,6 +2230,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f4cb21fdee249b42963621d8c6e1878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Epitaph.UI.DialogueSystem.UIGlyphPuzzle
+  hintSpeaker: {fileID: 1507968094329095585}
+  hintText: {fileID: 4923676430124891522}
   glyphInputPrefab: {fileID: 1958131685153988863, guid: 7b29c2a0c0db5b54cb7d0fa03c9da8f8, type: 3}
   glyphSlotPrefab: {fileID: 1958131685153988863, guid: 63c2744a6c40f3e4badba3d7b715fc5a, type: 3}
   glyphInputWrapper: {fileID: 4384320456994093135}
@@ -2491,6 +2493,34 @@ PrefabInstance:
     - target: {fileID: 1698424434233951851, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3125917178230552480}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SubmitPuzzle
+      objectReference: {fileID: 0}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UILorePanel, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 4302261408453309293, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
       propertyPath: m_Name
