@@ -85,6 +85,7 @@ public class HUDManager : MonoBehaviour
 
         player.LockPlayer();
         controlManager.PlayerInput.SwitchCurrentActionMap("UI");
+        HideAllTooltips();
 
         return !isAlreadyActive;
     }
@@ -99,6 +100,7 @@ public class HUDManager : MonoBehaviour
         previousState = -1;
         menu.SetActive(false);
         controlManager.PlayerInput.SwitchCurrentActionMap("Player");
+        ShowAllTooltips();
     }
     public void HideMenu(int stateId)
     {
@@ -118,20 +120,12 @@ public class HUDManager : MonoBehaviour
     public void DisplayLore(InteractItem item)
     {
         bool hasLore = loreManager.StartDialogue(item);
-        if (hasLore)
-        {
-            ShowMenu(MenuState.Lore, true);
-            HideAllTooltips();
-        }
+        if (hasLore) ShowMenu(MenuState.Lore, true);
     }
     public void AdvanceLore()
     {
-        bool hasNext = loreManager.AdvanceDialogue();
-        if (!hasNext)
-        {
-            HideMenu(MenuState.Lore);
-            ShowAllTooltips();
-        }
+        bool hasNext = loreManager.Advance();
+        if (!hasNext) HideMenu(MenuState.Lore);
     }
     #endregion
 
@@ -226,12 +220,14 @@ public class HUDManager : MonoBehaviour
             HandleInputClick();
         }
     }
+
     public void OnSubmit(InputAction.CallbackContext context)
     {
         if (!context.performed) return;
 
         HandleInputClick();
     }
+
     public void HandleInputClick()
     {
         switch (state)

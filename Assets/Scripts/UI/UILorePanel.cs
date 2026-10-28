@@ -52,7 +52,7 @@ public class UILorePanel : EpitaphUIComponent {
 
     public bool AdvanceDialogue()
     {
-        return dialoguePanel.AdvanceDialogue(0);
+        return dialoguePanel.AdvanceDialogue();
     }
 
     public void StartPuzzle(GlyphPuzzle puzzle)
@@ -83,6 +83,17 @@ public class UILorePanel : EpitaphUIComponent {
         {
             kvp.Value.SetActive(kvp.Key == state);
         }
+    }
+
+    public bool Advance()
+    {
+        switch (state)
+        {
+            case LoreState.Dialogue:
+                return AdvanceDialogue();
+            default: break;
+        }
+        return true;
     }
 
     private void OnDisable()
