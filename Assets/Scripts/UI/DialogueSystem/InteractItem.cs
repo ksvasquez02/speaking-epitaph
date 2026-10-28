@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using Epitaph.UI.Dialogue;
+using Epitaph.UI.DialogueSystem;
 using UnityEngine.Events;
 
 [Serializable]

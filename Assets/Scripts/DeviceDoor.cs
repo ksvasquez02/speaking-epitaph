@@ -1,4 +1,4 @@
-using Epitaph.UI.Dialogue;
+using Epitaph.UI.DialogueSystem;
 using UnityEngine;
 
 [RequireComponent(typeof(Mover))]

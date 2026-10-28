@@ -1,0 +1,124 @@
+using Epitaph.UI;
+using Epitaph.UI.DialogueSystem;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
+    public enum LoreState
+    {
+        None,
+        Dialogue,
+        Puzzle
+    }
+
+    [SerializeField]
+    private GameObject screen;
+
+    [SerializeField]
+    private UIDialoguePanel dialoguePanel;
+    [SerializeField]
+    private UIGlyphPuzzle puzzlePanel;
+
+    private InteractItem source;
+    private Dialogue.Node current;
+
+    public GameObject Screen { get { return screen; } }
+    public UIDialoguePanel Dialogue { get { return dialoguePanel; } }
+    public UIGlyphPuzzle Puzzle { get { return puzzlePanel; } }
+    public InteractItem Source { get { return source; } }
+    public DialogueLine CurentLine { get { return current.data; } }
+
+    public override void Init()
+    {
+        menuId = MenuState.Lore;
+
+        if (screen == null) screen = gameObject;
+
+        if (dialoguePanel != null) {
+            dialoguePanel.Init();
+            panels.Add(LoreState.Dialogue, dialoguePanel.gameObject);
+        }
+        if (puzzlePanel != null) {
+            puzzlePanel.Init();
+            panels.Add(LoreState.Puzzle, puzzlePanel.gameObject);
+        }
+
+        screen.SetActive(false);
+    }
+
+    public override bool Submit()
+    {
+        switch (state)
+        {
+            case LoreState.Dialogue:
+                return AdvanceDialogue();
+            default: break;
+        }
+        return true;
+    }
+
+    public override void HandleInput()
+    {
+        bool persist = Submit();
+        if (!persist) Close();
+    }
+
+    #region Lore Chain
+    public bool StartDialogue(InteractItem interact)
+    {
+        if (interact.entries == null || interact.entries.Count <= 0)
+            return false;
+
+        ShowPanel(LoreState.Dialogue);
+
+        source = interact;
+        current = interact.entries.First;
+        dialoguePanel.SetupDialogue(interact);
+
+        Open();
+        return true;
+    }
+
+    public bool AdvanceDialogue(int index)
+    {
+        if (current == null || current.children.Count <= 0)
+            return false;
+
+        ShowPanel(LoreState.Dialogue);
+
+        current = current.Next(index);
+        dialoguePanel.SetLine(CurentLine);
+
+        return true;
+    }
+
+    public bool AdvanceDialogue()
+    {
+        if (current != null && current.children.Count > 1) return true;
+        return AdvanceDialogue(0);
+    }
+    #endregion
+
+    #region Puzzles
+    public void StartPuzzle(GlyphPuzzle puzzle)
+    {
+        ShowPanel(LoreState.Puzzle);
+        puzzlePanel.SetPuzzle(puzzle);
+    }
+
+    // Unity Event Callback
+    public void SubmitPuzzle()
+    {
+        bool isCorrect = puzzlePanel.SubmitAnswer();
+        bool isBranching = AdvanceDialogue(isCorrect ? 0 : 1);
+        if (!isBranching) manager.AdvanceLore();
+    }
+    #endregion
+
+    private void OnDisable()
+    {
+        HidePanels();
+    }
+}

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace Epitaph.UI.Dialogue
+namespace Epitaph.UI.DialogueSystem
 {
     [Serializable]
     public class DialogueLine

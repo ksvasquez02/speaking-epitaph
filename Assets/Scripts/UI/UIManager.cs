@@ -1,26 +1,25 @@
+using Epitaph.UI;
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Interactions;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(HUDCommentary))]
 [RequireComponent(typeof(ControlManager))]
-public class HUDManager : MonoBehaviour
+public class UIManager : MonoBehaviour
 {
-    public static HUDManager current;
+    public static UIManager current;
 
-    public GameObject menu;
-    private readonly List<GameObject> menuScreens = new();
+    public GameObject fullscreen;
+    private readonly List<EpitaphMenu> menus = new();
 
     private readonly List<Interactable> activeTooltips =  new();
     private Sprite tooltipIcon;
 
     [SerializeField]
-    private UILorePanel loreManager;
+    private UILoreScreen loreManager;
     private HUDCommentary commentManager;
     private ControlManager controlManager;
     [SerializeField]
@@ -30,12 +29,16 @@ public class HUDManager : MonoBehaviour
     private Player player;
     [SerializeField]
     private MenuState state;
-    private int previousState = -1;
+    [SerializeField]
+    private MenuState previousState = MenuState.None;
 
     public MenuState State { get { return state; } }
-    public List<GameObject> MenuScreens { get { return menuScreens; } }
-    public UILorePanel Lore { get { return loreManager; } }
+    public EpitaphMenu ActiveMenu { get { return GetMenu(state); } }
+    public List<EpitaphMenu> Menus { get { return menus; } }
+    public UILoreScreen Lore { get { return loreManager; } }
     public ControlManager Controls { get { return controlManager; } }
+
+    public EpitaphMenu this[MenuState s] { get { return GetMenu(s); } }
 
 
     #region Init
@@ -48,8 +51,8 @@ public class HUDManager : MonoBehaviour
 
         if (loreManager != null)
         {
-            menuScreens.Insert((int)MenuState.Lore, loreManager.Screen);
-            loreManager.Screen.SetActive(true); // Call Awake()
+            menus.Insert((int)MenuState.Lore, loreManager);
+            loreManager.gameObject.SetActive(true); // Call Awake()
         }
 
         if (pointerTarget != null)
@@ -62,70 +65,84 @@ public class HUDManager : MonoBehaviour
 
         current = this;
 
-        HideMenu();
+        HideMenus();
     }
     #endregion
 
-    #region Menu
+    #region Menus
     // Global Menu
-    public bool ShowMenu(MenuState stateId, bool sub = false)
+    public bool ShowMenu(MenuState next, bool isSub = false)
     {
-        if ((int)stateId >= menuScreens.Count) return false;
-        bool isAlreadyActive = menuScreens[(int)stateId].activeSelf;
-        state = stateId;
-        previousState = -1;
-
-        foreach (GameObject go in menuScreens)
+        if ((int)next >= menus.Count) return false;
+        if (next == MenuState.None) 
         {
-            if (sub && go.activeInHierarchy) previousState = menuScreens.IndexOf(go);
-            go.SetActive(false);
+            HideMenus();
+            return false;
         }
-        menuScreens[(int)stateId].SetActive(true);
-        menu.SetActive(true);
+        bool isAlreadyActive = GetMenuScreen(next).activeSelf;
+
+        state = next;
+        previousState = MenuState.None;
+
+        for (int i = 0; i < menus.Count; i++)
+        {
+            GameObject screen = menus[i].gameObject;
+            if (isSub && screen.activeSelf) previousState = (MenuState)i;
+            screen.SetActive(false);
+        }
+        ActiveMenu.gameObject.SetActive(true);
+        fullscreen.SetActive(true);
+
+        HideAllTooltips();
 
         player.LockPlayer();
         controlManager.PlayerInput.SwitchCurrentActionMap("UI");
-        HideAllTooltips();
 
         return !isAlreadyActive;
     }
-    public bool ShowMenu(int state, bool sub = false)
+
+    public void HideMenu(MenuState state)
     {
-        return ShowMenu((MenuState)state, sub);
+        if (previousState > 0 && previousState != state)
+            ShowMenu(previousState);
+        else if (GetMenuScreen(state) != null && GetMenuScreen(state).activeSelf)
+            HideMenus();
     }
 
-    public void HideMenu()
+    public void HideMenus()
     {
         state = MenuState.None;
-        previousState = -1;
-        menu.SetActive(false);
+        previousState = MenuState.None;
+        fullscreen.SetActive(false);
+
         controlManager.PlayerInput.SwitchCurrentActionMap("Player");
         ShowAllTooltips();
     }
-    public void HideMenu(int stateId)
+
+    public EpitaphMenu GetMenu(MenuState state)
     {
-        if (previousState > 0 && previousState != stateId)
-            ShowMenu(previousState);
-        else if (menuScreens[stateId].activeSelf)
-            HideMenu();
+        int stateId = (int)state;
+        if (state == MenuState.None || stateId >= menus.Count) return null;
+        return menus[stateId];
     }
-    public void HideMenu(MenuState state)
+    public GameObject GetMenuScreen(MenuState state)
     {
-        HideMenu((int)state);
+        EpitaphMenu menu = GetMenu(state);
+        if (menu == null) return null;
+        return menu.gameObject;
     }
     #endregion
 
-    #region LoreEntry
+    #region Lore
     // Lore Entries
     public void DisplayLore(InteractItem item)
     {
-        bool hasLore = loreManager.StartDialogue(item);
-        if (hasLore) ShowMenu(MenuState.Lore, true);
+        loreManager.StartDialogue(item);
     }
+
     public void AdvanceLore()
     {
-        bool hasNext = loreManager.Advance();
-        if (!hasNext) HideMenu(MenuState.Lore);
+        loreManager.Submit();
     }
     #endregion
 
@@ -158,6 +175,7 @@ public class HUDManager : MonoBehaviour
             inter.ShowTooltip(tooltipIcon);
         }
     }
+
     public void HideAllTooltips()
     {
         foreach (Interactable inter in activeTooltips)
@@ -177,6 +195,8 @@ public class HUDManager : MonoBehaviour
     }
     #endregion
 
+    #region Pointer
+    // Pointer
     public void MovePointer(Vector2 point)
     {
         MovePointer(point, false);
@@ -190,14 +210,17 @@ public class HUDManager : MonoBehaviour
             pointerTargetAnim.Continue();
         }
     }
+
     public void ReleasePointer()
     {
         pointerTargetAnim.Continue();
     }
+
     public void HidePointer()
     {
         pointerTargetAnim.Stop();
     }
+    #endregion
 
     #region Navigation
 
@@ -233,7 +256,7 @@ public class HUDManager : MonoBehaviour
         switch (state)
         {
             case MenuState.Lore:
-                AdvanceLore();
+                loreManager.HandleInput();
                 break;
             default: break;
         }

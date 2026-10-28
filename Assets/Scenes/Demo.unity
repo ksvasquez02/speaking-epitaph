@@ -2651,6 +2651,10 @@ PrefabInstance:
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6868182155720002240, guid: b67354c966326f24780aa041e2384c3d, type: 3}
+      propertyPath: hud
+      value: 
+      objectReference: {fileID: 669116759}
+    - target: {fileID: 6868182155720002240, guid: b67354c966326f24780aa041e2384c3d, type: 3}
       propertyPath: hudManager
       value: 
       objectReference: {fileID: 669116759}
@@ -2808,25 +2812,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2909660413691956162, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2909660413691956162, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: _playerInput
       value: 
       objectReference: {fileID: 1447039322}
-    - target: {fileID: 3880085688706726222, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_fontAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: 5fd2ff6253fcbe642998c0c130be1e57, type: 2}
-    - target: {fileID: 3880085688706726222, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: -6976580223788576898, guid: 5fd2ff6253fcbe642998c0c130be1e57, type: 2}
-    - target: {fileID: 3880085688706726222, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_VerticalAlignment
-      value: 256
-      objectReference: {fileID: 0}
-    - target: {fileID: 3880085688706726222, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_hasFontAssetChanged
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4438246508691387722, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3026,14 +3018,6 @@ PrefabInstance:
     - target: {fileID: 7279160396447284088, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: m_Name
       value: UI
-      objectReference: {fileID: 0}
-    - target: {fileID: 7723292052080814312, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: -50
-      objectReference: {fileID: 0}
-    - target: {fileID: 7723292052080814312, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7747849730858244228, guid: d4b5f5570ce379648b3b24657019775a, type: 3}
       propertyPath: m_AnchorMax.y

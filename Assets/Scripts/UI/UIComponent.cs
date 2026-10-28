@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Epitaph.UI
 {
-    public class EpitaphUIComponent : MonoBehaviour
+    public class UIComponent : MonoBehaviour
     {
         protected GameObject SummonChild(int index, GameObject prefab, GameObject parent)
         {

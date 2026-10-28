@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace Epitaph.UI
 {
     [RequireComponent(typeof(Selectable))]
-    public class UISubPanel : EpitaphUIComponent
+    public class UISubPanel : UIComponent
     {
         private Selectable selectable;
 

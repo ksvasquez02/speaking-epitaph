@@ -1,15 +1,16 @@
 using TMPro;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Epitaph.UI.DialogueSystem;
 
-namespace Epitaph.UI.Dialogue
+namespace Epitaph.UI
 {
     [RequireComponent(typeof(TextStreamer))]
-    public class UIDialoguePanel : EpitaphUIComponent
+    public class UIDialoguePanel : UIComponent
     {
-        private UILorePanel loreScreen;
+        private UILoreScreen loreScreen;
+        private TextStreamer tStream;
 
         [Header("Section Quote")]
         [SerializeField]
@@ -24,17 +25,11 @@ namespace Epitaph.UI.Dialogue
         [SerializeField]
         private GameObject choicePrefab;
 
-        private InteractItem item;
-        private Dialogue.Node current;
-
-        private TextStreamer tStream;
-
-        public InteractItem Item { get { return item; } }
-        public DialogueLine CurentLine { get { return current.data; } }
+        private Dialogue dialogue;
 
         public void Init()
         {
-            loreScreen = GetComponentInParent<UILorePanel>();
+            loreScreen = GetComponentInParent<UILoreScreen>();
 
             tStream = GetComponent<TextStreamer>();
             tStream.Init(quoteText);
@@ -45,58 +40,23 @@ namespace Epitaph.UI.Dialogue
             Debug.Log("Dialogue Panel Initialized");
         }
 
-        public bool PopulateDialogue(InteractItem item)
+        public void SetupDialogue(InteractItem item)
         {
-            if (item.entries == null || item.entries.Count <= 0) return false;
-            this.item = item;
-
             quoteSpeaker.text = item.name;
-
-            current = item.entries.First;
-
-            SetLine(CurentLine);
-            return true;
+            dialogue = item.entries;
+            SetLine(dialogue.First.data);
         }
 
-        public bool AdvanceDialogue(int index)
+        public void SetLine(DialogueLine line)
         {
-            if (current == null || current.children.Count <= 0) return false;
-
-            current = current.Next(index);
-
-            SetLine(CurentLine);
-            return true;
-        }
-        public bool AdvanceDialogue()
-        {
-            if (current != null && current.children.Count > 1)
-            {
-                Debug.Log("A choice must be made!");
-                return true; // A choice must be made
-            }
-
-            return AdvanceDialogue(0);
-        }
-
-        private void SetLine(DialogueLine line)
-        {
-            if (line.IsAuto)
-            {
-                tStream.OnLineComplete += AutoAdvance;
-            }
+            if (line.IsAuto) tStream.OnLineComplete += AutoAdvance;
 
             // Set speaker text
             quoteSpeaker.text = line.speaker;
 
             // Begin streaming body text
-            if (!line.IsSkip)
-            {
-                tStream.SetText(line.text);
-            }
-            else
-            {
-                quoteText.text = line.text;
-            }
+            if (!line.IsSkip) tStream.SetText(line.text);
+            else quoteText.text = line.text;
             
             // Display image
             if (line.image != null)
@@ -124,7 +84,7 @@ namespace Epitaph.UI.Dialogue
             LineEventData eventData = new()
             {
                 line = line,
-                dialogue = item.entries
+                dialogue = dialogue
             };
             line.lineEvent?.Invoke(eventData);
         }
@@ -160,7 +120,7 @@ namespace Epitaph.UI.Dialogue
         private void AutoAdvance(string lineText)
         {
             tStream.OnLineComplete -= AutoAdvance;
-            HUDManager.current.AdvanceLore();
+            UIManager.current.AdvanceLore();
         }
     }
 }

@@ -65,7 +65,7 @@ namespace Epitaph.UI
         }
     }
 
-    public class UIGlyphPuzzle : EpitaphUIComponent
+    public class UIGlyphPuzzle : UIComponent
     {
         [Header("Section Hint")]
         [SerializeField]

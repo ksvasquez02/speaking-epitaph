@@ -375,8 +375,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 4}
-  m_SizeDelta: {x: -8, y: -54}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -8, y: -50}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &6812934600935050244
 CanvasRenderer:
@@ -409,7 +409,7 @@ MonoBehaviour:
   m_text: Descriptions Line 1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5fd2ff6253fcbe642998c0c130be1e57, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 673c45f867b7178448fe2bb1a1dac20d, type: 2}
+  m_sharedMaterial: {fileID: -6976580223788576898, guid: 5fd2ff6253fcbe642998c0c130be1e57, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2108,6 +2108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fce51db135041d4a94d45e8b025005b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UILorePanel
+  manager: {fileID: 0}
   screen: {fileID: 6198470344251601245}
   dialoguePanel: {fileID: 9149944238681082119}
   puzzlePanel: {fileID: 4584759519069290095}

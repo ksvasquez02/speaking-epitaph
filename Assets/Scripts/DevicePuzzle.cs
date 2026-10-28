@@ -1,5 +1,5 @@
 using Epitaph.UI;
-using Epitaph.UI.Dialogue;
+using Epitaph.UI.DialogueSystem;
 using UnityEngine;
 
 public class DevicePuzzle : MonoBehaviour
@@ -15,6 +15,6 @@ public class DevicePuzzle : MonoBehaviour
         if (hasTriggered && puzzle.isSolved) return;
 
         hasTriggered = true;
-        HUDManager.current.Lore.StartPuzzle(puzzle);
+        UIManager.current.Lore.StartPuzzle(puzzle);
     }
 }

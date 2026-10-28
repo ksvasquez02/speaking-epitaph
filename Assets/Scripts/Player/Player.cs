@@ -42,7 +42,7 @@ public class Player : MonoBehaviour
 
     [Header("Managers")]
     [SerializeField]
-    private HUDManager hudManager;
+    private UIManager hud;
 
     [SerializeField]
     private Dictionary<Collider2D, Vector2> collideVels = new();
@@ -118,15 +118,15 @@ public class Player : MonoBehaviour
             float clipZero = -Camera.main.transform.position.z;
             Vector3 clipped = new Vector3(inPoint.x, inPoint.y, clipZero);
             point = Camera.main.ScreenToWorldPoint(clipped);
-            hudManager.MovePointer(point, inHoldPrimary);
+            hud.MovePointer(point, inHoldPrimary);
         }
         else if (isWalk)
         {
-            hudManager.ReleasePointer();
+            hud.ReleasePointer();
         }
         else
         {
-            hudManager.HidePointer();
+            hud.HidePointer();
         }
     }
 
@@ -180,7 +180,7 @@ public class Player : MonoBehaviour
         {
             Interactable inter = nearbyInteractables[0];
             InteractItem itemData = inter.CurrentItem;
-            hudManager.DisplayLore(itemData);
+            hud.DisplayLore(itemData);
         }
     }
 
@@ -188,7 +188,7 @@ public class Player : MonoBehaviour
     {
         bool isInteract = inUIPressSubmit || inPressInteract;
         // Handle player input when menus are open
-        switch (hudManager.State)
+        switch (hud.State)
         {
             case MenuState.Lore:
                 //if (isInteract && !hudManager.AdvanceLore())
@@ -226,7 +226,7 @@ public class Player : MonoBehaviour
         _state = MoveState.Locked;
         mover.IsStopped = true;
         isWalk = false;
-        hudManager.HidePointer();
+        hud.HidePointer();
     }
 
     public void OnCollideWall(Collision2D collision)
@@ -253,7 +253,7 @@ public class Player : MonoBehaviour
         if (inter != null && !nearbyInteractables.Contains(inter))
         {
             nearbyInteractables.Add(inter);
-            hudManager.DisplayTooltip(inter);
+            hud.DisplayTooltip(inter);
         }
     }
     public void OnInteractableExit(Collider2D other)
@@ -263,7 +263,7 @@ public class Player : MonoBehaviour
         if (inter != null && nearbyInteractables.Contains(inter))
         {
             nearbyInteractables.Remove(inter);
-            hudManager.RemoveTooltip(inter);
+            hud.RemoveTooltip(inter);
         }
     }
 
