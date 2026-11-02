@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Epitaph.UI
 {
-    public abstract class EpitaphMenu : UIComponent
+    public abstract class UIMenu : UIComponent
     {
         [SerializeField]
         protected UIManager manager;

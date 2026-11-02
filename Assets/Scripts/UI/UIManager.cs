@@ -13,7 +13,7 @@ public class UIManager : MonoBehaviour
     public static UIManager current;
 
     public GameObject fullscreen;
-    private readonly List<EpitaphMenu> menus = new();
+    private readonly List<UIMenu> menus = new();
 
     private readonly List<Interactable> activeTooltips =  new();
     private Sprite tooltipIcon;
@@ -33,12 +33,12 @@ public class UIManager : MonoBehaviour
     private MenuState previousState = MenuState.None;
 
     public MenuState State { get { return state; } }
-    public EpitaphMenu ActiveMenu { get { return GetMenu(state); } }
-    public List<EpitaphMenu> Menus { get { return menus; } }
+    public UIMenu ActiveMenu { get { return GetMenu(state); } }
+    public List<UIMenu> Menus { get { return menus; } }
     public UILoreScreen Lore { get { return loreManager; } }
     public ControlManager Controls { get { return controlManager; } }
 
-    public EpitaphMenu this[MenuState s] { get { return GetMenu(s); } }
+    public UIMenu this[MenuState s] { get { return GetMenu(s); } }
 
 
     #region Init
@@ -119,7 +119,7 @@ public class UIManager : MonoBehaviour
         ShowAllTooltips();
     }
 
-    public EpitaphMenu GetMenu(MenuState state)
+    public UIMenu GetMenu(MenuState state)
     {
         int stateId = (int)state;
         if (state == MenuState.None || stateId >= menus.Count) return null;
@@ -127,7 +127,7 @@ public class UIManager : MonoBehaviour
     }
     public GameObject GetMenuScreen(MenuState state)
     {
-        EpitaphMenu menu = GetMenu(state);
+        UIMenu menu = GetMenu(state);
         if (menu == null) return null;
         return menu.gameObject;
     }

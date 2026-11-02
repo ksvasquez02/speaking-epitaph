@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Epitaph.UI
 {
-    public abstract class UIMenuPaneled<T> : EpitaphMenu where T : Enum
+    public abstract class UIMenuPaneled<T> : UIMenu where T : Enum
     {
         protected T state;
         protected Dictionary<T, GameObject> panels = new();
