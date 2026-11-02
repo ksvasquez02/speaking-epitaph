@@ -107,8 +107,6 @@ namespace Epitaph.UI
 
             hintSpeaker.text = data.GetHintTitle();
             hintText.text = data.GetHintSolution();
-
-            Debug.Log("Dialogue Panel Initialized");
         }
 
         public void PopulateSlots()
@@ -185,11 +183,11 @@ namespace Epitaph.UI
             {
                 puzzle.isSolved = true;
                 // Proceed to correct option node
-                Debug.Log("TRUE!");
+                //Debug.Log("TRUE!");
                 return true;
             }
             // Failure option node
-            Debug.Log("FALSE!");
+            //Debug.Log("FALSE!");
             return false;
         }
 

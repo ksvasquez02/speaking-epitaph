@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Mover))]
@@ -148,11 +150,25 @@ public class Player : MonoBehaviour
 
     private void ControlInteract()
     {
-        if (ctrl.PressInteract && nearbyInteractables.Count > 0)
+        bool isClick = ctrl.Primary.release && ctrl.Hovered != null;
+        if (nearbyInteractables.Count > 0)
         {
-            Interactable inter = nearbyInteractables[0];
-            InteractItem itemData = inter.CurrentItem;
-            hud.DisplayLore(itemData);
+            int index = -1;
+
+            if (ctrl.PressInteract)
+                index = 0;
+            else if (isClick)
+            {
+                Debug.Log("Click!");
+                index = nearbyInteractables.IndexOf(ctrl.Hovered);
+            }
+
+            if (index >= 0)
+            {
+                Interactable inter = nearbyInteractables[index];
+                InteractItem itemData = inter.CurrentItem;
+                hud.DisplayLore(itemData);
+            }
         }
     }
 

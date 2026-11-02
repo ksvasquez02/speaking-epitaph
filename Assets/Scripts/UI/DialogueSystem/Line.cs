@@ -35,5 +35,6 @@ namespace Epitaph.UI.DialogueSystem
     {
         public DialogueLine line;
         public Dialogue dialogue;
+        public UILoreScreen loreScreen;
     }
 }

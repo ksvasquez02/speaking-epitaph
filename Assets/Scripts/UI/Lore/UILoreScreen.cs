@@ -76,6 +76,7 @@ public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
         source = interact;
         current = interact.entries.First;
         dialoguePanel.SetupDialogue(interact);
+        InvokeEvent(CurentLine);
 
         Open();
         return true;
@@ -90,6 +91,7 @@ public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
 
         current = current.Next(index);
         dialoguePanel.SetLine(CurentLine);
+        InvokeEvent(CurentLine);
 
         return true;
     }
@@ -98,6 +100,18 @@ public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
     {
         if (current != null && current.children.Count > 1) return true;
         return AdvanceDialogue(0);
+    }
+
+    private void InvokeEvent(DialogueLine line)
+    {
+        // Invoke event
+        LineEventData eventData = new()
+        {
+            line = line,
+            dialogue = source.entries,
+            loreScreen = this
+        };
+        line.lineEvent?.Invoke(eventData);
     }
     #endregion
 
@@ -113,6 +127,11 @@ public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
     {
         bool isCorrect = puzzlePanel.SubmitAnswer();
         bool isBranching = AdvanceDialogue(isCorrect ? 0 : 1);
+        if (!isBranching) manager.AdvanceLore();
+    }
+    public void SolvePuzzle()
+    {
+        bool isBranching = AdvanceDialogue(0);
         if (!isBranching) manager.AdvanceLore();
     }
     #endregion

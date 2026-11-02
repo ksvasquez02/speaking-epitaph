@@ -79,14 +79,6 @@ namespace Epitaph.UI
             {
                 SetChoices(line);
             }
-
-            // Invoke event
-            LineEventData eventData = new()
-            {
-                line = line,
-                dialogue = dialogue
-            };
-            line.lineEvent?.Invoke(eventData);
         }
 
         private void SetChoices(DialogueLine line)

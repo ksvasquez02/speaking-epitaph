@@ -12,9 +12,13 @@ public class DevicePuzzle : MonoBehaviour
 
     public void OnActivate(LineEventData eventData)
     {
-        if (hasTriggered && puzzle.isSolved) return;
-
+        Debug.Log($"DeviceEvent: Puzzle {gameObject.name}");
         hasTriggered = true;
-        UIManager.current.Lore.StartPuzzle(puzzle);
+        eventData.loreScreen.StartPuzzle(puzzle);
+
+        if (puzzle.isSolved)
+        {
+            eventData.loreScreen.SolvePuzzle();
+        }
     }
 }
