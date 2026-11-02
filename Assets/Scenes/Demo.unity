@@ -2062,7 +2062,7 @@ MonoBehaviour:
   hasTriggered: 0
   puzzle:
     solution: 010000000600000002000000
-    type: 1
+    type: 0
     isSolved: 0
 --- !u!1001 &2144061326
 PrefabInstance:

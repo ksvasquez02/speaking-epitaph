@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Mover))]
 [RequireComponent(typeof(PlayerInput))]
+[RequireComponent(typeof(PlayerController))]
 public class Player : MonoBehaviour
 {
     public enum MoveState
@@ -13,87 +14,48 @@ public class Player : MonoBehaviour
     }
 
     private Mover mover;
-
-    private PlayerInput playerInput;
-    private InputAction ia_move;
-    private InputAction ia_point;
-    private InputAction ia_primary;
-    private InputAction ia_interact;
-    private InputAction ia_submit;
-    private InputAction ia_click;
-
-    private Vector2 inMove;
-    private Vector2 inPoint;
-    private bool inHoldPrimary;
-    private bool inPressInteract;
-    private bool inUIPressSubmit;
+    private PlayerInput input;
+    private PlayerBounds bounds;
+    private PlayerController ctrl;
 
     [SerializeField]
     private MoveState _state;
 
     [Header("Movement")]
     [SerializeField]
-    public float maxSpeed;
-    public BoxCollider2D box;
-    [SerializeField]
-    public Vector2 point;
-    [SerializeField]
-    public bool isWalk = false;
+    private float maxSpeed;
+    private Vector2 walkPoint;
+    private bool isWalking = false;
 
     [Header("Managers")]
     [SerializeField]
     private UIManager hud;
 
-    [SerializeField]
-    private Dictionary<Collider2D, Vector2> collideVels = new();
-    private List<Interactable> nearbyInteractables = new();
+    private readonly List<Interactable> nearbyInteractables = new();
 
-    public Bounds Bounds
-    {
-        get
-        {
-            Vector2 offsetPos = (Vector2)transform.position + box.offset;
-            return new Bounds(offsetPos, box.size);
-        }
-    }
+    public Bounds Bounds { get { return bounds.Bounds; } }
 
     void Awake()
     {
         mover = GetComponent<Mover>();
-        playerInput = GetComponent<PlayerInput>();
+        input = GetComponent<PlayerInput>();
+        ctrl = GetComponent<PlayerController>();
+        bounds = GetComponentInChildren<PlayerBounds>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ia_move = playerInput.actions.FindAction("Move");
-        ia_point = playerInput.actions.FindAction("Point");
-        ia_primary = playerInput.actions.FindAction("Primary");
-        ia_interact = playerInput.actions.FindAction("Interact");
-
-        ia_click = playerInput.actions.FindAction("Click");
-        ia_submit = playerInput.actions.FindAction("Submit");
-
         _state = MoveState.Normal;
-    }
 
-    private void ReadInputs()
-    {
-        inMove = ia_move.ReadValue<Vector2>();
-        inPoint = ia_point.ReadValue<Vector2>();
-        bool inPressPrimary = ia_primary.WasPressedThisFrame();
-        inHoldPrimary = ia_primary.IsPressed() && (inPressPrimary || inHoldPrimary);
-        inPressInteract = ia_interact.WasPressedThisFrame();
-
-        inUIPressSubmit = ia_submit.WasPressedThisFrame()
-            || ia_click.WasPressedThisFrame()
-            || ia_primary.WasPressedThisFrame();
+        bounds.OnInteractableEnter += OnInteractableEnter;
+        bounds.OnInteractableExit += OnInteractableExit;
     }
 
     // Update is called once per frame
     void Update()
     {
-        ReadInputs();
+        ctrl.ReadInputs();
 
         switch (_state)
         {
@@ -102,7 +64,7 @@ public class Player : MonoBehaviour
                 ControlInteract();
                 break;
             case MoveState.Locked:
-                inHoldPrimary = false;
+                ctrl.Clear();
                 MoveLocked();
                 ControlMenu();
                 break;
@@ -110,17 +72,44 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void HandlePointWalk()
+    private void MoveNormal()
     {
-        isWalk = isWalk || inHoldPrimary;
-        if (inHoldPrimary)
+        mover.IsStopped = false;
+        UpdateWalkPoint();
+
+        // Calculate velocity from inputs
+        Vector2 vel = CaculateVel();
+        // Apply collision normals
+        vel = bounds.ApplyNormals(vel);
+
+        // Clamp min and max velocity
+        if (vel.sqrMagnitude < 0.1f)
+        {
+            vel = Vector2.zero;
+            isWalking = false;
+        }
+        vel = Vector2.ClampMagnitude(vel, maxSpeed);
+
+        // Apply velocity
+        mover.Vel = vel;
+    }
+
+    private void MoveLocked()
+    {
+        mover.IsStopped = true;
+    }
+
+    private void UpdateWalkPoint()
+    {
+        isWalking = isWalking || ctrl.HoldPrimary;
+        if (ctrl.HoldPrimary)
         {
             float clipZero = -Camera.main.transform.position.z;
-            Vector3 clipped = new Vector3(inPoint.x, inPoint.y, clipZero);
-            point = Camera.main.ScreenToWorldPoint(clipped);
-            hud.MovePointer(point, inHoldPrimary);
+            Vector3 clipped = new(ctrl.Point.x, ctrl.Point.y, clipZero);
+            walkPoint = Camera.main.ScreenToWorldPoint(clipped);
+            hud.MovePointer(walkPoint, ctrl.HoldPrimary);
         }
-        else if (isWalk)
+        else if (isWalking)
         {
             hud.ReleasePointer();
         }
@@ -130,80 +119,24 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void MoveNormal()
+    private Vector2 CaculateVel()
     {
-        mover.IsStopped = false;
-
-        HandlePointWalk();
-        Vector2 pointDir = PointWalkDir(point);
-
-        Vector2 dir = inMove.normalized;
-        float curSpeed = inMove.sqrMagnitude * maxSpeed;
-
-        if (isWalk && inMove.sqrMagnitude < 0.1f)
+        // Walk-to-Point Method
+        if (isWalking && ctrl.Move.sqrMagnitude < 0.1f)
         {
-            float distStep = pointDir.sqrMagnitude * maxSpeed;
-            curSpeed = distStep;
-            dir = pointDir;
+            Vector2 pointDir = GetClampedDirection(walkPoint);
+            float step = pointDir.sqrMagnitude * maxSpeed;
+            return pointDir * step;
         }
-        else
-        {
-            isWalk = false;
-        }
+        isWalking = false;
 
-        Vector2 vel = dir * curSpeed;
-
-        foreach (Vector2 collide in collideVels.Values)
-        {
-            Vector2 normal = GetWallNormal(vel, collide);
-            vel += normal * vel.magnitude;
-        }
-
-        if (vel.sqrMagnitude < 0.1f)
-        {
-            vel = Vector2.zero;
-            isWalk = false;
-        }
-        vel = Vector2.ClampMagnitude(vel, maxSpeed);
-
-        mover.Vel = vel;
+        // Controller Method
+        Vector2 ctrlDir = ctrl.Move.normalized;
+        float curSpeed = ctrl.Move.sqrMagnitude * maxSpeed;
+        return ctrlDir * curSpeed;
     }
 
-    private void MoveLocked()
-    {
-        mover.IsStopped = true;
-    }
-
-    private void ControlInteract()
-    {
-        if (inPressInteract && nearbyInteractables.Count > 0)
-        {
-            Interactable inter = nearbyInteractables[0];
-            InteractItem itemData = inter.CurrentItem;
-            hud.DisplayLore(itemData);
-        }
-    }
-
-    private void ControlMenu()
-    {
-        bool isInteract = inUIPressSubmit || inPressInteract;
-        // Handle player input when menus are open
-        switch (hud.State)
-        {
-            case MenuState.Lore:
-                //if (isInteract && !hudManager.AdvanceLore())
-                //{
-                //    hudManager.HideMenu(MenuState.Lore);
-                //}
-                break;
-            // If no menu is open
-            default:
-                _state = MoveState.Normal;
-                break;
-        }
-    }
-
-    private Vector2 PointWalkDir(Vector2 goal)
+    private Vector2 GetClampedDirection(Vector2 goal)
     {
         Vector2 dir = Vector2.zero;
         Vector2 pos = transform.position;
@@ -213,58 +146,49 @@ public class Player : MonoBehaviour
         return dir;
     }
 
-    private Vector2 GetWallNormal(Vector2 vel, Vector2 collide)
+    private void ControlInteract()
     {
-        float angle = Vector2.Angle(vel, collide);
-        float cos = Mathf.Cos(Mathf.Deg2Rad * angle);
-        Vector2 normal = Mathf.Abs(cos) * collide;
-        return normal;
+        if (ctrl.PressInteract && nearbyInteractables.Count > 0)
+        {
+            Interactable inter = nearbyInteractables[0];
+            InteractItem itemData = inter.CurrentItem;
+            hud.DisplayLore(itemData);
+        }
+    }
+
+    private void ControlMenu()
+    {
+        // Handle player input when menus are open
+        switch (hud.State)
+        {
+            case MenuState.Lore:
+                break;
+            default:
+                _state = MoveState.Normal;
+                break;
+        }
     }
 
     public void LockPlayer()
     {
         _state = MoveState.Locked;
         mover.IsStopped = true;
-        isWalk = false;
+        isWalking = false;
         hud.HidePointer();
     }
 
-    public void OnCollideWall(Collision2D collision)
+    public void OnInteractableEnter(Interactable inter)
     {
-        Vector2 newCollideVel = Vector2.zero;
-        foreach (ContactPoint2D contact in collision.contacts)
-        {
-            Vector2 normal = contact.normal;
-            newCollideVel += normal;
-        }
-        newCollideVel.Normalize();
-        collideVels[collision.collider] = newCollideVel;
+        if (nearbyInteractables.Contains(inter)) return;
+        nearbyInteractables.Add(inter);
+        hud.DisplayTooltip(inter);
     }
 
-    public void OnCollideWallExit(Collision2D collision)
+    public void OnInteractableExit(Interactable inter)
     {
-        collideVels.Remove(collision.collider);
-    }
-
-    public void OnInteractableEnter(Collider2D other)
-    {
-        if (!other.gameObject.TryGetComponent(out Interactable inter)) return;
-
-        if (inter != null && !nearbyInteractables.Contains(inter))
-        {
-            nearbyInteractables.Add(inter);
-            hud.DisplayTooltip(inter);
-        }
-    }
-    public void OnInteractableExit(Collider2D other)
-    {
-        if (!other.gameObject.TryGetComponent(out Interactable inter)) return;
-
-        if (inter != null && nearbyInteractables.Contains(inter))
-        {
-            nearbyInteractables.Remove(inter);
-            hud.RemoveTooltip(inter);
-        }
+        if (!nearbyInteractables.Contains(inter)) return;
+        nearbyInteractables.Remove(inter);
+        hud.RemoveTooltip(inter);
     }
 
     private void OnDrawGizmosSelected()
@@ -272,7 +196,7 @@ public class Player : MonoBehaviour
         if (!Application.isPlaying) return;
 
         Vector3 pos = transform.position;
-        Vector2 dir = 0.5f * maxSpeed * inMove;
+        Vector2 dir = 0.5f * maxSpeed * ctrl.Move;
         Vector3 velInput = pos + (Vector3)dir;
         Vector3 velNet = transform.position + (Vector3)mover.Vel;
 
@@ -280,7 +204,7 @@ public class Player : MonoBehaviour
         Gizmos.DrawLine(pos, velInput);
 
         Gizmos.color = Color.red;
-        foreach(Vector2 collideVel in collideVels.Values)
+        foreach(Vector2 collideVel in bounds.Vels.Values)
         {
             float angle = Vector2.Angle(dir, collideVel);
             float cos = Mathf.Cos(Mathf.Deg2Rad * angle);

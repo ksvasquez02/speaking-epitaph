@@ -1,37 +1,95 @@
-using System.Drawing;
+using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(BoxCollider2D))]
 public class PlayerBounds : MonoBehaviour
 {
-    private Player player;
+    private BoxCollider2D box;
+
+    private readonly Dictionary<Collider2D, Vector2> collideVels = new();
+
+    public Dictionary<Collider2D, Vector2> Vels {  get { return collideVels; } }
+
+    public Bounds Bounds
+    {
+        get
+        {
+            Vector2 offsetPos = (Vector2)transform.position + box.offset;
+            return new Bounds(offsetPos, box.size);
+        }
+    }
+
+    public delegate void InteractableEvent(Interactable inter);
+    public InteractableEvent OnInteractableEnter;
+    public InteractableEvent OnInteractableExit;
 
     private void Awake()
     {
-        player = GetComponentInParent<Player>();
+        box = GetComponent<BoxCollider2D>();
     }
 
+    #region Walls
+    public Vector2 ApplyNormals(Vector2 vel)
+    {
+        foreach (Vector2 collide in collideVels.Values)
+        {
+            Vector2 normal = GetWallNormal(vel, collide);
+            vel += normal * vel.magnitude;
+        }
+        return vel;
+    }
 
+    private Vector2 GetWallNormal(Vector2 vel, Vector2 collide)
+    {
+        float angle = Vector2.Angle(vel, collide);
+        float cos = Mathf.Cos(Mathf.Deg2Rad * angle);
+        Vector2 normal = Mathf.Abs(cos) * collide;
+        return normal;
+    }
+
+    public void OnCollideWall(Collision2D collision)
+    {
+        Vector2 newCollideVel = Vector2.zero;
+        foreach (ContactPoint2D contact in collision.contacts)
+        {
+            Vector2 normal = contact.normal;
+            newCollideVel += normal;
+        }
+        newCollideVel.Normalize();
+        collideVels[collision.collider] = newCollideVel;
+    }
+
+    public void OnCollideWallExit(Collision2D collision)
+    {
+        collideVels.Remove(collision.collider);
+    }
+    #endregion
+
+    #region Collision Events
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        player.OnCollideWall(collision);
+        OnCollideWall(collision);
     }
     private void OnCollisionExit2D(Collision2D collision)
     {
-        player.OnCollideWallExit(collision);
+        OnCollideWallExit(collision);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Interactable"))
         {
-            player.OnInteractableEnter(other);
+            if (!other.gameObject.TryGetComponent(out Interactable inter)) return;
+            OnInteractableEnter.Invoke(inter);
         }
     }
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Interactable"))
         {
-            player.OnInteractableExit(other);
+            if (!other.gameObject.TryGetComponent(out Interactable inter)) return;
+            OnInteractableExit.Invoke(inter);
         }
     }
+    #endregion
 }
