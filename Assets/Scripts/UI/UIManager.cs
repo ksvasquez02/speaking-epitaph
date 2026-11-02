@@ -38,6 +38,8 @@ public class UIManager : MonoBehaviour
     public UILoreScreen Lore { get { return loreManager; } }
     public ControlManager Controls { get { return controlManager; } }
 
+    public Player Player { get { return player; } }
+
     public UIMenu this[MenuState s] { get { return GetMenu(s); } }
 
 

@@ -2511,6 +2511,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5397107133849477485, guid: b67354c966326f24780aa041e2384c3d, type: 3}
+      propertyPath: glyphs.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5397107133849477485, guid: b67354c966326f24780aa041e2384c3d, type: 3}
+      propertyPath: 'glyphs.Array.data[0]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5397107133849477485, guid: b67354c966326f24780aa041e2384c3d, type: 3}
+      propertyPath: 'glyphs.Array.data[1]'
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5397107133849477485, guid: b67354c966326f24780aa041e2384c3d, type: 3}
+      propertyPath: 'glyphs.Array.data[2]'
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6053743971266558865, guid: b67354c966326f24780aa041e2384c3d, type: 3}
       propertyPath: m_Camera
       value: 

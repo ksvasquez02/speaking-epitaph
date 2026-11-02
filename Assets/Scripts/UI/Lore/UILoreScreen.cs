@@ -28,7 +28,7 @@ public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
     public UIDialoguePanel Dialogue { get { return dialoguePanel; } }
     public UIGlyphPuzzle Puzzle { get { return puzzlePanel; } }
     public InteractItem Source { get { return source; } }
-    public DialogueLine CurentLine { get { return current.data; } }
+    public DialogueLine CurrentLine { get { return current.data; } }
 
     public override void Init()
     {
@@ -76,7 +76,7 @@ public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
         source = interact;
         current = interact.entries.First;
         dialoguePanel.SetupDialogue(interact);
-        InvokeEvent(CurentLine);
+        InvokeEvent(CurrentLine);
 
         Open();
         return true;
@@ -90,8 +90,8 @@ public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
         ShowPanel(LoreState.Dialogue);
 
         current = current.Next(index);
-        dialoguePanel.SetLine(CurentLine);
-        InvokeEvent(CurentLine);
+        dialoguePanel.SetLine(CurrentLine);
+        InvokeEvent(CurrentLine);
 
         return true;
     }

@@ -124,7 +124,8 @@ namespace Epitaph.UI
         public void PopulateInputs()
         {
             int i = 0;
-            foreach (Glyph g in GlyphSet.Glyphs)
+            PlayerInventory inventory = UIManager.current.Player.Inventory;
+            foreach (Glyph g in inventory.Glyphs)
             {
                 GameObject button = SummonInputButton(i);
                 UIGlyphDisplay display = button.GetComponent<UIGlyphDisplay>();

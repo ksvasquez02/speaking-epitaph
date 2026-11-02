@@ -3,22 +3,20 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-
 [RequireComponent(typeof(Mover))]
 [RequireComponent(typeof(PlayerInput))]
 [RequireComponent(typeof(PlayerController))]
+[RequireComponent(typeof(PlayerInventory))]
+
 public class Player : MonoBehaviour
 {
-    public enum MoveState
-    {
-        Normal,
-        Locked
-    }
+    public enum MoveState { Normal, Locked }
 
     private Mover mover;
     private PlayerInput input;
     private PlayerBounds bounds;
     private PlayerController ctrl;
+    private PlayerInventory inventory;
 
     [SerializeField]
     private MoveState _state;
@@ -36,12 +34,14 @@ public class Player : MonoBehaviour
     private readonly List<Interactable> nearbyInteractables = new();
 
     public Bounds Bounds { get { return bounds.Bounds; } }
+    public PlayerInventory Inventory { get { return inventory; } }
 
     void Awake()
     {
         mover = GetComponent<Mover>();
         input = GetComponent<PlayerInput>();
         ctrl = GetComponent<PlayerController>();
+        inventory = GetComponent<PlayerInventory>();
         bounds = GetComponentInChildren<PlayerBounds>();
     }
 
