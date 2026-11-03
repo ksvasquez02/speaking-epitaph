@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace Epitaph.UI.DialogueSystem
+namespace Epitaph.DialogueSystem
 {
+    [AddComponentMenu("Epitaph/Dialogue")]
     [Serializable]
     public class Dialogue : NodeTree<DialogueLine>
     {

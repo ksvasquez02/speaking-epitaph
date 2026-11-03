@@ -1,4 +1,4 @@
-using Epitaph.UI.DialogueSystem;
+using Epitaph.DialogueSystem;
 using UnityEngine;
 
 public class UIDialogueChoice : MonoBehaviour

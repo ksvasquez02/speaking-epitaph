@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Epitaph.UI.DialogueSystem
+namespace Epitaph.DialogueSystem
 {
     [Serializable]
     public class NodeTree<T> : MonoBehaviour, ISerializationCallbackReceiver where T : new()

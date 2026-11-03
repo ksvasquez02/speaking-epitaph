@@ -1,5 +1,5 @@
 using Epitaph.UI;
-using Epitaph.UI.DialogueSystem;
+using Epitaph.DialogueSystem;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;

@@ -1,6 +1,7 @@
-using Epitaph.UI.DialogueSystem;
+using Epitaph.DialogueSystem;
 using UnityEngine;
 
+[AddComponentMenu("Epitaph/Door Device")]
 [RequireComponent(typeof(Mover))]
 public class DeviceDoor : MonoBehaviour
 {

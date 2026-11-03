@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+[AddComponentMenu("Epitaph/Interactable")]
 public class Interactable : MonoBehaviour
 {
     [SerializeField]

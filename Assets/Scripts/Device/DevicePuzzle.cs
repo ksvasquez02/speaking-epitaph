@@ -1,7 +1,8 @@
 using Epitaph.UI;
-using Epitaph.UI.DialogueSystem;
+using Epitaph.DialogueSystem;
 using UnityEngine;
 
+[AddComponentMenu("Epitaph/Puzzle Device")]
 public class DevicePuzzle : MonoBehaviour
 {
     [SerializeField]
