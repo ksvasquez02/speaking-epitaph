@@ -3,42 +3,45 @@ using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+using System.Collections.Generic;
 
 [CustomPropertyDrawer(typeof(Dialogue.SerializableNode))]
 public class DialogueNodeDrawer : PropertyDrawer
 {
     public override VisualElement CreatePropertyGUI(SerializedProperty property)
     {
-        Foldout root = new Foldout();
+        Foldout root = new();
 
         SerializedProperty p_data = property.FindPropertyRelative("data");
+        SerializedProperty p_data_speaker = p_data.FindPropertyRelative("speaker");
+        SerializedProperty p_data_text = p_data.FindPropertyRelative("text");
+        SerializedProperty p_data_choices = p_data.FindPropertyRelative("choices");
 
         string label = preferredLabel.Split(' ')[^1];
-        SerializedProperty p_data_speaker = p_data.FindPropertyRelative("speaker");
         root.text = $"[{label}] {p_data_speaker.stringValue}";
 
-        SerializedProperty p_data_advance = p_data.FindPropertyRelative("advance");
-        SerializedProperty p_data_hide = p_data.FindPropertyRelative("hide");
+        root.Add(new PropertyField(p_data_speaker));
+        root.Add(new PropertyField(p_data_text));
+        root.Add(new PropertyField(p_data_choices));
 
+        // Extras
+        Foldout g_config = new() { text = "Config", value = false };
+
+        List<SerializedProperty> dataProperties = new();
         int depth = p_data.depth;
         foreach (SerializedProperty p in p_data)
         {
             if (p.depth > depth + 1) continue;
-            if (SerializedProperty.EqualContents(p, p_data_advance)) continue;
-            if (SerializedProperty.EqualContents(p, p_data_hide))
-            {
-                VisualElement g_advance = new() { style = { flexDirection = FlexDirection.Row, justifyContent = Justify.SpaceBetween } };
-                EnumField f_data_advance = new("Advance") { bindingPath = p_data_advance.propertyPath };
-                Toggle f_data_hide = new("Hide") { bindingPath = p_data_hide.propertyPath };
-                ApplyFlex(g_advance, f_data_advance);
-                ApplyFlex(g_advance, f_data_hide, 0);
-                root.Add(g_advance);
-                continue;
-            }
+            if (SerializedProperty.EqualContents(p, p_data_speaker)) continue;
+            if (SerializedProperty.EqualContents(p, p_data_text)) continue;
+            if (SerializedProperty.EqualContents(p, p_data_choices)) continue;
 
-            root.Add(new PropertyField(p));
+            g_config.Add(new PropertyField(p));
         }
 
+        root.Add(g_config);
+
+        // Node Info
         SerializedProperty p_children = property.FindPropertyRelative("childCount");
         SerializedProperty p_firstChild = property.FindPropertyRelative("indexOfFirstChild");
 
