@@ -10,19 +10,23 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 882347711373097969, guid: 3e573b865b350034b8ce18abb4978ead, type: 3}
       propertyPath: m_Color.b
-      value: 0.6
+      value: 0.53333336
       objectReference: {fileID: 0}
     - target: {fileID: 882347711373097969, guid: 3e573b865b350034b8ce18abb4978ead, type: 3}
       propertyPath: m_Color.g
-      value: 0.6
+      value: 0.53333336
       objectReference: {fileID: 0}
     - target: {fileID: 882347711373097969, guid: 3e573b865b350034b8ce18abb4978ead, type: 3}
       propertyPath: m_Color.r
-      value: 0.6
+      value: 0.53333336
       objectReference: {fileID: 0}
     - target: {fileID: 882347711373097969, guid: 3e573b865b350034b8ce18abb4978ead, type: 3}
       propertyPath: m_SortingLayer
       value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 882347711373097969, guid: 3e573b865b350034b8ce18abb4978ead, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 882347711373097969, guid: 3e573b865b350034b8ce18abb4978ead, type: 3}
       propertyPath: m_SortingLayerID
@@ -42,15 +46,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4811027373380972100, guid: 3e573b865b350034b8ce18abb4978ead, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -22.25
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4811027373380972100, guid: 3e573b865b350034b8ce18abb4978ead, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -32
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4811027373380972100, guid: 3e573b865b350034b8ce18abb4978ead, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4811027373380972100, guid: 3e573b865b350034b8ce18abb4978ead, type: 3}
       propertyPath: m_LocalRotation.w
@@ -101,7 +105,8 @@ PrefabInstance:
       value: 0.57
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4701091195858704126, guid: 3e573b865b350034b8ce18abb4978ead, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3e573b865b350034b8ce18abb4978ead, type: 3}
