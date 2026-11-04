@@ -39,8 +39,14 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Deepground
+    uniqueID: 3466680705
+    locked: 0
   - name: Background
     uniqueID: 2775674543
+    locked: 0
+  - name: Midground
+    uniqueID: 1231443869
     locked: 0
   - name: Default
     uniqueID: 0
@@ -50,6 +56,9 @@ TagManager:
     locked: 0
   - name: Player
     uniqueID: 2729443037
+    locked: 0
+  - name: Wallspace
+    uniqueID: 3138360913
     locked: 0
   - name: Foreground
     uniqueID: 3851841765
