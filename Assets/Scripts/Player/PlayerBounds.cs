@@ -82,6 +82,11 @@ public class PlayerBounds : MonoBehaviour
             if (!other.gameObject.TryGetComponent(out Interactable inter)) return;
             OnInteractableEnter.Invoke(inter);
         }
+        else if (other.gameObject.CompareTag("Foreground"))
+        {
+            if (!other.gameObject.TryGetComponent(out FadeoutForeground fadeout)) return;
+            fadeout.FadeOut();
+        }
     }
     private void OnTriggerExit2D(Collider2D other)
     {
@@ -89,6 +94,11 @@ public class PlayerBounds : MonoBehaviour
         {
             if (!other.gameObject.TryGetComponent(out Interactable inter)) return;
             OnInteractableExit.Invoke(inter);
+        }
+        else if (other.gameObject.CompareTag("Foreground"))
+        {
+            if (!other.gameObject.TryGetComponent(out FadeoutForeground fadeout)) return;
+            fadeout.FadeIn();
         }
     }
     #endregion
