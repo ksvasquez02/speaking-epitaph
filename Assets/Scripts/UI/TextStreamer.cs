@@ -1,4 +1,5 @@
-﻿using System;
+﻿using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 
@@ -11,6 +12,7 @@ public class TextStreamer : MonoBehaviour
     [SerializeField]
     private float streamSpeed = 100f;
     private float streamTick;
+    private List<int> pauseIndices = new();
 
     private float StreamTick
     {
@@ -41,6 +43,15 @@ public class TextStreamer : MonoBehaviour
         CancelInvoke();
         Invoke(nameof(StreamNextChar), streamTick);
     }
+
+    //private void CleanTextPauses(string text)
+    //{
+    //    MatchCollection matches = Regex.Matches(text, @"\\\.");
+    //    foreach(Match m in matches)
+    //    {
+            
+    //    }
+    //}
 
     private void StreamNextChar()
     {
