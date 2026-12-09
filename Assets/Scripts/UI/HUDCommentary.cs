@@ -1,3 +1,4 @@
+using Epitaph.DialogueSystem;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -14,6 +15,7 @@ public class HUDCommentary : MonoBehaviour
     private TextMeshProUGUI quoteSpeaker;
     [SerializeField]
     private TextMeshProUGUI quoteText;
+    private Commentary currentCommentary;
     private readonly Queue<CommentaryEntry> queuedEntries = new();
 
     [SerializeField]
@@ -47,6 +49,7 @@ public class HUDCommentary : MonoBehaviour
             queuedEntries.Enqueue(entry);
         }
         CommentaryEntry first = queuedEntries.Dequeue();
+        currentCommentary = comm;
 
         panel.SetActive(true);
 
@@ -81,6 +84,12 @@ public class HUDCommentary : MonoBehaviour
     public void HideDialogue()
     {
         panel.SetActive(false);
+        if (currentCommentary != null)
+        {
+            LineEventData data = new();
+            currentCommentary.exitEvent?.Invoke(data);
+        }
+        currentCommentary = null;
     }
 
     private void FadeTextOut()

@@ -1,11 +1,15 @@
-using UnityEngine;
+using Epitaph.DialogueSystem;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
 
 public class Commentary : MonoBehaviour
 {
     public bool isActive = true;
     public List<CommentaryEntry> entries = new();
+
+    public UnityEvent<LineEventData> exitEvent;
 }
 
 [Serializable]
