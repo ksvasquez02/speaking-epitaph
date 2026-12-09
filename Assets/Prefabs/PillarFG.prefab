@@ -287,7 +287,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8514341437915752320}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
   m_Name: 
@@ -302,11 +302,11 @@ MonoBehaviour:
   m_AlphaCutoff: 0.1
   m_ApplyToSortingLayers: e57096e5
   m_ShapePath:
-  - {x: -0.14285718, y: -0.5, z: 0}
-  - {x: -0.14285718, y: 0.5, z: 0}
-  - {x: 0.14285712, y: 0.5, z: 0}
-  - {x: 0.14285712, y: -0.5, z: 0}
-  m_ShapePathHash: -1615279815
+  - {x: -0.35714284, y: -0.5, z: 0}
+  - {x: -0.35714284, y: 0.5, z: 0}
+  - {x: 0.3571429, y: 0.5, z: 0}
+  - {x: 0.3571429, y: -0.5, z: 0}
+  m_ShapePathHash: 175691973
   m_InstanceId: 0
   m_ShadowShape2DComponent: {fileID: 0}
   m_ShadowShape2DProvider:
@@ -315,18 +315,18 @@ MonoBehaviour:
   m_ShadowMesh:
     m_Mesh: {fileID: 0}
     m_LocalBounds:
-      m_Center: {x: -0.000000029802322, y: 0, z: 0}
-      m_Extent: {x: 0.14285715, y: 0.5, z: 0}
+      m_Center: {x: 0.000000029802322, y: 0, z: 0}
+      m_Extent: {x: 0.35714287, y: 0.5, z: 0}
     m_EdgeProcessing: 1
-    m_TrimEdge: 0
+    m_TrimEdge: 0.1
     m_FlipX: 0
     m_FlipY: 0
-    m_InitialTrim: 0
+    m_InitialTrim: 0.3
   m_CastingOption: 1
-  m_PreviousTrimEdge: 0
+  m_PreviousTrimEdge: 0.1
   m_PreviousEdgeProcessing: 1
   m_PreviousShadowCastingSource: 1
-  m_PreviousShadowShape2DSource: {fileID: 0}
+  m_PreviousShadowShape2DSource: {fileID: 882347711373097969}
   references:
     version: 2
     RefIds:
