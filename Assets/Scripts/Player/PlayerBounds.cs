@@ -79,9 +79,11 @@ public class PlayerBounds : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Interactable"))
         {
-            if (!other.gameObject.TryGetComponent(out Interactable inter)) return;
+            Interactable inter = other.gameObject.GetComponentInParent<Interactable>();
+            if (inter == null) return;
             OnInteractableEnter.Invoke(inter);
         }
+
         else if (other.gameObject.CompareTag("Foreground"))
         {
             if (!other.gameObject.TryGetComponent(out FadeoutForeground fadeout)) return;
@@ -92,9 +94,11 @@ public class PlayerBounds : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Interactable"))
         {
-            if (!other.gameObject.TryGetComponent(out Interactable inter)) return;
+            Interactable inter = other.gameObject.GetComponentInParent<Interactable>();
+            if (inter == null) return;
             OnInteractableExit.Invoke(inter);
         }
+
         else if (other.gameObject.CompareTag("Foreground"))
         {
             if (!other.gameObject.TryGetComponent(out FadeoutForeground fadeout)) return;

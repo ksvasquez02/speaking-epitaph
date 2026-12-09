@@ -139,9 +139,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FadeoutForeground
   mainSpriteRenderer: {fileID: 882347711373097969}
-  fadedAlpha: 0.25
-  timeToFade: 0.5
-  fadeTime: 0
+  alpha: 0.1
+  fadeOutTime: 0.5
+  fadeInTime: 1
 --- !u!61 &7196965331230244403
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -40,11 +40,17 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: Deepground
+  - name: Distance
+    uniqueID: 2681821101
+    locked: 0
+  - name: Back Wall
     uniqueID: 3466680705
     locked: 0
   - name: Background
     uniqueID: 2775674543
+    locked: 0
+  - name: Floor
+    uniqueID: 4182903295
     locked: 0
   - name: Midground
     uniqueID: 1231443869

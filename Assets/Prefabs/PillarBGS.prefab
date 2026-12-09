@@ -126,7 +126,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9208154550735957746, guid: 097e170a61994f54ca7002c6477a7fba, type: 3}
       propertyPath: m_Size.y
-      value: 21
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 9208154550735957746, guid: 097e170a61994f54ca7002c6477a7fba, type: 3}
       propertyPath: m_Sprite
@@ -151,6 +151,10 @@ PrefabInstance:
     - target: {fileID: 9208154550735957746, guid: 097e170a61994f54ca7002c6477a7fba, type: 3}
       propertyPath: m_DrawMode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9208154550735957746, guid: 097e170a61994f54ca7002c6477a7fba, type: 3}
+      propertyPath: m_SortingLayer
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 9208154550735957746, guid: 097e170a61994f54ca7002c6477a7fba, type: 3}
       propertyPath: m_SortingOrder
@@ -180,6 +184,7 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 3660006883535160317, guid: 097e170a61994f54ca7002c6477a7fba, type: 3}
     - {fileID: 5550102279496364411, guid: 097e170a61994f54ca7002c6477a7fba, type: 3}
+    - {fileID: 2788436780456607622, guid: 097e170a61994f54ca7002c6477a7fba, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 097e170a61994f54ca7002c6477a7fba, type: 3}

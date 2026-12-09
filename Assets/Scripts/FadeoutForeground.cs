@@ -3,87 +3,72 @@ using UnityEngine;
 
 public class FadeoutForeground : MonoBehaviour
 {
-    enum FadeState { None, Out, In }
+    enum FadeState { None = 0, Out = 1, In = -1 }
+    private List<SpriteRenderer> srs = new();
+    private List<float> baseAlphas = new();
 
     [SerializeField]
     public SpriteRenderer mainSpriteRenderer;
     [SerializeField]
-    public float fadedAlpha = 0.1f;
+    public float alpha = 0.1f;
     [SerializeField]
-    public float timeToFade = 1;
-    private List<SpriteRenderer> srs = new();
-    private Color color;
-    private FadeState fadeState = FadeState.None;
+    public float fadeOutTime = 1;
     [SerializeField]
-    private float fadeTime = 0;
+    public float fadeInTime = 1;
 
-    private Color ColorFaded {
-        get
-        {
-            Color fade = color;
-            fade.a = fadedAlpha;
-            return fade;
-        }
-    }
+    private float baseAlpha;
+    private float fadeValue = 0;
+    private int fadeSign = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         srs = new List<SpriteRenderer>(GetComponentsInChildren<SpriteRenderer>());
+        if (mainSpriteRenderer == null && srs.Count > 0)
+        {
+            mainSpriteRenderer = srs[0];
+        }
+        foreach (SpriteRenderer sr in srs)
+        {
+            baseAlphas.Add(sr.color.a);
+        }
+
         if (mainSpriteRenderer != null)
         {
-            color = mainSpriteRenderer.color;
+            baseAlpha = mainSpriteRenderer.color.a;
         }
     }
 
     private void LateUpdate()
     {
         if (mainSpriteRenderer == null) return;
+        if (fadeSign == 0) return;
 
-        if (fadeState == FadeState.None) return;
+        float signTime = fadeSign > 0 ? fadeOutTime : fadeInTime;
+        fadeValue += Time.deltaTime / signTime * fadeSign;
+        fadeValue = Mathf.Clamp01(fadeValue);
 
-        fadeTime += Time.deltaTime / timeToFade;
-        fadeTime = Mathf.Clamp01(fadeTime);
-
-        float fade = 0;
-        switch (fadeState)
-        {
-            case FadeState.Out:
-                fade = Mathf.Lerp(color.a, ColorFaded.a, fadeTime);
-                break;
-            case FadeState.In:
-                fade = Mathf.Lerp(ColorFaded.a, color.a, fadeTime);
-                break;
-            default:
-                break;
-        }
+        float currAlpha = Mathf.Lerp(baseAlpha, alpha, fadeValue);
 
         Color currCol = mainSpriteRenderer.color;
-        currCol.a = fade;
+        currCol.a = currAlpha;
         mainSpriteRenderer.color = currCol;
 
-        if (fadeTime >= 1)
+        if (fadeValue >= 1 || fadeValue <= 0)
         {
-            fadeState = FadeState.None;
-            fadeTime = 0;
+            fadeSign = (int)FadeState.None;
         }
     }
 
     public void FadeOut()
     {
         if (mainSpriteRenderer == null) return;
-        if (fadeState == FadeState.In && fadeTime > 0)
-            fadeTime = 1 - fadeTime;
-        fadeState = FadeState.Out;
-        //mainSpriteRenderer.color = ColorFaded;
+        fadeSign = (int)FadeState.Out;
     }
 
     public void FadeIn()
     {
         if (mainSpriteRenderer == null) return;
-        if (fadeState == FadeState.Out && fadeTime > 0)
-            fadeTime = 1 - fadeTime;
-        fadeState = FadeState.In;
-        //mainSpriteRenderer.color = color;
+        fadeSign = (int)FadeState.In;
     }
 }
