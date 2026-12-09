@@ -52,6 +52,7 @@ public class Player : MonoBehaviour
 
         bounds.OnInteractableEnter += OnInteractableEnter;
         bounds.OnInteractableExit += OnInteractableExit;
+        bounds.OnCommentaryEnter += OnCommentaryEnter;
     }
 
     // Update is called once per frame
@@ -205,6 +206,13 @@ public class Player : MonoBehaviour
         if (!nearbyInteractables.Contains(inter)) return;
         nearbyInteractables.Remove(inter);
         hud.RemoveTooltip(inter);
+    }
+    public void OnCommentaryEnter(Commentary comm)
+    {
+        if (_state == MoveState.Normal)
+        {
+            hud.ShowCommentary(comm);
+        }
     }
 
     private void OnDrawGizmosSelected()

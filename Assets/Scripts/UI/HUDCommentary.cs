@@ -2,60 +2,80 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
+[RequireComponent(typeof(TextStreamer))]
 public class HUDCommentary : MonoBehaviour
 {
+    private TextStreamer tStream;
+    private Animator animator;
+
     [SerializeField]
     private GameObject panel;
-    private TextMeshProUGUI tmpSpeaker;
-    private TextMeshProUGUI tmpText;
-    private Animator animator;
-    private readonly Queue<ChatterEntryData> queuedEntries = new();
+    [SerializeField]
+    private TextMeshProUGUI quoteSpeaker;
+    [SerializeField]
+    private TextMeshProUGUI quoteText;
+    private readonly Queue<CommentaryEntry> queuedEntries = new();
 
     [SerializeField]
     private float transitionDelay = 0.5f;
     private static readonly int animParamFade = Animator.StringToHash("Fade");
-    private static readonly int animParamAll = Animator.StringToHash("AllFade");
-
-    private string streamText;
-    private int streamIndex = 0;
-    [SerializeField]
-    private float streamSpeed = 100f;
-    private float streamTick;
+    private static readonly int animParamAllFade = Animator.StringToHash("AllFade");
 
     public GameObject DiaPanel { get { return panel; } }
-
-    private void Awake()
-    {
-        streamTick = 1f / streamSpeed;
-    }
 
     void Start()
     {
         if (panel != null)
         {
-            TextMeshProUGUI[] tmps = panel.GetComponentsInChildren<TextMeshProUGUI>();
-            tmpSpeaker = tmps[0];
-            tmpText = tmps[1];
             animator = panel.GetComponent<Animator>();
             panel.SetActive(false);
         }
+
+        tStream = GetComponent<TextStreamer>();
+        tStream.Init(quoteText);
+
+        Debug.Log("Commentary Panel Initialized");
     }
 
-    public void ShowDialogue(Dialoguer dia)
+    public void ShowDialogue(Commentary comm)
     {
-        if (!dia.isActive) return;
-        dia.isActive = false;
+        if (!comm.isActive) return;
+        comm.isActive = false;
 
-        foreach (ChatterEntryData entry in dia.entries)
+        foreach (CommentaryEntry entry in comm.entries)
         {
             queuedEntries.Enqueue(entry);
         }
-        ChatterEntryData first = queuedEntries.Dequeue();
+        CommentaryEntry first = queuedEntries.Dequeue();
 
         panel.SetActive(true);
 
-        SetDialogue(first);
-        animator.SetBool(animParamAll, false);
+        SetLine(first);
+        animator.SetBool(animParamAllFade, false);
+    }
+
+    public void AdvanceDialogue()
+    {
+        if (queuedEntries.Count <= 0)
+        {
+            animator.SetBool(animParamAllFade, true);
+            Invoke(nameof(FadePanelOut), 1f);
+            return;
+        }
+        CommentaryEntry next = queuedEntries.Dequeue();
+
+        SetLine(next);
+    }
+
+    private void SetLine(CommentaryEntry data)
+    {
+        quoteSpeaker.text = data.title;
+        quoteText.text = "";
+
+        tStream.SetText(data.text);
+
+        animator.SetBool(animParamFade, false);
+        Invoke(nameof(FadeTextOut), data.time);
     }
 
     public void HideDialogue()
@@ -68,60 +88,10 @@ public class HUDCommentary : MonoBehaviour
         animator.SetBool(animParamFade, true);
         Invoke(nameof(AdvanceDialogue), transitionDelay);
     }
+
     private void FadePanelOut()
     {
         HideDialogue();
         Debug.Log("HIDE");
-    }
-
-    public void AdvanceDialogue()
-    {
-        if (queuedEntries.Count <= 0)
-        {
-            animator.SetBool(animParamAll, true);
-            Invoke(nameof(FadePanelOut), 1f);
-            return;
-        }
-        ChatterEntryData next = queuedEntries.Dequeue();
-
-        SetDialogue(next);
-    }
-
-    private void SetDialogue(ChatterEntryData data)
-    {
-        tmpSpeaker.text = data.title;
-        tmpText.text = "";
-
-        streamText = data.text;
-        streamIndex = 0;
-
-        animator.SetBool(animParamFade, false);
-        Invoke(nameof(FadeTextOut), data.time);
-    }
-
-    private void StreamNextChar()
-    {
-        if (streamText == null) return;
-        if (streamIndex >= streamText.Length)
-        {
-            streamIndex = 0;
-            return;
-        }
-
-        if (streamText[streamIndex] == '<')
-        {
-            int closingIndex = streamText.IndexOf('>', streamIndex);
-            if (closingIndex > 0) { streamIndex = closingIndex + 1; }
-        }
-        else if (streamText[streamIndex] == '\\')
-        {
-            if (streamText[streamIndex + 1] == 'n') { streamIndex++; }
-        }
-        string modText = streamText.Insert(streamIndex + 1, "<color=#ffffff00>");
-
-        tmpText.text = modText;
-
-        streamIndex++;
-        Invoke(nameof(StreamNextChar), streamTick);
     }
 }

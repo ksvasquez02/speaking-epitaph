@@ -93,6 +93,7 @@ public class ControlManager : MonoBehaviour
         if (_playerInput == null)
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player == null) return;
             _playerInput = player.GetComponent<PlayerInput>();
         }
         LoadBindingIconNames();

@@ -23,6 +23,9 @@ public class PlayerBounds : MonoBehaviour
     public InteractableEvent OnInteractableEnter;
     public InteractableEvent OnInteractableExit;
 
+    public delegate void CommentaryEvent(Commentary comm);
+    public CommentaryEvent OnCommentaryEnter;
+
     private void Awake()
     {
         box = GetComponent<BoxCollider2D>();
@@ -82,6 +85,12 @@ public class PlayerBounds : MonoBehaviour
             Interactable inter = other.gameObject.GetComponentInParent<Interactable>();
             if (inter == null) return;
             OnInteractableEnter.Invoke(inter);
+        }
+
+        else if (other.gameObject.CompareTag("Commentary"))
+        {
+            if (!other.gameObject.TryGetComponent(out Commentary comm)) return;
+            OnCommentaryEnter.Invoke(comm);
         }
 
         else if (other.gameObject.CompareTag("Foreground"))

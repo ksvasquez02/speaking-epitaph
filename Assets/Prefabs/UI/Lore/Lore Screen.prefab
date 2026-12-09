@@ -2665,6 +2665,34 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4584759519069290095}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ClearSlots
+      objectReference: {fileID: 0}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Epitaph.UI.UIGlyphPuzzle, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3078925449384278063, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4302261408453309293, guid: 1af764c717144e8448dc99679cdb218b, type: 3}
       propertyPath: m_Name
       value: Button Clear

@@ -6,7 +6,6 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-[RequireComponent(typeof(HUDCommentary))]
 [RequireComponent(typeof(ControlManager))]
 public class UIManager : MonoBehaviour
 {
@@ -18,10 +17,11 @@ public class UIManager : MonoBehaviour
     private readonly List<Interactable> activeTooltips =  new();
     private Sprite tooltipIcon;
 
+    private ControlManager controlManager;
     [SerializeField]
     private UILoreScreen loreManager;
+    [SerializeField]
     private HUDCommentary commentManager;
-    private ControlManager controlManager;
     [SerializeField]
     private GameObject pointerTarget;
     private AnimateDouble pointerTargetAnim;
@@ -42,13 +42,13 @@ public class UIManager : MonoBehaviour
 
     public UIMenu this[MenuState s] { get { return GetMenu(s); } }
 
-
     #region Init
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        player = GameObject.FindWithTag("Player").GetComponent<Player>();
-        commentManager = GetComponent<HUDCommentary>();
+        GameObject playerGo = GameObject.FindWithTag("Player");
+        if (playerGo != null) player = playerGo.GetComponent<Player>();
+
         controlManager = GetComponent<ControlManager>();
 
         if (loreManager != null)
@@ -57,13 +57,21 @@ public class UIManager : MonoBehaviour
             loreManager.gameObject.SetActive(true); // Call Awake()
         }
 
+        if (commentManager != null)
+        {
+            commentManager.gameObject.SetActive(true); // Call Awake()
+        }
+
         if (pointerTarget != null)
         {
             pointerTargetAnim = pointerTarget.GetComponent<AnimateDouble>();
         }
 
-        tooltipIcon = controlManager.GetBindingIcon("Player/Interact");
-        controlManager.ActiveDeviceChanged += UpdateTooltipIcon;
+        if (controlManager != null & player != null)
+        {
+            tooltipIcon = controlManager.GetBindingIcon("Player/Interact");
+            controlManager.ActiveDeviceChanged += UpdateTooltipIcon;
+        }
 
         current = this;
 
@@ -97,8 +105,11 @@ public class UIManager : MonoBehaviour
 
         HideAllTooltips();
 
-        player.LockPlayer();
-        controlManager.PlayerInput.SwitchCurrentActionMap("UI");
+        if (player != null)
+        {
+            player.LockPlayer();
+            controlManager.PlayerInput.SwitchCurrentActionMap("UI");
+        }
 
         return !isAlreadyActive;
     }
@@ -117,8 +128,11 @@ public class UIManager : MonoBehaviour
         previousState = MenuState.None;
         fullscreen.SetActive(false);
 
-        controlManager.PlayerInput.SwitchCurrentActionMap("Player");
-        ShowAllTooltips();
+        if (player != null)
+        {
+            controlManager.PlayerInput.SwitchCurrentActionMap("Player");
+            ShowAllTooltips();
+        }
     }
 
     public UIMenu GetMenu(MenuState state)
@@ -150,9 +164,9 @@ public class UIManager : MonoBehaviour
 
     #region Commentary
     // Dialogue
-    public void ShowDialogue(Dialoguer dia)
+    public void ShowCommentary(Commentary comm)
     {
-        commentManager.ShowDialogue(dia);
+        commentManager.ShowDialogue(comm);
     }
     #endregion
 

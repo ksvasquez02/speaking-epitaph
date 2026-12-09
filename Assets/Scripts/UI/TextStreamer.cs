@@ -62,7 +62,7 @@ public class TextStreamer : MonoBehaviour
             if (text[index + 1] == 'n') { index++; }
         }
 
-        string modText = text.Insert(index + 1, "<color=#ffffff00>");
+        string modText = (index >= text.Length) ? text : text.Insert(index + 1, "<color=#ffffff00>");
 
         TMP.text = modText;
 
