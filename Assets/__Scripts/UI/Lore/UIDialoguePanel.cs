@@ -17,7 +17,10 @@ namespace Epitaph.UI
         private TextMeshProUGUI quoteSpeaker;
         [SerializeField]
         private TextMeshProUGUI quoteText;
+
         [Header("Section Container")]
+        [SerializeField]
+        private GameObject sectContainer;
         [SerializeField]
         private Image itemImage;
         [SerializeField]
@@ -57,12 +60,21 @@ namespace Epitaph.UI
             // Begin streaming body text
             if (!line.IsSkip) tStream.SetText(line.text);
             else quoteText.text = line.text;
-            
+
+            // Display additional visuals
+            SetContainer(line);
+        }
+
+        private void SetContainer(DialogueLine line)
+        {
+            bool shouldDisplayContainer = false;
+
             // Display image
             if (line.image != null)
             {
                 itemImage.gameObject.SetActive(true);
                 itemImage.sprite = line.image;
+                shouldDisplayContainer = true;
             }
             else
             {
@@ -71,17 +83,22 @@ namespace Epitaph.UI
 
             // Display choices
             EventSystem.current.SetSelectedGameObject(transform.parent.gameObject);
+
             foreach (Transform child in choiceWrapper.transform)
             {
                 child.gameObject.SetActive(false);
             }
             if (line.lineEvent.GetPersistentEventCount() <= 0 && line.advance == 0)
             {
-                SetChoices(line);
+                PopulateChoices(line);
+                shouldDisplayContainer = line.choices.Count > 0;
             }
+
+            Debug.Log(shouldDisplayContainer);
+            sectContainer.SetActive(shouldDisplayContainer);
         }
 
-        private void SetChoices(DialogueLine line)
+        private void PopulateChoices(DialogueLine line)
         {
             for (int i = 0; i < line.choices.Count; i++)
             {

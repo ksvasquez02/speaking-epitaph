@@ -9,10 +9,15 @@ public class TextStreamer : MonoBehaviour
 
     private string text;
     private int index = 0;
+
     [SerializeField]
     private float streamSpeed = 100f;
     private float streamTick;
-    private List<int> pauseIndices = new();
+
+    [SerializeField]
+    private float pauseShort = 2;
+    [SerializeField]
+    private float pauseLong = 20;
 
     private float StreamTick
     {
@@ -20,7 +25,6 @@ public class TextStreamer : MonoBehaviour
     }
 
     public delegate void LineCompleteEvent(string text);
-
     public event LineCompleteEvent OnLineComplete;
 
     public void Init(TextMeshProUGUI textMeshPro)
@@ -37,6 +41,7 @@ public class TextStreamer : MonoBehaviour
 
     public void SetText(string text)
     {
+        //this.text = ConvertLongPause(text);
         this.text = text;
         index = 0;
         TMP.text = "";
@@ -44,14 +49,12 @@ public class TextStreamer : MonoBehaviour
         Invoke(nameof(StreamNextChar), streamTick);
     }
 
-    //private void CleanTextPauses(string text)
-    //{
-    //    MatchCollection matches = Regex.Matches(text, @"\\\.");
-    //    foreach(Match m in matches)
-    //    {
-            
-    //    }
-    //}
+    private string ConvertLongPause(string text)
+    {
+        string repeated = string.Join("\\.", new string[10 + 1]); // silly
+        string modText = Regex.Replace(text, @"\\\|", repeated);
+        return modText;
+    }
 
     private void StreamNextChar()
     {
@@ -63,6 +66,8 @@ public class TextStreamer : MonoBehaviour
             return;
         }
 
+        float tick = StreamTick;
+
         if (text[index] == '<')
         {
             int closingIndex = text.IndexOf('>', index);
@@ -70,14 +75,39 @@ public class TextStreamer : MonoBehaviour
         }
         else if (text[index] == '\\')
         {
-            if (text[index + 1] == 'n') { index++; }
+            if (text[index + 1] == 'n')
+            {
+                index++;
+            }
+            else if (text[index + 1] == '.')
+            {
+                index++;
+                tick *= pauseShort;
+            }
+            else if (text[index + 1] == '|')
+            {
+                index++;
+                tick *= pauseLong;
+            }
         }
 
-        string modText = (index >= text.Length) ? text : text.Insert(index + 1, "<color=#ffffff00>");
+        string modText = text;
+
+        if (index < text.Length)
+        {
+            string pre = modText.Substring(0, index + 1);
+            string post = modText.Substring(index + 1);
+            post = Regex.Replace(post, @"</?color(=[#\w\d\s""]*)?>", "");
+
+            modText = pre + post;
+
+            modText = modText.Insert(index + 1, "<color=#ffffff00>");
+            modText = Regex.Replace(modText, @"\\[\.\|]", "");
+        }
 
         TMP.text = modText;
 
         index++;
-        Invoke(nameof(StreamNextChar), streamTick);
+        Invoke(nameof(StreamNextChar), tick);
     }
 }

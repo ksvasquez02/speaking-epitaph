@@ -39,7 +39,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 500, y: 60}
+  m_SizeDelta: {x: 500, y: 75}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &8361824286919567685
 CanvasRenderer:
@@ -237,7 +237,7 @@ MonoBehaviour:
   m_text: '[Hylos] Choice Line 1'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5fd2ff6253fcbe642998c0c130be1e57, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 673c45f867b7178448fe2bb1a1dac20d, type: 2}
+  m_sharedMaterial: {fileID: -6976580223788576898, guid: 5fd2ff6253fcbe642998c0c130be1e57, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

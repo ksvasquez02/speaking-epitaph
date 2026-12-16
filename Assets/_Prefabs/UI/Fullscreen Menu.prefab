@@ -337,6 +337,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1876128060094749768, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1876128060094749768, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1876128060094749768, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1876128060094749768, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1876128060094749768, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3265491966104198226, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -465,13 +485,13 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6198470344251601245, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
-      propertyPath: m_Icon
-      value: 
-      objectReference: {fileID: 7422848464349959988, guid: 0000000000000000d000000000000000, type: 0}
     - target: {fileID: 6198470344251601245, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
       propertyPath: m_Name
       value: Lore Screen
+      objectReference: {fileID: 0}
+    - target: {fileID: 6926509744550516827, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6968955841339740705, guid: 6cda76d42541a994e9b9dfb628df8e5e, type: 3}
       propertyPath: m_AnchorMax.y
