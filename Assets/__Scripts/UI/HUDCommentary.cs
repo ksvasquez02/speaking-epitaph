@@ -101,6 +101,6 @@ public class HUDCommentary : MonoBehaviour
     private void FadePanelOut()
     {
         HideDialogue();
-        Debug.Log("HIDE");
+        Debug.Log("Commentary panel hidden.");
     }
 }

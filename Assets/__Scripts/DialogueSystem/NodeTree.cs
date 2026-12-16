@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Epitaph.DialogueSystem
 {
     [Serializable]
-    public class NodeTree<T> : MonoBehaviour, ISerializationCallbackReceiver where T : new()
+    public class NodeTree<T> : ISerializationCallbackReceiver where T : new()
     {
         public class Node
         {
@@ -42,12 +42,14 @@ namespace Epitaph.DialogueSystem
             public T data;
             public int childCount;
             public int indexOfFirstChild;
+            public int[] childIndices;
 
             public SerializableNode(T data, int childCount, int index)
             {
                 this.data = data;
                 this.childCount = childCount;
                 indexOfFirstChild = index;
+                childIndices = new int[childCount];
             }
             public SerializableNode(Node node, int index) :
                 this(node.data, node.children.Count, index)
@@ -58,7 +60,8 @@ namespace Epitaph.DialogueSystem
 
         protected Node root = new();
 
-        [SerializeField] protected List<SerializableNode> nodeList = new();
+        [SerializeField]
+        protected List<SerializableNode> nodeList = new();
 
         public Node Add(Node node, Node parent)
         {
@@ -78,7 +81,7 @@ namespace Epitaph.DialogueSystem
                 root = new Node();
             }
             nodeList.Clear();
-            AddSerializedNode(root);
+            AddNodeToSerialized(root);
         }
 
         public void OnAfterDeserialize()
@@ -93,14 +96,20 @@ namespace Epitaph.DialogueSystem
             }
         }
 
-        protected void AddSerializedNode(Node n)
+        protected int AddNodeToSerialized(Node n)
         {
-            SerializableNode serialized = new(n, nodeList.Count + 1);
+            int index = nodeList.Count;
+            SerializableNode serialized = new(n, index + 1);
             nodeList.Add(serialized);
-            foreach (Node child in n.children)
+
+            for(int i = 0; i < n.children.Count; i++)
             {
-                AddSerializedNode(child);
+                Node child = n.children[i];
+                serialized.childIndices[i] = AddNodeToSerialized(child);
             }
+            nodeList[index] = serialized;
+
+            return index;
         }
 
         protected int ReadSerializedNode(int index, out Node node)

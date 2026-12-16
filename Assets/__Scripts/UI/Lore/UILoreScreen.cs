@@ -68,13 +68,13 @@ public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
     #region Lore Chain
     public bool StartDialogue(InteractItem interact)
     {
-        if (interact.entries == null || interact.entries.Count <= 0)
+        if (interact.Entries == null || interact.Entries.Count <= 0)
             return false;
 
         ShowPanel(LoreState.Dialogue);
 
         source = interact;
-        current = interact.entries.First;
+        current = interact.Entries.First;
         dialoguePanel.SetupDialogue(interact);
         InvokeEvent(CurrentLine);
 
@@ -108,7 +108,7 @@ public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
         LineEventData eventData = new()
         {
             line = line,
-            dialogue = source.entries,
+            dialogue = source.Entries,
             loreScreen = this
         };
         line.lineEvent?.Invoke(eventData);

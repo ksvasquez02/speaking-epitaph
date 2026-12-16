@@ -17,6 +17,8 @@ namespace Epitaph.UI
         private TextMeshProUGUI quoteSpeaker;
         [SerializeField]
         private TextMeshProUGUI quoteText;
+        [SerializeField]
+        private GameObject quoteArrow;
 
         [Header("Section Container")]
         [SerializeField]
@@ -46,13 +48,18 @@ namespace Epitaph.UI
         public void SetupDialogue(InteractItem item)
         {
             quoteSpeaker.text = item.name;
-            dialogue = item.entries;
+            dialogue = item.Entries;
             SetLine(dialogue.First.data);
         }
 
         public void SetLine(DialogueLine line)
         {
-            if (line.IsAuto) tStream.OnLineComplete += AutoAdvance;
+            quoteArrow.SetActive(false);
+
+            if (line.IsAuto)
+                tStream.OnLineComplete += AutoAdvance;
+            else
+                tStream.OnLineComplete += ShowAdvanceArrow;
 
             // Set speaker text
             quoteSpeaker.text = line.speaker;
@@ -94,7 +101,6 @@ namespace Epitaph.UI
                 shouldDisplayContainer = line.choices.Count > 0;
             }
 
-            Debug.Log(shouldDisplayContainer);
             sectContainer.SetActive(shouldDisplayContainer);
         }
 
@@ -130,6 +136,11 @@ namespace Epitaph.UI
         {
             tStream.OnLineComplete -= AutoAdvance;
             UIManager.current.AdvanceLore();
+        }
+        
+        private void ShowAdvanceArrow(string text)
+        {
+            quoteArrow.SetActive(true);
         }
     }
 }

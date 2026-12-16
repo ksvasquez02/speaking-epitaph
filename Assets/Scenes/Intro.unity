@@ -869,24 +869,26 @@ MonoBehaviour:
     text: 'A message from the High Seelie Council. '
     time: 2
   - title: 
-    text: "Archivist-1595 of Sector 2, callsign \u201CMarduk,\u201D \\nit is with
-      great honor that we announce you have been selected by the Council for the
-      vanguard expedition of \\n<b>Planar Fragment Gamma-1154 \u201CTiamat\u2019s
+    text: "Archivist-1595 of Sector 2, callsign \u201CMarduk,\u201D \\.\\.\nit is
+      with great honor that we announce you have been selected by the Council for
+      the vanguard expedition of \n<b>Planar Fragment Gamma-1154 \u201CTiamat\u2019s
       Forest.\u201D</b>"
     time: 5
   - title: 
-    text: "As the sole vanguard, \\nyour duty shall be the exploration of\\n <b>Reliqua-02
-      \u201CCathedral,\u201D</b> \\nand the collection of evidence of parabiotic
+    text: "As the sole vanguard, \nyour duty shall be the exploration of\n <b>Reliqua-02
+      \u201CCathedral,\u201D</b> \\.\\.\nand the collection of evidence of parabiotic
       and paracognitive activity therein."
     time: 5
   - title: 
-    text: Out of all candidates, we have found your parameters most likely to succeed
-      at this task.\nKnow that even in the event of your expiry, the information
-      you record will contribute to the mission of our people.
+    text: 'Out of all candidates, we have found your parameters most likely to succeed
+      at this task. \|
+
+      Know that even in the event of your expiry, the information
+      you record will contribute to the mission of our people.'
     time: 6
   - title: 
-    text: "<i>\u201CEven when the stars burn to dust, \\nthe Wayfarers will remember
-      the light.\u201D</i>"
+    text: "<i>\u201CEven when the stars burn to dust, \\.\\.\nthe <b><color=#00FF7F>Wayfarers</color></b>
+      will remember the light.\u201D</i>"
     time: 5
   exitEvent:
     m_PersistentCalls:
@@ -960,6 +962,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TextStreamer
   streamSpeed: 30
+  pauseShort: 1
+  pauseLong: 15
 --- !u!1 &1866423006
 GameObject:
   m_ObjectHideFlags: 0

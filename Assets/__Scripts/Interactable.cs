@@ -1,7 +1,8 @@
 using System.Collections.Generic;
+using Epitaph.DialogueSystem;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 [AddComponentMenu("Epitaph/Interactable")]
 public class Interactable : MonoBehaviour
@@ -12,6 +13,8 @@ public class Interactable : MonoBehaviour
     private List<InteractItem> items = new();
     [SerializeField]
     private int state = 0;
+    [SerializeField]
+    private bool autoAdvance = false;
 
     [SerializeField]
     private GameObject tooltip;
@@ -78,5 +81,16 @@ public class Interactable : MonoBehaviour
             default:
                 return "Interact";
         }
+    }
+
+    public void AdvanceState()
+    {
+        if (IsComplete || autoAdvance) return;
+        state++;
+    }
+
+    public void SetState(int newState)
+    {
+        state = newState;
     }
 }

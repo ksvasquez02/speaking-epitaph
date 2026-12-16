@@ -169,6 +169,7 @@ public class Player : MonoBehaviour
                 Interactable inter = nearbyInteractables[index];
                 InteractItem itemData = inter.CurrentItem;
                 hud.DisplayLore(itemData);
+                inter.State++;
             }
         }
     }

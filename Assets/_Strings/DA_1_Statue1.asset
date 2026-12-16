@@ -1,0 +1,300 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aa9f01a9d05cc0499573f9692595895, type: 3}
+  m_Name: DA_1_Statue1
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueAsset
+  dialogue:
+    nodeList:
+    - data:
+        speaker: 
+        text: <align=center>(\.S\.c\.a\.n\.n\.i\.n\.g\..\..\..\.)
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 1
+      childIndices: 01000000
+    - data:
+        speaker: 
+        text: "The light from the outside streams in through the cracks of the temple,
+          \r\nbathing this weathered marble statue in thin strands of gold."
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 2
+      childIndices: 02000000
+    - data:
+        speaker: 
+        text: "It appears like an older humanoid woman, naked from the waist up,
+          \r\nsitting cross-legged with a serene smile plastered across her face."
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 3
+      childIndices: 03000000
+    - data:
+        speaker: 
+        text: "Beneath her feet, on the pedestal which she sits, \r\nis a golden
+          plaque engraved with runes: \\|\\|\r\n<align=center><font=\"Keru SDF\">ha\\|ma\\|ka</font>"
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 4
+      childIndices: 04000000
+    - data:
+        speaker: 
+        text: <align=center>(\.E\.n\.d\. scan.)
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 5
+      childIndices: 05000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: "An artifact, \\.\\.complete with a semiotic system. \r\nThis likely
+          confirms that sentient life once inhabited this site, \\|though\\..\\..\\..\\."
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 6
+      childIndices: 06000000
+    - data:
+        speaker: 
+        text: <align=center>(<color=#00FF7F>Communing with the collective\..\..\..\.</color>)
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices:
+        - text: '<color=#4169E1>[Unfolding Fractal Potentiality]</color> <i>Inhabitation
+            is not necessarily construction. Sentience is not necessarily advancement.</i> '
+          nextIndex: 0
+        - text: '<color=#DC143C>[Pride of the One Certainty]</color> <i>The progenitors
+            of this plane have spoken, though their words are familiar.</i> '
+          nextIndex: 1
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 2
+      indexOfFirstChild: 7
+      childIndices: 070000000d000000
+    - data:
+        speaker: Unfolding Fractal Potentiality
+        text: "<i><color=#4169E1>We see no evidence di\\.rect\\.ly\\. linking the
+          structure\u2019s construction \r\nto this artifact.</color>\r\n"
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 8
+      childIndices: 08000000
+    - data:
+        speaker: Unfolding Fractal Potentiality
+        text: "<i><color=#4169E1>Have we considered the possibility that these inhabitants
+          could have \r\nmerely co-opted the structure \\.long after its progenitors
+          had ceased to \r\nact as a force on this plane?</color>"
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 9
+      childIndices: 09000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: "There does indeed seem to be room for doubt concerning the identity
+          of this artifact\u2019s creators."
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 10
+      childIndices: 0a000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: It appears a <color=orange>deeper scan</color> is required to better
+          analyze every possibility.
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 11
+      childIndices: 0b000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: Attuned psychometrics module, \.\.opening\..\..\..\.
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 12
+      childIndices: 0c000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: <align=center>Ready. \|Standing by.
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 0
+      indexOfFirstChild: 13
+      childIndices: 
+    - data:
+        speaker: Pride of the One Certainty
+        text: <i><color=#DC143C>A tale as old as time.</color>
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 14
+      childIndices: 0e000000
+    - data:
+        speaker: Pride of the One Certainty
+        text: '<i><color=#DC143C>A race is born to a cradle that is doomed to damnation;
+          \|\|
+
+          it lives, \|it grows, \|it uncovers the secrets that bind
+          together its world, \|
+
+          and \.\.it dies before it can ever escape.</color>'
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 15
+      childIndices: 0f000000
+    - data:
+        speaker: Pride of the One Certainty
+        text: <i><color=#DC143C>Must we hear the same three acts again \.and again\.?</color>
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 16
+      childIndices: 10000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: "Representational artifacts in this fashion do correlate strongly with
+          \r\nsocieties retaining elements of superstition, \\.\\.which seem to indicate
+          the \r\nprogenitors were native. "
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 17
+      childIndices: 11000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: "Assuming that is the case, \\.\\.a <color=orange>deeper scan</color>
+          would allow us insight in the \r\nstructure\u2019s purpose.\r\n"
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 18
+      childIndices: 12000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: Attuned psychometrics module, \.\.opening\..\..\..\.
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 19
+      childIndices: 13000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: <align=center>Ready. \|Standing by.
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 0
+      indexOfFirstChild: 20
+      childIndices: 

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5795140138306938401}
   - component: {fileID: 1852466848205004013}
   - component: {fileID: 3174248387084656964}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Tooltip Key Con
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 8163673327814894116}
   - component: {fileID: 1002648988841926911}
   - component: {fileID: 1490084291891105434}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Tooltip Text Con
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -179,7 +179,7 @@ GameObject:
   - component: {fileID: 3394512174433136601}
   - component: {fileID: 112475326516579576}
   - component: {fileID: 4596641344604100321}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Tooltip Key
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -269,8 +269,7 @@ GameObject:
   - component: {fileID: 6236405985776819915}
   - component: {fileID: 2411115167521731281}
   - component: {fileID: 3578958658430106140}
-  - component: {fileID: 5064315642407737248}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Tooltip Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -360,26 +359,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!1818360610 &5064315642407737248
-ScaleConstraint:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6151162973175806966}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Weight: 1
-  m_ScaleAtRest: {x: 0.04, y: 0.04, z: 0.04}
-  m_ScaleOffset: {x: 0.05291585, y: 0.05291585, z: 0.05291585}
-  m_AffectScalingX: 1
-  m_AffectScalingY: 1
-  m_AffectScalingZ: 1
-  m_Active: 0
-  m_IsLocked: 1
-  m_Sources:
-  - sourceTransform: {fileID: 0}
-    weight: 1
 --- !u!1 &8835319899704412239
 GameObject:
   m_ObjectHideFlags: 0
@@ -390,7 +369,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3278173924552534509}
   - component: {fileID: 3098437101358001812}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Tooltip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -437,7 +416,7 @@ GameObject:
   - component: {fileID: 6946400135074818539}
   - component: {fileID: 5873154095471379940}
   - component: {fileID: 7016688864922067066}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Tooltip Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -493,8 +472,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Tooltip
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5fd2ff6253fcbe642998c0c130be1e57, type: 2}
+  m_sharedMaterial: {fileID: -6976580223788576898, guid: 5fd2ff6253fcbe642998c0c130be1e57, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

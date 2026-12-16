@@ -1,0 +1,191 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aa9f01a9d05cc0499573f9692595895, type: 3}
+  m_Name: DA_1_Statue2
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueAsset
+  dialogue:
+    nodeList:
+    - data:
+        speaker: 
+        text: <align=center>(\.A\.t\.t\.u\.n\.i\.n\.g\..\..\..\.)
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 1
+      childIndices: 01000000
+    - data:
+        speaker: '"Marduk"'
+        text: 'Psychokinetic readings appear unusually strong\..\..\..\.
+
+          Empathic
+          waveform complexity suggests high sapience\..\..\..\.
+
+          I\.\.
+          can\.\. see,\| a\.\. m\.e\.m\.o\.r\.y\..\..\..'
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 2
+      childIndices: 02000000
+    - data:
+        speaker: A Memory?
+        text: <align=center><i>A\. \.m\.e\.m\.o\.r\.y\. \.f\.r\.o\.m\. \.b\.e\.y\.o\.n\.d\.\.\.
+          fills your mind.
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 3
+      childIndices: 03000000
+    - data:
+        speaker: A Memory From Beyond
+        text: '<align=center><i>A mother and young child kneel before the statue,
+          \.\.
+
+          eyes shut tight \.as they kowtow to their goddess.'
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 4
+      childIndices: 04000000
+    - data:
+        speaker: A Memory From Beyond
+        text: "<align=center><i>The child raises his head, \\.\\.then \r\nextends
+          an arm as he points at the statue, \\.\\.\r\nclumsily mouthing words."
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 5
+      childIndices: 05000000
+    - data:
+        speaker: A Memory From Beyond
+        text: "<align=center><i>The mother takes the child's hand, \\.and speaks
+          clearly and slowly:</i> \\|\\|\n<br>\r\"<color=orange>\\.A\\|\\| - M\\.A\\|\\|
+          - K\\.A\\.</color>\""
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 6
+      childIndices: 06000000
+    - data:
+        speaker: 
+        text: <align=center>\|. \|. \|. \.
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 7
+      childIndices: 07000000
+    - data:
+        speaker: 
+        text: <align=center>(\.E\.n\.d\. attunement.)
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 8
+      childIndices: 08000000
+    - data:
+        speaker: The Archive
+        text: "<color=#00FF7F>>> When an object is ingrained in the lives of conscious
+          minds, their \r\n      thoughts and emotions impart a tangible <color=orange>psychometric
+          resonance</color>.</color>"
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 9
+      childIndices: 09000000
+    - data:
+        speaker: The Archive
+        text: "<color=#00FF7F>>> With the <color=orange>Archivist</color>\u2019s
+          instruments, even these traces can be analyzed \r\n      and preserved.</color>"
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 10
+      childIndices: 0a000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: \..\..\..\.Engram \.recorded.
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 11
+      childIndices: 0b000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: "It should be noted that <color=orange>I</color>\\|, er,\\| <i><color=orange>we</color></i>\\|
+          are experiencing mild sensory disruption\\.\r\n\u2014\\|the resonance was
+          of significantly stronger amplitude than those \r\nprepared for standard
+          training."
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 0
+      indexOfFirstChild: 12
+      childIndices: 

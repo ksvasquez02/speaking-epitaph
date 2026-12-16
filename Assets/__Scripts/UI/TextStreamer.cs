@@ -41,19 +41,11 @@ public class TextStreamer : MonoBehaviour
 
     public void SetText(string text)
     {
-        //this.text = ConvertLongPause(text);
         this.text = text;
         index = 0;
         TMP.text = "";
         CancelInvoke();
         Invoke(nameof(StreamNextChar), streamTick);
-    }
-
-    private string ConvertLongPause(string text)
-    {
-        string repeated = string.Join("\\.", new string[10 + 1]); // silly
-        string modText = Regex.Replace(text, @"\\\|", repeated);
-        return modText;
     }
 
     private void StreamNextChar()
@@ -66,14 +58,24 @@ public class TextStreamer : MonoBehaviour
             return;
         }
 
-        float tick = StreamTick;
+        float nextTick = StreamTick;
 
         if (text[index] == '<')
         {
-            int closingIndex = text.IndexOf('>', index);
-            if (closingIndex > 0) { index = closingIndex + 1; }
+            while (index < text.Length && text[index] == '<')
+            {
+                int closingIndex = text.IndexOf('>', index);
+                if (closingIndex < 0) break;
+                index = closingIndex + 1;
+            }
         }
-        else if (text[index] == '\\')
+        if (index >= text.Length)
+        {
+            StreamNextChar();
+            return;
+        }
+
+        if (text[index] == '\\')
         {
             if (text[index + 1] == 'n')
             {
@@ -82,12 +84,12 @@ public class TextStreamer : MonoBehaviour
             else if (text[index + 1] == '.')
             {
                 index++;
-                tick *= pauseShort;
+                nextTick *= pauseShort;
             }
             else if (text[index + 1] == '|')
             {
                 index++;
-                tick *= pauseLong;
+                nextTick *= pauseLong;
             }
         }
 
@@ -95,19 +97,46 @@ public class TextStreamer : MonoBehaviour
 
         if (index < text.Length)
         {
-            string pre = modText.Substring(0, index + 1);
-            string post = modText.Substring(index + 1);
-            post = Regex.Replace(post, @"</?color(=[#\w\d\s""]*)?>", "");
-
-            modText = pre + post;
-
-            modText = modText.Insert(index + 1, "<color=#ffffff00>");
-            modText = Regex.Replace(modText, @"\\[\.\|]", "");
+            modText = ScrubColorTags(text);
         }
+        modText = CleanText(modText);
 
         TMP.text = modText;
 
         index++;
-        Invoke(nameof(StreamNextChar), tick);
+        Invoke(nameof(StreamNextChar), nextTick);
     }
+
+    private string ScrubColorTags(string text)
+    {
+        string pre = text.Substring(0, index + 1);
+        string post = text.Substring(index + 1);
+        post = Regex.Replace(post, @"</?color(=[#\w\d\s""]*)?>", "");
+        text = pre + post;
+
+       return text.Insert(index + 1, "<color=#ffffff00>");
+    }
+
+    private string CleanText(string text)
+    {
+        return Regex.Replace(text, @"\\[\.\|]", "");
+    }
+
+    public string GetCleanText()
+    {
+        return CleanText(text);
+    }
+
+    public void FastFinishText()
+    {
+        if (IsInvoking())
+        {
+            CancelInvoke();
+        }
+
+        TMP.text = GetCleanText();
+        index = 0;
+        OnLineComplete?.Invoke(text);
+    }
+
 }

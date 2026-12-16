@@ -9,7 +9,18 @@ public struct InteractItem
     public string name;
     public int id;
     public ItemType type;
-    public Dialogue entries;
+    [SerializeField]
+    private DialogueAsset dialogue;
+    public UnityEvent<LineEventData> exitEvent;
+
+    public Dialogue Entries 
+    {
+        get
+        {
+            return dialogue.dialogue;
+        }
+    }
+
 }
 
 public enum ItemType
