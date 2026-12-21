@@ -11,13 +11,18 @@ public struct InteractItem
     public ItemType type;
     [SerializeField]
     private DialogueAsset dialogue;
+    [SerializeField]
+    private DialogueGO dialogueGO;
     public UnityEvent<LineEventData> exitEvent;
 
     public Dialogue Entries 
     {
         get
         {
-            return dialogue.dialogue;
+            if (dialogueGO != null) return dialogueGO.dialogue;
+            if (dialogue != null) return dialogue.dialogue;
+            return null;
+
         }
     }
 

@@ -59,6 +59,15 @@ public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
         return true;
     }
 
+    public override void Close()
+    {
+        base.Close();
+        if (source.exitEvent != null)
+        {
+            InvokeEvent(source);
+        }
+    }
+
     public override void HandleInput()
     {
         bool persist = Submit();
@@ -69,7 +78,10 @@ public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
     public bool StartDialogue(InteractItem interact)
     {
         if (interact.Entries == null || interact.Entries.Count <= 0)
+        {
+            if (interact.exitEvent != null) InvokeEvent(interact);
             return false;
+        }
 
         ShowPanel(LoreState.Dialogue);
 
@@ -113,6 +125,16 @@ public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
         };
         line.lineEvent?.Invoke(eventData);
     }
+    private void InvokeEvent(InteractItem interact)
+    {
+        // Invoke event
+        LineEventData eventData = new()
+        {
+            dialogue = interact.Entries,
+            loreScreen = this
+        };
+        interact.exitEvent?.Invoke(eventData);
+    }
     #endregion
 
     #region Puzzles
@@ -127,12 +149,12 @@ public class UILoreScreen : UIMenuPaneled<UILoreScreen.LoreState> {
     {
         bool isCorrect = puzzlePanel.SubmitAnswer();
         bool isBranching = AdvanceDialogue(isCorrect ? 0 : 1);
-        if (!isBranching) manager.AdvanceLore();
+        if (!isBranching) Submit();
     }
     public void SolvePuzzle()
     {
         bool isBranching = AdvanceDialogue(0);
-        if (!isBranching) manager.AdvanceLore();
+        if (!isBranching) Submit();
     }
     #endregion
 

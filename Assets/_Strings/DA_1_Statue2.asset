@@ -175,10 +175,10 @@ MonoBehaviour:
       childIndices: 0b000000
     - data:
         speaker: "\u201CMarduk\u201D"
-        text: "It should be noted that <color=orange>I</color>\\|, er,\\| <i><color=orange>we</color></i>\\|
-          are experiencing mild sensory disruption\\.\r\n\u2014\\|the resonance was
-          of significantly stronger amplitude than those \r\nprepared for standard
-          training."
+        text: "It should be noted that <color=orange>I</color>\\|, er,\\.\\.\\.\\.
+          <i><color=orange>we</color></i>\\| are experiencing mild sensory disruption\\.\r\n\u2014\\|the
+          resonance was of significantly stronger amplitude than those \r\nprepared
+          for standard training."
         image: {fileID: 0}
         advance: 0
         hide: 0

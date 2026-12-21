@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aa9f01a9d05cc0499573f9692595895, type: 3}
+  m_Name: DA_0_DoorSwitch
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueAsset
+  dialogue:
+    nodeList:
+    - data:
+        speaker: 
+        text: The door opens to your will.
+        image: {fileID: 0}
+        advance: 1
+        hide: 1
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 0
+      indexOfFirstChild: 1
+      childIndices: 

@@ -2,10 +2,8 @@ using UnityEngine;
 
 public class HUDPositioner : MonoBehaviour
 {
-    [SerializeField]
-    private Transform reference;
-    [SerializeField]
-    private Vector2 offset = Vector2.zero;
+    public Transform reference;
+    public Vector2 offset = Vector2.zero;
 
     // Update is called once per frame
     void LateUpdate()

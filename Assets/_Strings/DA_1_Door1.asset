@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aa9f01a9d05cc0499573f9692595895, type: 3}
+  m_Name: DA_1_Door1
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueAsset
+  dialogue:
+    nodeList:
+    - data:
+        speaker: 
+        text: 'A monolithic slab of stone, \.gilded in a precious alloy. \.
+
+          Pattern
+          appears vine-like, likely representative of native flora specimen "Enkibraid."'
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 1
+      childIndices: 01000000
+    - data:
+        speaker: 
+        text: 'The presence of gaps suggest this section of wall is potentially mobile,
+          \.\.
+
+          though based on its dimensions, its estimated mass far
+          exceeds the force we are capable of safely outputting. '
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 0
+      indexOfFirstChild: 2
+      childIndices: 

@@ -8,6 +8,8 @@ using UnityEngine.UI;
 public class Interactable : MonoBehaviour
 {
     [SerializeField]
+    private int id = -1;
+    [SerializeField]
     private bool isActive = true;
     [SerializeField]
     private List<InteractItem> items = new();
@@ -17,12 +19,10 @@ public class Interactable : MonoBehaviour
     private bool autoAdvance = false;
 
     [SerializeField]
-    private GameObject tooltip;
-    private TextMeshProUGUI tooltipText;
-    private Image tooltipImage;
-    [SerializeField]
     private Vector2 tooltipOffset = Vector2.zero;
 
+    public int ID { get { return id; } }
+    public bool IsActive { get { return isActive; } }
     public InteractItem CurrentItem
     {
         get
@@ -33,41 +33,26 @@ public class Interactable : MonoBehaviour
     }
     public int State { get { return state; }  set { state = value; } }
     public bool IsComplete { get { return state >= items.Count; } }
-    public string TooltipLabel { get { return IsComplete ? "" : GetTypeLabel(CurrentItem.type); } }
-    public bool IsActive {  get { return isActive; } }
+    public string TooltipLabel { get { return GetLabel(); } }
+    public Vector2 TooltipOffset { get { return tooltipOffset; } }
 
-    private void Awake()
+
+    public void AdvanceState()
     {
-        if (tooltip != null)
-        {
-            tooltipText = tooltip.GetComponentInChildren<TextMeshProUGUI>();
-            Transform keyContainer = tooltip.transform.GetChild(1);
-            tooltipImage = keyContainer.GetChild(0).GetComponent<Image>();
-            tooltip.SetActive(false);
-        }
-    }
-    void LateUpdate()
-    {
-        Vector2 worldPos = transform.position + (Vector3)tooltipOffset;
-        Vector2 screenPos = Camera.main.WorldToScreenPoint(worldPos);
-        tooltip.transform.position = screenPos;
+        if (IsComplete || autoAdvance) return;
+        state++;
     }
 
-    public void ShowTooltip(Sprite icon = null)
+    public void SetState(int newState)
     {
-        if (!isActive || tooltip == null) return;
-
-        tooltipText.text = TooltipLabel;
-        if (icon != null) tooltipImage.sprite = icon;
-
-        if (tooltipText.text == "") HideTooltip();
-        else tooltip.SetActive(true);
+        state = newState;
     }
 
-    public void HideTooltip()
+    public string GetLabel()
     {
-        if (tooltip == null) return;
-        tooltip.SetActive(false);
+        if (IsComplete) return "";
+        if (CurrentItem.name != "") return CurrentItem.name;
+        return GetTypeLabel(CurrentItem.type);
     }
 
     private static string GetTypeLabel(ItemType type)
@@ -83,14 +68,10 @@ public class Interactable : MonoBehaviour
         }
     }
 
-    public void AdvanceState()
+    private void OnDrawGizmosSelected()
     {
-        if (IsComplete || autoAdvance) return;
-        state++;
-    }
-
-    public void SetState(int newState)
-    {
-        state = newState;
+        Gizmos.color = Color.orange;
+        Vector3 pos = transform.position + (Vector3)tooltipOffset;
+        Gizmos.DrawWireSphere(pos, 0.5f);
     }
 }

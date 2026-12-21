@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum Glyph { None, A, I, U, N, T, K, S, R }
+public enum Glyph { None, A, I, U, N, T, K, S, R, M }
 
 [Serializable]
 public struct GlyphData

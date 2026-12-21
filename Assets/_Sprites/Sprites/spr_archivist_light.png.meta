@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 333589359ca21cd45a1636239f3b2bcc
+guid: 7daa5e722c2aa7440ab8e9822bfa754e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6804807191054158518
-    second: statue_0
+      213: -525060232733489390
+    second: spr_archivist_light_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -113,23 +113,67 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: statue_0
+      name: spr_archivist_light_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 64
-        height: 114
-      alignment: 9
-      pivot: {x: 0.5, y: 0.078947365}
+        x: 8
+        y: 8
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6ba8ecb36188f6e50800000000000000
-      internalID: 6804807191054158518
+      spriteID: 2178c3e008c96b8f0800000000000000
+      internalID: -525060232733489390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_archivist_light_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 8
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d46518e0b1758d458a8c1590b0c155f
+      internalID: -950653972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_archivist_light_2
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 8
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c112ea9c604566459fafd4f3b66de7f
+      internalID: -1657238561
       vertices: []
       indices: 
       edges: []
@@ -138,7 +182,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: d378806953b6b1346b7630e0c0a0ec06
+    spriteID: f5ff7ba51b17ea24a8ed777bf16552a4
     internalID: 0
     vertices: []
     indices: 
@@ -146,9 +190,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":48.0,"y":48.0},"gridSpriteOffset":{"x":8.0,"y":8.0},"gridSpritePadding":{"x":16.0,"y":16.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":true,"isAlternate":false}'
     nameFileIdTable:
-      statue_0: 6804807191054158518
+      spr_archivist_light_0: -525060232733489390
+      spr_archivist_light_1: -950653972
+      spr_archivist_light_2: -1657238561
+      spr_archivist_light_3: 33095049
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

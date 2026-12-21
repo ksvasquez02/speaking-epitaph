@@ -26,6 +26,7 @@ public class Player : MonoBehaviour
     private float maxSpeed;
     private Vector2 walkPoint;
     private bool isWalking = false;
+    private bool isWalkingToPoint = false;
 
     [Header("Managers")]
     [SerializeField]
@@ -35,6 +36,17 @@ public class Player : MonoBehaviour
 
     public Bounds Bounds { get { return bounds.Bounds; } }
     public PlayerInventory Inventory { get { return inventory; } }
+    public MoveState State
+    {
+        get { return _state; }
+        private set { ChangeState(value); }
+    }
+
+    public delegate void PlayerStateEvent(MoveState state, MoveState prevState);
+    public delegate void PlayerWalkEvent(bool isWalking, Vector2 dir);
+
+    public PlayerStateEvent OnStateChanged;
+    public PlayerWalkEvent OnWalk;
 
     void Awake()
     {
@@ -48,7 +60,7 @@ public class Player : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _state = MoveState.Normal;
+        State = MoveState.Normal;
 
         bounds.OnInteractableEnter += OnInteractableEnter;
         bounds.OnInteractableExit += OnInteractableExit;
@@ -82,6 +94,8 @@ public class Player : MonoBehaviour
 
         // Calculate velocity from inputs
         Vector2 vel = CaculateVel();
+        Vector2 dir = vel.normalized;
+
         // Apply collision normals
         vel = bounds.ApplyNormals(vel);
 
@@ -89,12 +103,16 @@ public class Player : MonoBehaviour
         if (vel.sqrMagnitude < 0.1f)
         {
             vel = Vector2.zero;
-            isWalking = false;
+            isWalkingToPoint = false;
         }
         vel = Vector2.ClampMagnitude(vel, maxSpeed);
 
         // Apply velocity
         mover.Vel = vel;
+
+        bool isInputMove = isWalkingToPoint || ctrl.Move.sqrMagnitude >= 0.1f;
+        OnWalk?.Invoke(isInputMove, dir);
+        isWalking = isInputMove;
     }
 
     private void MoveLocked()
@@ -104,7 +122,7 @@ public class Player : MonoBehaviour
 
     private void UpdateWalkPoint()
     {
-        isWalking = isWalking || ctrl.HoldPrimary;
+        isWalkingToPoint = isWalkingToPoint || ctrl.HoldPrimary;
         if (ctrl.HoldPrimary)
         {
             float clipZero = -Camera.main.transform.position.z;
@@ -112,7 +130,7 @@ public class Player : MonoBehaviour
             walkPoint = Camera.main.ScreenToWorldPoint(clipped);
             hud.MovePointer(walkPoint, ctrl.HoldPrimary);
         }
-        else if (isWalking)
+        else if (isWalkingToPoint)
         {
             hud.ReleasePointer();
         }
@@ -125,13 +143,13 @@ public class Player : MonoBehaviour
     private Vector2 CaculateVel()
     {
         // Walk-to-Point Method
-        if (isWalking && ctrl.Move.sqrMagnitude < 0.1f)
+        if (isWalkingToPoint && ctrl.Move.sqrMagnitude < 0.1f)
         {
             Vector2 pointDir = GetClampedDirection(walkPoint);
             float step = pointDir.sqrMagnitude * maxSpeed;
             return pointDir * step;
         }
-        isWalking = false;
+        isWalkingToPoint = false;
 
         // Controller Method
         Vector2 ctrlDir = ctrl.Move.normalized;
@@ -182,17 +200,20 @@ public class Player : MonoBehaviour
             case MenuState.Lore:
                 break;
             default:
-                _state = MoveState.Normal;
+                State = MoveState.Normal;
                 break;
         }
     }
 
     public void LockPlayer()
     {
-        _state = MoveState.Locked;
+        State = MoveState.Locked;
         mover.IsStopped = true;
+        isWalkingToPoint = false;
         isWalking = false;
         hud.HidePointer();
+
+        OnWalk?.Invoke(isWalkingToPoint, Vector2.zero);
     }
 
     public void OnInteractableEnter(Interactable inter)
@@ -205,8 +226,8 @@ public class Player : MonoBehaviour
     public void OnInteractableExit(Interactable inter)
     {
         if (!nearbyInteractables.Contains(inter)) return;
-        nearbyInteractables.Remove(inter);
         hud.RemoveTooltip(inter);
+        nearbyInteractables.Remove(inter);
     }
     public void OnCommentaryEnter(Commentary comm)
     {
@@ -214,6 +235,14 @@ public class Player : MonoBehaviour
         {
             hud.ShowCommentary(comm);
         }
+    }
+
+    private bool ChangeState(MoveState newState)
+    {
+        MoveState prev = _state;
+        _state = newState;
+        OnStateChanged?.Invoke(_state, prev);
+        return _state == prev;
     }
 
     private void OnDrawGizmosSelected()

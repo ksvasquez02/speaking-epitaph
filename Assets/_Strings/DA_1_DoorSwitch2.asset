@@ -1,0 +1,192 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aa9f01a9d05cc0499573f9692595895, type: 3}
+  m_Name: DA_1_DoorSwitch2
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueAsset
+  dialogue:
+    nodeList:
+    - data:
+        speaker: 
+        text: <align=center>(\.A\.t\.t\.u\.n\.i\.n\.g\..\..\..\.)
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 1
+      childIndices: 01000000
+    - data:
+        speaker: A Memory From Beyond
+        text: <align=center><i>A\. \.m\.e\.m\.o\.r\.y\. \.f\.r\.o\.m\. \.b\.e\.y\.o\.n\.d\.
+          fills your mind.
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 2
+      childIndices: 02000000
+    - data:
+        speaker: A Memory From Beyond
+        text: '<align=center><i>A elderly individual, \.with skin like knotted wood
+          \.
+
+          and hair tied into dozens of silver braids, \.
+
+          stands
+          hunched over the pedestal.'
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 3
+      childIndices: 03000000
+    - data:
+        speaker: A Memory From Beyond
+        text: '<align=center><i>She places a finger onto its surface, \.
+
+          her
+          movements visibly unsteady. \.\.
+
+          Someone stands behind her,
+          \.watching.'
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 4
+      childIndices: 04000000
+    - data:
+        speaker: A Memory From Beyond
+        text: '<align=center><i>As carefully as she can, \.she begins tracing out
+          unseen shapes, \.\.
+
+          whispering syllables to herself as she
+          works:</i>\|\|
+
+          
+
+          "<color=orange>\.K\.A\|\| - K\.A\|\|
+          - M\.A\.</color>"'
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 5
+      childIndices: 05000000
+    - data:
+        speaker: A Memory From Beyond
+        text: '<align=center><i>After finally lifting her arm off the pedestal, \.
+
+          the
+          woman gazes at the door beside it,\.\.
+
+          watching as it opens
+          to a bright light\..\..\..\.'
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 6
+      childIndices: 06000000
+    - data:
+        speaker: 
+        text: <align=center>\|. \|. \|. \.
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 7
+      childIndices: 07000000
+    - data:
+        speaker: 
+        text: <align=center>(End attunement.)
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 8
+      childIndices: 08000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: "\\..\\..\\..\\.From this engram, \\.we gather that this artifact is
+          a form of device for the \r\npurposes of operating mechanisms constructed
+          in this site via writing \r\nglyphs on its surface."
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 9
+      childIndices: 09000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: "Though, \\.\\.the method by which the writing is detected by the mechanical
+          \r\nsystem, \\.as well as the exact glyphs rendered is currently unknown."
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 1
+      indexOfFirstChild: 10
+      childIndices: 0a000000
+    - data:
+        speaker: "\u201CMarduk\u201D"
+        text: "Perhaps \\.we can deduce what the grandmother wrote from the words
+          she \r\nspoke, \\.and begin a preliminary <color=orange>decipherment</color>
+          of the progenitor\u2019s language."
+        image: {fileID: 0}
+        advance: 0
+        hide: 0
+        choices: []
+        lineEvent:
+          m_PersistentCalls:
+            m_Calls: []
+      childCount: 0
+      indexOfFirstChild: 11
+      childIndices: 

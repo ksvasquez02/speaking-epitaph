@@ -135,7 +135,7 @@ namespace Epitaph.UI
         private void AutoAdvance(string lineText)
         {
             tStream.OnLineComplete -= AutoAdvance;
-            UIManager.current.AdvanceLore();
+            loreScreen.HandleInput();
         }
         
         private void ShowAdvanceArrow(string text)

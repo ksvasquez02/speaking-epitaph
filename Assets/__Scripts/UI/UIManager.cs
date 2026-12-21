@@ -6,6 +6,13 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
+public enum MenuState
+{
+    None = -1,
+    Lore = 0,
+    Inventory = 1,
+}
+
 [RequireComponent(typeof(ControlManager))]
 public class UIManager : MonoBehaviour
 {
@@ -14,7 +21,7 @@ public class UIManager : MonoBehaviour
     public GameObject fullscreen;
     private readonly List<UIMenu> menus = new();
 
-    private readonly List<Interactable> activeTooltips =  new();
+    //private readonly List<Interactable> activeTooltips =  new();
     private Sprite tooltipIcon;
 
     private ControlManager controlManager;
@@ -22,6 +29,8 @@ public class UIManager : MonoBehaviour
     private UILoreScreen loreManager;
     [SerializeField]
     private HUDCommentary commentManager;
+    [SerializeField]
+    private HUDTooltipper tooltipManager;
     [SerializeField]
     private GameObject pointerTarget;
     private AnimateDouble pointerTargetAnim;
@@ -37,10 +46,15 @@ public class UIManager : MonoBehaviour
     public List<UIMenu> Menus { get { return menus; } }
     public UILoreScreen Lore { get { return loreManager; } }
     public ControlManager Controls { get { return controlManager; } }
+    public HUDTooltipper Tooltips { get { return tooltipManager; } }
 
     public Player Player { get { return player; } }
 
     public UIMenu this[MenuState s] { get { return GetMenu(s); } }
+
+    public delegate void UIEvent(UIManager ui);
+    public UIEvent OnMenuOpen;
+    public UIEvent OnMenuClose;
 
     #region Init
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -58,19 +72,20 @@ public class UIManager : MonoBehaviour
         }
 
         if (commentManager != null)
-        {
             commentManager.gameObject.SetActive(true); // Call Awake()
-        }
+
+        if (tooltipManager != null)
+            tooltipManager.gameObject.SetActive(true); // Call Awake()
 
         if (pointerTarget != null)
         {
             pointerTargetAnim = pointerTarget.GetComponent<AnimateDouble>();
         }
 
-        if (controlManager != null & player != null)
+        if (controlManager != null && player != null)
         {
-            tooltipIcon = controlManager.GetBindingIcon("Player/Interact");
             controlManager.ActiveDeviceChanged += UpdateTooltipIcon;
+            UpdateTooltipIcon();
         }
 
         current = this;
@@ -103,7 +118,9 @@ public class UIManager : MonoBehaviour
         ActiveMenu.gameObject.SetActive(true);
         fullscreen.SetActive(true);
 
-        HideAllTooltips();
+        OnMenuOpen?.Invoke(this);
+
+        tooltipManager.HideAll();
 
         if (player != null)
         {
@@ -128,10 +145,12 @@ public class UIManager : MonoBehaviour
         previousState = MenuState.None;
         fullscreen.SetActive(false);
 
+        OnMenuClose?.Invoke(this);
+
         if (player != null)
         {
             controlManager.PlayerInput.SwitchCurrentActionMap("Player");
-            ShowAllTooltips();
+            tooltipManager.ShowAll();
         }
     }
 
@@ -174,40 +193,18 @@ public class UIManager : MonoBehaviour
     // Tooltips
     public void DisplayTooltip(Interactable interactable)
     {
-        interactable.ShowTooltip(tooltipIcon);
-        if (!activeTooltips.Contains(interactable)) activeTooltips.Add(interactable);
+        tooltipManager.DisplayTooltip(interactable);
     }
 
     public void RemoveTooltip(Interactable interactable)
     {
-        interactable.HideTooltip();
-        activeTooltips.Remove(interactable);
-    }
-
-    public void ShowAllTooltips()
-    {
-        foreach (Interactable inter in activeTooltips)
-        {
-            inter.ShowTooltip(tooltipIcon);
-        }
-    }
-
-    public void HideAllTooltips()
-    {
-        foreach (Interactable inter in activeTooltips)
-        {
-            inter.HideTooltip();
-        }
+        tooltipManager.RemoveTooltip(interactable);
     }
 
     public void UpdateTooltipIcon()
     {
         tooltipIcon = controlManager.GetBindingIcon("Player/Interact");
-        foreach (Interactable inter in activeTooltips)
-        {
-            if (inter.IsActive)
-                inter.ShowTooltip(tooltipIcon);
-        }
+        tooltipManager.UpdateTooltipIcon(tooltipIcon);
     }
     #endregion
 
@@ -279,11 +276,4 @@ public class UIManager : MonoBehaviour
     }
 
     #endregion
-}
-
-public enum MenuState
-{
-    None = -1,
-    Lore = 0,
-    Inventory = 1,
 }
